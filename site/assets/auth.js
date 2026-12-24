@@ -15,13 +15,17 @@
  *
  * Backend-ready contract (Part XV / Part XVI): forms carry the OIDC client id
  * "playos-web" (authorization code + PKCE public client) and use the exact
- * field names `email` and `password`. Wiring the identity backbone later
- * is a URL change, not a form change.
+ * field names `email` and `password`. When the site is served by the
+ * PlayOSUniverse BFF (same origin, /auth/session reachable and enabled), the
+ * forms and social buttons redirect to /auth/login, /auth/register and
+ * /auth/social/<provider>; on the static GitHub Pages deployment they keep the
+ * honest not-live state.
  */
 (function () {
   'use strict';
 
   var OIDC_CLIENT_ID = 'playos-web';
+  var liveBackend = false;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var MIN_PASSWORD_LENGTH = 10;
 
@@ -106,13 +110,26 @@
     return ok;
   }
 
-  /* The single documented submit stub. The future backend wiring replaces the
-     body of the valid branch with a redirect to the `playos-web` OIDC endpoints. */
+  /* The single documented submit entry point. On a live BFF the valid branch
+     redirects to the `playos-web` authorization-code + PKCE flow; on a static
+     deployment it keeps the honest not-live state. */
   function submitAuth(form) {
     var mode = form.getAttribute('data-auth-form') || 'signin';
     var valid = (mode === 'signup') ? validateSignup(form) : validateSignin(form);
 
     if (!valid) { return false; }
+
+    if (liveBackend) {
+      var email = form.querySelector('[name="email"]');
+      var target = (mode === 'signup') ? '/auth/register' : '/auth/login';
+      var params = [];
+      if (email && email.value.trim()) {
+        params.push('login_hint=' + encodeURIComponent(email.value.trim()));
+      }
+      params.push('next=' + encodeURIComponent('/'));
+      window.location.assign(target + '?' + params.join('&'));
+      return false;
+    }
 
     showStatus(form, STATUS_NOT_LIVE, 'info');
     return false;
@@ -138,16 +155,45 @@
     });
   });
 
-  /* Social buttons: same honest not-live state, no redirect. */
+  /* Social buttons: redirect to the BFF provider hint when live, otherwise
+     keep the honest not-live state. */
   Array.prototype.forEach.call(document.querySelectorAll('button[data-social]'), function (btn) {
     btn.addEventListener('click', function () {
       var provider = btn.getAttribute('data-social');
+      if (btn.disabled) { return; }
+      if (liveBackend) {
+        window.location.assign('/auth/social/' + provider.toLowerCase() +
+          '?next=' + encodeURIComponent('/'));
+        return;
+      }
       var form = document.querySelector('form[data-auth-form]');
       if (form) {
         showStatus(form, STATUS_SOCIAL_PREFIX + provider + STATUS_SOCIAL_SUFFIX, 'info');
       }
     });
   });
+
+  /* Detect a live PlayOSUniverse BFF on this origin. Static GitHub Pages has
+     no /auth/session endpoint, so the pages keep the not-live state there. */
+  fetch('/auth/session', {
+    headers: { 'Accept': 'application/json' },
+    credentials: 'same-origin'
+  }).then(function (res) {
+    return res.ok ? res.json() : null;
+  }).then(function (data) {
+    if (!data || !data.enabled) { return; }
+    liveBackend = true;
+    var sub = document.getElementById('auth-sub');
+    if (sub) {
+      var mode = document.querySelector('form[data-auth-form]');
+      var isSignup = mode && mode.getAttribute('data-auth-form') === 'signup';
+      sub.textContent = isSignup
+        ? 'Create your PlayOSUniverse account to link devices and carry your profile online.'
+        : 'Sign in with your PlayOSUniverse account.';
+    }
+    var forgot = document.querySelector('.auth-forgot');
+    if (forgot) { forgot.innerHTML = 'Managed by the PlayOSUniverse identity provider.'; }
+  }).catch(function () { /* static deployment keeps the not-live copy */ });
 
   /* Password visibility toggles. */
   Array.prototype.forEach.call(document.querySelectorAll('.toggle-password'), function (btn) {
