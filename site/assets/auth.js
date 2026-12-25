@@ -1,25 +1,22 @@
-/* PlayOSUniverse auth stub — frontend only.
+/* PlayOSUniverse auth frontend.
  *
- * What this does:
+ * Static deployment (GitHub Pages, no BFF):
  *   - client-side validation (email format, password >= 10 chars on signup,
- *     confirm-password match)
- *   - inline field errors with aria-invalid / aria-describedby
- *   - password visibility toggles
- *   - social buttons and submit show the honest "accounts are not live yet"
- *     state
+ *     confirm-password match), inline field errors, password visibility toggles
+ *   - submit shows the honest "accounts are not live yet" state
  *
- * What this deliberately does NOT do:
- *   - no network requests, no fetch/XHR
- *   - no storage (no cookies, no localStorage, no password caching)
- *   - no fake success state
+ * Live deployment (PlayOSUniverse BFF at the same origin):
+ *   - credentials are collected once by the Keycloak-hosted pages: sign-up
+ *     hides the local fields and sends the visitor straight to /auth/register,
+ *     sign-in keeps only the email as `login_hint` and continues to /auth/login
+ *   - /auth/session is queried once to detect the BFF; sign-up links are
+ *     rewritten to /auth/register so there is no intermediary page
+ *
+ * No storage (no localStorage, no password caching) and no fake success state.
  *
  * Backend-ready contract (Part XV / Part XVI): forms carry the OIDC client id
  * "playos-web" (authorization code + PKCE public client) and use the exact
- * field names `email` and `password`. When the site is served by the
- * PlayOSUniverse BFF (same origin, /auth/session reachable and enabled), the
- * forms and social buttons redirect to /auth/login, /auth/register and
- * /auth/social/<provider>; on the static GitHub Pages deployment they keep the
- * honest not-live state.
+ * field names `email` and `password`.
  */
 (function () {
   'use strict';
@@ -30,8 +27,6 @@
   var MIN_PASSWORD_LENGTH = 10;
 
   var STATUS_NOT_LIVE = 'PlayOSUniverse accounts are not live yet — this will connect to the identity backend when it ships.';
-  var STATUS_SOCIAL_PREFIX = 'Sign in with ';
-  var STATUS_SOCIAL_SUFFIX = ' is not live yet — it will redirect through the PlayOSUniverse identity provider when it ships.';
 
   function fieldError(input, message) {
     var field = input.closest('.field');
@@ -160,24 +155,6 @@
     });
   });
 
-  /* Social buttons: redirect to the BFF provider hint when live, otherwise
-     keep the honest not-live state. */
-  Array.prototype.forEach.call(document.querySelectorAll('button[data-social]'), function (btn) {
-    btn.addEventListener('click', function () {
-      var provider = btn.getAttribute('data-social');
-      if (btn.disabled) { return; }
-      if (liveBackend) {
-        window.location.assign('/auth/social/' + provider.toLowerCase() +
-          '?next=' + encodeURIComponent('/'));
-        return;
-      }
-      var form = document.querySelector('form[data-auth-form]');
-      if (form) {
-        showStatus(form, STATUS_SOCIAL_PREFIX + provider + STATUS_SOCIAL_SUFFIX, 'info');
-      }
-    });
-  });
-
   /* Detect a live PlayOSUniverse BFF on this origin. Static GitHub Pages has
      no /auth/session endpoint, so the pages keep the not-live state there. */
   fetch('/auth/session', {
@@ -217,6 +194,9 @@
     if (note) {
       note.innerHTML = 'Linking a device? Enter the code shown on your PlayOS device at <a href="/activate">/activate</a>.';
     }
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$="signup.html"]'), function (a) {
+      a.setAttribute('href', '/auth/register');
+    });
   }).catch(function () { /* static deployment keeps the not-live copy */ });
 
   /* Password visibility toggles. */
