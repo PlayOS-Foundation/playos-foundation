@@ -23,6 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check public auth wiring (Sprint 103)
+        run: bash tools/check-public-auth.sh
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

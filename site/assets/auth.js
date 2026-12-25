@@ -5,12 +5,13 @@
  *     confirm-password match), inline field errors, password visibility toggles
  *   - submit shows the honest "accounts are not live yet" state
  *
- * Live deployment (PlayOSUniverse BFF at the same origin):
- *   - credentials are collected once by the Keycloak-hosted pages: sign-up
- *     hides the local fields and sends the visitor straight to /auth/register,
- *     sign-in keeps only the email as `login_hint` and continues to /auth/login
- *   - /auth/session is queried once to detect the BFF; sign-up links are
- *     rewritten to /auth/register so there is no intermediary page
+ * Live deployment:
+ *   - GitHub Pages configures window.PLAYOS_PUBLIC_ORIGIN (e.g.
+ *     https://auth.playos.dev) in assets/config.js; the forms redirect directly
+ *     to <origin>/auth/register and <origin>/auth/login (Keycloak handles the
+ *     credentials) and links/device notes point at the public origin.
+ *   - On a same-origin BFF deployment (LAN/dev), /auth/session detects the live
+ *     backend and the same redirects use root-relative paths.
  *
  * No storage (no localStorage, no password caching) and no fake success state.
  *
@@ -22,6 +23,7 @@
   'use strict';
 
   var OIDC_CLIENT_ID = 'playos-web';
+  var PUBLIC_ORIGIN = (window.PLAYOS_PUBLIC_ORIGIN || '').replace(/\/+$/, '');
   var liveBackend = false;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var MIN_PASSWORD_LENGTH = 10;
@@ -111,9 +113,10 @@
   function submitAuth(form) {
     var mode = form.getAttribute('data-auth-form') || 'signin';
 
-    if (liveBackend) {
+    if (PUBLIC_ORIGIN || liveBackend) {
+      var base = PUBLIC_ORIGIN;
       if (mode === 'signup') {
-        window.location.assign('/auth/register?next=' + encodeURIComponent('/'));
+        window.location.assign(base + '/auth/register?next=' + encodeURIComponent('/'));
         return false;
       }
       var emailInput = form.querySelector('[name="email"]');
@@ -123,7 +126,7 @@
         params.push('login_hint=' + encodeURIComponent(emailInput.value.trim()));
       }
       params.push('next=' + encodeURIComponent('/'));
-      window.location.assign('/auth/login?' + params.join('&'));
+      window.location.assign(base + '/auth/login?' + params.join('&'));
       return false;
     }
 
@@ -155,16 +158,11 @@
     });
   });
 
-  /* Detect a live PlayOSUniverse BFF on this origin. Static GitHub Pages has
-     no /auth/session endpoint, so the pages keep the not-live state there. */
-  fetch('/auth/session', {
-    headers: { 'Accept': 'application/json' },
-    credentials: 'same-origin'
-  }).then(function (res) {
-    return res.ok ? res.json() : null;
-  }).then(function (data) {
-    if (!data || !data.enabled) { return; }
+  /* Enable the live UI: credentials are handled by the Keycloak-hosted pages,
+     so hide the local password fields and rewrite auth links/notes. */
+  function enableLive() {
     liveBackend = true;
+    var base = PUBLIC_ORIGIN;
     var form = document.querySelector('form[data-auth-form]');
     var isSignup = form && form.getAttribute('data-auth-form') === 'signup';
     var sub = document.getElementById('auth-sub');
@@ -173,8 +171,6 @@
         ? 'Create your PlayOSUniverse account to link devices and carry your profile online.'
         : 'Sign in with your PlayOSUniverse account.';
     }
-    /* Credentials are handled by the Keycloak-hosted pages, so do not ask
-       for a password here and then again on the identity provider. */
     if (form) {
       if (isSignup) {
         Array.prototype.forEach.call(form.querySelectorAll('.field, .divider'), function (el) {
@@ -192,12 +188,32 @@
     }
     var note = document.getElementById('auth-device-note');
     if (note) {
-      note.innerHTML = 'Linking a device? Enter the code shown on your PlayOS device at <a href="/activate">/activate</a>.';
+      var activate = base + '/activate';
+      note.innerHTML = 'Linking a device? Enter the code shown on your PlayOS device at <a href="' +
+        activate + '"><code>' + activate + '</code></a>.';
     }
     Array.prototype.forEach.call(document.querySelectorAll('a[href$="signup.html"]'), function (a) {
-      a.setAttribute('href', '/auth/register');
+      a.setAttribute('href', base + '/auth/register');
     });
-  }).catch(function () { /* static deployment keeps the not-live copy */ });
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$="signin.html"]'), function (a) {
+      a.setAttribute('href', base + '/auth/login');
+    });
+  }
+
+  if (PUBLIC_ORIGIN) {
+    enableLive();
+  } else {
+    /* Same-origin BFF deployment (LAN/dev): detect via /auth/session. Static
+       GitHub Pages without a configured origin keeps the not-live state. */
+    fetch('/auth/session', {
+      headers: { 'Accept': 'application/json' },
+      credentials: 'same-origin'
+    }).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (data) {
+      if (data && data.enabled) { enableLive(); }
+    }).catch(function () { /* static deployment keeps the not-live copy */ });
+  }
 
   /* Password visibility toggles. */
   Array.prototype.forEach.call(document.querySelectorAll('.toggle-password'), function (btn) {

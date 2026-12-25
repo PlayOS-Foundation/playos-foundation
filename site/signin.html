@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in — PlayOSUniverse</title>
-  <meta name="description" content="Sign in to PlayOSUniverse, the online identity for PlayOS. Accounts are not live yet — this page will connect to the PlayOS identity backend when it ships.">
+  <meta name="description" content="Sign in to PlayOSUniverse, the online identity for PlayOS.">
   <meta property="og:title" content="Sign in — PlayOSUniverse">
-  <meta property="og:description" content="Sign in to PlayOSUniverse, the online identity for PlayOS. Accounts are not live yet.">
+  <meta property="og:description" content="Sign in to PlayOSUniverse, the online identity for PlayOS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playos.dev/signin.html">
   <meta property="og:image" content="https://playos.dev/assets/og.png">
@@ -16,6 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c0f'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235eead4'/%3E%3C/svg%3E">
   <script data-goatcounter="https://playos.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+  <script src="assets/config.js"></script>
 </head>
 <body>
 
@@ -67,7 +68,7 @@
       <div class="auth-card">
         <p class="section-kicker">PlayOSUniverse</p>
         <h1>Sign in to PlayOSUniverse</h1>
-        <p class="auth-sub" id="auth-sub">The online identity for PlayOS. Sign in is not live yet — this page will connect to the identity backend when it ships.</p>
+        <p class="auth-sub" id="auth-sub">The online identity for PlayOS. Continue to sign in with your PlayOSUniverse account.</p>
 
         <form data-auth-form="signin">
           <div class="field">
@@ -97,7 +98,7 @@
         </form>
 
         <p class="auth-note">New to PlayOSUniverse? <a href="signup.html">Create an account</a>.</p>
-        <p class="auth-note" id="auth-device-note">Prefer to link from your device? When PlayOSUniverse ships, your PlayOS device will show a short code and point you to <code>playosuniverse.com/activate</code>.</p>
+        <p class="auth-note" id="auth-device-note">Prefer to link from your device? Your PlayOS device shows a short code; enter it at <a href="https://auth.playos.dev/activate"><code>auth.playos.dev/activate</code></a>.</p>
       </div>
     </div>
   </main>

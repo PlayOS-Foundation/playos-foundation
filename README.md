@@ -10,3 +10,7 @@ build step) in [`site/`](site/). It is published to GitHub Pages via
 
 - Live: <https://playos.dev/>
 - Local preview: open `site/index.html`, or run `python3 -m http.server -d site`
+- Auth links (Sprint 103): `site/assets/config.js` sets `PLAYOS_PUBLIC_ORIGIN` to
+  `https://auth.playos.dev`; `site/assets/auth.js` sends Sign Up/Sign In and the device
+  activation note to that public identity stack. Check with
+  `bash tools/check-public-auth.sh` (also runs in the Pages deploy workflow).

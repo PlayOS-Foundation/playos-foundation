@@ -4,20 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign up — PlayOSUniverse</title>
-  <meta name="description" content="Create a PlayOSUniverse account for PlayOS. Accounts are not live yet — this page will connect to the PlayOS identity backend when it ships.">
+  <meta name="description" content="Create a PlayOSUniverse account for PlayOS. Register at https://auth.playos.dev/.">
   <meta property="og:title" content="Sign up — PlayOSUniverse">
-  <meta property="og:description" content="Create a PlayOSUniverse account for PlayOS. Accounts are not live yet.">
+  <meta property="og:description" content="Create a PlayOSUniverse account for PlayOS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playos.dev/signup.html">
   <meta property="og:image" content="https://playos.dev/assets/og.png">
   <meta name="theme-color" content="#0a0c0f">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/auth.css">
+  <script src="assets/config.js"></script>
   <script>
-    fetch('/auth/session', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.enabled) { window.location.replace('/auth/register'); } })
-      .catch(function () {});
+    (function () {
+      var origin = (window.PLAYOS_PUBLIC_ORIGIN || '').replace(/\/+$/, '');
+      if (origin) {
+        window.location.replace(origin + '/auth/register?next=' + encodeURIComponent('/'));
+        return;
+      }
+      fetch('/auth/session', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.enabled) { window.location.replace('/auth/register'); } })
+        .catch(function () {});
+    })();
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c0f'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235eead4'/%3E%3C/svg%3E">
   <script data-goatcounter="https://playos.goatcounter.com/count"
@@ -73,7 +81,7 @@
       <div class="auth-card">
         <p class="section-kicker">PlayOSUniverse</p>
         <h1>Create your PlayOSUniverse account</h1>
-        <p class="auth-sub" id="auth-sub">One online identity for PlayOS — for cloud saves, achievements, and online play when those services ship. Accounts are not live yet, but this page is ready.</p>
+        <p class="auth-sub" id="auth-sub">One online identity for PlayOS — for cloud saves, achievements, and online play when those services ship.</p>
 
         <form data-auth-form="signup">
           <div class="field">
@@ -117,7 +125,7 @@
         </form>
 
         <p class="auth-note">Self-registration will create a <strong>player</strong> account only. Already have an account? <a href="signin.html">Sign in</a>.</p>
-        <p class="auth-note" id="auth-device-note">Prefer to link from your device? When PlayOSUniverse ships, your PlayOS device will show a short code and point you to <code>playosuniverse.com/activate</code>.</p>
+        <p class="auth-note" id="auth-device-note">Prefer to link from your device? Your PlayOS device shows a short code; enter it at <a href="https://auth.playos.dev/activate"><code>auth.playos.dev/activate</code></a>.</p>
       </div>
     </div>
   </main>
