@@ -13,18 +13,21 @@
 }
 
 .auth-card {
-  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  background: linear-gradient(165deg, rgba(15, 38, 76, 0.84), rgba(5, 17, 40, 0.94));
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 24px;
   padding: 34px 32px;
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(45, 212, 191, 0.06);
+  box-shadow: 0 34px 90px -36px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(56, 182, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
 }
 
 .auth-card h1 {
   margin: 6px 0 10px;
-  font-size: 24px;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  font-family: var(--display);
+  font-size: 26px;
+  letter-spacing: -0.025em;
+  font-weight: 600;
 }
 
 .auth-sub {
@@ -45,20 +48,22 @@
 }
 .field input {
   width: 100%;
-  padding: 11px 13px;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-soft);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(4, 14, 32, 0.72);
   color: var(--text);
   font-size: 15px;
   font-family: inherit;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 .field input::placeholder { color: var(--faint); }
 .field input:focus-visible {
   outline: none;
   border-color: var(--accent-strong);
-  box-shadow: 0 0 0 3px var(--accent-dim);
+  background: rgba(5, 18, 40, 0.9);
+  box-shadow: 0 0 0 3px rgba(56, 182, 255, 0.16), inset 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .field input.invalid { border-color: #f87171; }
 .field input.invalid:focus-visible { box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18); }
@@ -104,7 +109,7 @@
   border: 1px solid;
 }
 .auth-status[hidden] { display: none; }
-.auth-status-info    { color: #99f6e4; background: rgba(45, 212, 191, 0.08); border-color: rgba(45, 212, 191, 0.35); }
+.auth-status-info    { color: #bfe8ff; background: rgba(56, 182, 255, 0.1); border-color: rgba(92, 200, 255, 0.35); }
 /* Prepared for the future backend, never faked today: */
 .auth-status-success { color: #86efac; background: rgba(74, 222, 128, 0.08); border-color: rgba(74, 222, 128, 0.35); }
 .auth-status-error   { color: #fca5a5; background: rgba(248, 113, 113, 0.08); border-color: rgba(248, 113, 113, 0.35); }
