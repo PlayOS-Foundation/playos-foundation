@@ -115,21 +115,26 @@
      deployment it keeps the honest not-live state. */
   function submitAuth(form) {
     var mode = form.getAttribute('data-auth-form') || 'signin';
+
+    if (liveBackend) {
+      if (mode === 'signup') {
+        window.location.assign('/auth/register?next=' + encodeURIComponent('/'));
+        return false;
+      }
+      var emailInput = form.querySelector('[name="email"]');
+      if (!validateEmail(form, emailInput)) { return false; }
+      var params = [];
+      if (emailInput.value.trim()) {
+        params.push('login_hint=' + encodeURIComponent(emailInput.value.trim()));
+      }
+      params.push('next=' + encodeURIComponent('/'));
+      window.location.assign('/auth/login?' + params.join('&'));
+      return false;
+    }
+
     var valid = (mode === 'signup') ? validateSignup(form) : validateSignin(form);
 
     if (!valid) { return false; }
-
-    if (liveBackend) {
-      var email = form.querySelector('[name="email"]');
-      var target = (mode === 'signup') ? '/auth/register' : '/auth/login';
-      var params = [];
-      if (email && email.value.trim()) {
-        params.push('login_hint=' + encodeURIComponent(email.value.trim()));
-      }
-      params.push('next=' + encodeURIComponent('/'));
-      window.location.assign(target + '?' + params.join('&'));
-      return false;
-    }
 
     showStatus(form, STATUS_NOT_LIVE, 'info');
     return false;
@@ -183,16 +188,35 @@
   }).then(function (data) {
     if (!data || !data.enabled) { return; }
     liveBackend = true;
+    var form = document.querySelector('form[data-auth-form]');
+    var isSignup = form && form.getAttribute('data-auth-form') === 'signup';
     var sub = document.getElementById('auth-sub');
     if (sub) {
-      var mode = document.querySelector('form[data-auth-form]');
-      var isSignup = mode && mode.getAttribute('data-auth-form') === 'signup';
       sub.textContent = isSignup
         ? 'Create your PlayOSUniverse account to link devices and carry your profile online.'
         : 'Sign in with your PlayOSUniverse account.';
     }
-    var forgot = document.querySelector('.auth-forgot');
-    if (forgot) { forgot.innerHTML = 'Managed by the PlayOSUniverse identity provider.'; }
+    /* Credentials are handled by the Keycloak-hosted pages, so do not ask
+       for a password here and then again on the identity provider. */
+    if (form) {
+      if (isSignup) {
+        Array.prototype.forEach.call(form.querySelectorAll('.field, .divider'), function (el) {
+          el.style.display = 'none';
+        });
+        var submit = form.querySelector('button[type="submit"]');
+        if (submit) { submit.textContent = 'Continue to PlayOSUniverse'; }
+      } else {
+        var pass = form.querySelector('[name="password"]');
+        var passField = pass ? pass.closest('.field') : null;
+        if (passField) { passField.style.display = 'none'; }
+        var submitIn = form.querySelector('button[type="submit"]');
+        if (submitIn) { submitIn.textContent = 'Continue'; }
+      }
+    }
+    var note = document.getElementById('auth-device-note');
+    if (note) {
+      note.innerHTML = 'Linking a device? Enter the code shown on your PlayOS device at <a href="/activate">/activate</a>.';
+    }
   }).catch(function () { /* static deployment keeps the not-live copy */ });
 
   /* Password visibility toggles. */
