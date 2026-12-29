@@ -16,6 +16,7 @@ build step) in [`site/`](site/). It is published to GitHub Pages via
   `bash tools/check-public-auth.sh` (also runs in the Pages deploy workflow).
 - Store link (Sprint 133): nav/hero/footer `data-store-link` entries check the
   PlayOSUniverse session; signed-in visitors go to <https://store.playos.dev/>, others to
-  `signin.html?next=…`. `signin.html`/`signup.html` accept `?next=` (relative or the
-  `https://store.playos.dev` origin), redirect authenticated sessions straight to `next`,
-  and return to `next` after login through `auth.playos.dev`.
+  `https://auth.playos.dev/auth/login?next=…`. `signin.html`/`signup.html` accept `?next=`
+  (relative or the `https://store.playos.dev` origin), redirect authenticated sessions
+  straight to `next`, and otherwise forward to the hosted PlayOS-themed Keycloak
+  login/register flow (no email-only intermediate form).

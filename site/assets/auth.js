@@ -49,6 +49,9 @@
   }
 
   function storeFallback() {
+    if (PUBLIC_ORIGIN) {
+      return PUBLIC_ORIGIN + '/auth/login?next=' + encodeURIComponent(STORE_URL);
+    }
     return 'signin.html?next=' + encodeURIComponent(STORE_URL);
   }
 
@@ -265,9 +268,16 @@
     enableLive();
     var authFormEl = document.querySelector('form[data-auth-form]');
     if (authFormEl) {
+      /* Credentials are handled by the PlayOS-themed Keycloak login page.
+       * Skip the intermediate form: authenticated sessions go straight to
+       * `next`, everyone else to the hosted login/register flow with next. */
+      var authPath = authFormEl.getAttribute('data-auth-form') === 'signup'
+        ? '/auth/register' : '/auth/login';
       authSession(function (data) {
         if (data && data.authenticated) {
           window.location.replace(NEXT);
+        } else {
+          window.location.replace(PUBLIC_ORIGIN + authPath + '?next=' + encodeURIComponent(NEXT));
         }
       });
     }
