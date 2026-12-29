@@ -24,11 +24,54 @@
 
   var OIDC_CLIENT_ID = 'playos-web';
   var PUBLIC_ORIGIN = (window.PLAYOS_PUBLIC_ORIGIN || '').replace(/\/+$/, '');
+  var STORE_URL = 'https://store.playos.dev/';
+  var NEXT = sanitizeNext(new URLSearchParams(window.location.search).get('next'));
   var liveBackend = false;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var MIN_PASSWORD_LENGTH = 10;
 
   var STATUS_NOT_LIVE = 'PlayOSUniverse accounts are not live yet — this will connect to the identity backend when it ships.';
+
+  function sanitizeNext(raw) {
+    if (!raw) { return '/'; }
+    if (raw.charAt(0) === '/' && raw.slice(0, 2) !== '//' &&
+        raw.indexOf('\\') === -1 && !/[\r\n]/.test(raw)) {
+      return raw;
+    }
+    try {
+      var u = new URL(raw);
+      if (u.protocol === 'https:' && u.host === 'store.playos.dev' &&
+          !u.username && !u.password) {
+        return u.href;
+      }
+    } catch (e) { /* rejected below */ }
+    return '/';
+  }
+
+  function storeFallback() {
+    return 'signin.html?next=' + encodeURIComponent(STORE_URL);
+  }
+
+  function authSession(callback) {
+    if (!PUBLIC_ORIGIN) { callback(null); return; }
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function () { controller.abort(); }, 5000) : null;
+    fetch(PUBLIC_ORIGIN + '/auth/session', {
+      method: 'GET',
+      credentials: 'include',
+      headers: { 'Accept': 'application/json' },
+      mode: 'cors',
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (data) {
+      if (timer) { window.clearTimeout(timer); }
+      callback(data);
+    }).catch(function () {
+      if (timer) { window.clearTimeout(timer); }
+      callback(null);
+    });
+  }
 
   function fieldError(input, message) {
     var field = input.closest('.field');
@@ -116,7 +159,7 @@
     if (PUBLIC_ORIGIN || liveBackend) {
       var base = PUBLIC_ORIGIN;
       if (mode === 'signup') {
-        window.location.assign(base + '/auth/register?next=' + encodeURIComponent('/'));
+        window.location.assign(base + '/auth/register?next=' + encodeURIComponent(NEXT));
         return false;
       }
       var emailInput = form.querySelector('[name="email"]');
@@ -125,7 +168,7 @@
       if (emailInput.value.trim()) {
         params.push('login_hint=' + encodeURIComponent(emailInput.value.trim()));
       }
-      params.push('next=' + encodeURIComponent('/'));
+      params.push('next=' + encodeURIComponent(NEXT));
       window.location.assign(base + '/auth/login?' + params.join('&'));
       return false;
     }
@@ -193,15 +236,41 @@
         activate + '"><code>' + activate + '</code></a>.';
     }
     Array.prototype.forEach.call(document.querySelectorAll('a[href$="signup.html"]'), function (a) {
-      a.setAttribute('href', base + '/auth/register');
+      a.setAttribute('href', base + '/auth/register?next=' + encodeURIComponent(NEXT));
     });
     Array.prototype.forEach.call(document.querySelectorAll('a[href$="signin.html"]'), function (a) {
-      a.setAttribute('href', base + '/auth/login');
+      a.setAttribute('href', base + '/auth/login?next=' + encodeURIComponent(NEXT));
+    });
+    if (NEXT.indexOf(STORE_URL) === 0 && sub) {
+      sub.textContent = 'Sign in with your PlayOSUniverse account to continue to the PlayOS Store.';
+    }
+  }
+
+  function initStoreLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-store-link]'), function (a) {
+      a.addEventListener('click', function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0) { return; }
+        ev.preventDefault();
+        var fallback = a.getAttribute('href') || storeFallback();
+        if (!PUBLIC_ORIGIN) { window.location.assign(fallback); return; }
+        authSession(function (data) {
+          if (data && data.authenticated) { window.location.assign(STORE_URL); }
+          else { window.location.assign(storeFallback()); }
+        });
+      });
     });
   }
 
   if (PUBLIC_ORIGIN) {
     enableLive();
+    var authFormEl = document.querySelector('form[data-auth-form]');
+    if (authFormEl) {
+      authSession(function (data) {
+        if (data && data.authenticated) {
+          window.location.replace(NEXT);
+        }
+      });
+    }
   } else {
     /* Same-origin BFF deployment (LAN/dev): detect via /auth/session. Static
        GitHub Pages without a configured origin keeps the not-live state. */
@@ -214,6 +283,8 @@
       if (data && data.enabled) { enableLive(); }
     }).catch(function () { /* static deployment keeps the not-live copy */ });
   }
+
+  initStoreLinks();
 
   /* Password visibility toggles. */
   Array.prototype.forEach.call(document.querySelectorAll('.toggle-password'), function (btn) {
