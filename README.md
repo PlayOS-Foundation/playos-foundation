@@ -14,3 +14,8 @@ build step) in [`site/`](site/). It is published to GitHub Pages via
   `https://auth.playos.dev`; `site/assets/auth.js` sends Sign Up/Sign In and the device
   activation note to that public identity stack. Check with
   `bash tools/check-public-auth.sh` (also runs in the Pages deploy workflow).
+- Store link (Sprint 133): nav/hero/footer `data-store-link` entries check the
+  PlayOSUniverse session; signed-in visitors go to <https://store.playos.dev/>, others to
+  `signin.html?next=…`. `signin.html`/`signup.html` accept `?next=` (relative or the
+  `https://store.playos.dev` origin), redirect authenticated sessions straight to `next`,
+  and return to `next` after login through `auth.playos.dev`.
