@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PlayOS — a console operating system for handheld gaming PCs and Intel PCs</title>
-  <meta name="description" content="PlayOS is a fast, open, controller-first console operating system for handheld gaming PCs — coming to Intel PCs with AMD and NVIDIA GPUs. Boot straight into your games — no desktop, no distractions.">
+  <meta name="description" content="PlayOS is a fast, open, controller-first console operating system for handheld gaming PCs — with local profiles, a built-in PlayOS Store, and PlayOSUniverse accounts. Boot straight into your games — no desktop, no distractions.">
   <meta property="og:title" content="PlayOS — a console operating system for handheld gaming PCs and Intel PCs">
-  <meta property="og:description" content="A fast, open, controller-first console operating system for handheld gaming PCs — coming to Intel PCs with AMD and NVIDIA GPUs.">
+  <meta property="og:description" content="A fast, open, controller-first console operating system for portable gaming PCs — with local profiles, a built-in Store, and PlayOSUniverse accounts.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playos.dev/">
   <meta property="og:image" content="https://playos.dev/assets/og.png">
@@ -55,7 +55,7 @@
         <a href="#what">What is PlayOS</a>
         <a href="#today">For players</a>
         <a href="#screenshots">Screenshots</a>
-        <a href="#coming">Coming</a>
+        <a href="#coming">Coming next</a>
         <a href="#publishers">Publishers</a>
         <a href="#developers">Developers</a>
         <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Docs</a>
@@ -72,7 +72,7 @@
         <span class="eyebrow"><span class="dot"></span>A console operating system</span>
         <h1>Play<span class="accent">OS</span></h1>
         <p class="tagline">A fast, open, controller-first console operating system for handheld gaming PCs — coming to Intel PCs with AMD and NVIDIA GPUs.</p>
-        <p class="lede">PlayOS turns a gaming PC into a console: turn it on and you're in your game library — no desktop, no setup, no Linux knowledge required. It runs on the ASUS ROG Ally today, and Intel PCs with AMD and NVIDIA GPUs are on the way.</p>
+        <p class="lede">PlayOS turns a gaming PC into a console: turn it on and you're in your game library — no desktop, no setup, no Linux knowledge required. Today it runs on the ASUS ROG Ally, with local profiles for everyone on the handheld, a built-in PlayOS Store, and PlayOSUniverse accounts.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#today">See what players get today</a>
           <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
@@ -89,17 +89,16 @@
       <div class="terminal" aria-hidden="true">
         <div class="terminal-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="title">playos — boot</span>
+          <span class="title">playos — home</span>
         </div>
         <div class="terminal-body">
-          <div><span class="dim">UEFI → Linux EFI-stub kernel</span></div>
-          <div><span class="ok">[ OK ]</span> Mounted immutable rootfs</div>
-          <div><span class="ok">[ OK ]</span> <span class="acc">playos-init</span> (PID 1) started</div>
-          <div><span class="ok">[ OK ]</span> GPU discovered: AMD Radeon (RDNA3)</div>
-          <div><span class="ok">[ OK ]</span> <span class="acc">playos-compositor</span>: DRM/KMS acquired</div>
-          <div><span class="ok">[ OK ]</span> <span class="acc">playos-shell</span>: Raylib · OpenGL ES 3</div>
-          <div><span class="ok">[ OK ]</span> Gamepad connected: Xbox 360 Controller</div>
-          <div><span class="acc">Ready — press A to begin</span> <span class="cursor"></span></div>
+          <div><span class="dim">Power on · controller-first console</span></div>
+          <div><span class="ok">[ OK ]</span> Profile: <span class="acc">Player 1</span></div>
+          <div><span class="ok">[ OK ]</span> Game Library ready</div>
+          <div><span class="ok">[ OK ]</span> PlayOS Store connected</div>
+          <div><span class="ok">[ OK ]</span> PlayOSUniverse linked</div>
+          <div><span class="ok">[ OK ]</span> Wi-Fi &amp; Bluetooth ready</div>
+          <div><span class="acc">Ready — press A to play</span> <span class="cursor"></span></div>
         </div>
       </div>
     </div>
@@ -129,13 +128,12 @@
           <div class="card">
             <div class="icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="11" width="14" height="9" rx="2"/>
-                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-                <circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/>
+                <circle cx="12" cy="8" r="3.5"/>
+                <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
               </svg>
             </div>
-            <h3>Your data, protected</h3>
-            <p>The system image is read-only and updates are A/B with automatic rollback. Your games, saves, and settings live on a separate writable partition.</p>
+            <h3>Everyone gets a profile</h3>
+            <p>Share the handheld — each player gets their own saves, settings and screenshots, plus a Guest mode for quick sessions.</p>
           </div>
           <div class="card">
             <div class="icon" aria-hidden="true">
@@ -144,8 +142,8 @@
                 <path d="m9 12 2 2 4-4"/>
               </svg>
             </div>
-            <h3>Games stay untrusted</h3>
-            <p>Every game runs in a sandbox with no access to the rest of the system — a broken or malicious game cannot wreck your device.</p>
+            <h3>Safe by design</h3>
+            <p>The system image is read-only and updates roll back automatically if something goes wrong. Every game runs in a sandbox, isolated from your system and other games.</p>
           </div>
         </div>
       </div>
@@ -169,7 +167,7 @@
               </svg>
             </div>
             <h3>Controller-first everything</h3>
-            <p>The library, settings, and the in-game menu are all built for a gamepad. Pick up the controller and leave the keyboard in the drawer.</p>
+            <p>The library, settings and in-game menu are all built for a gamepad. Pick up the controller and leave the keyboard in the drawer.</p>
           </div>
           <div class="card">
             <div class="icon" aria-hidden="true">
@@ -177,7 +175,7 @@
                 <path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2Z"/>
               </svg>
             </div>
-            <h3>Boot straight into your games</h3>
+            <h3>Straight into your games</h3>
             <p>No desktop, no windows, no setup. PlayOS boots into your game library in seconds and gets out of the way.</p>
           </div>
           <div class="card">
@@ -204,23 +202,57 @@
           <div class="card">
             <div class="icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.5"/>
+                <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+              </svg>
+            </div>
+            <h3>Profiles for everyone</h3>
+            <p>Player 1, Guest, or add as many players as you like — every profile keeps its own saves, settings and screenshots. Switching is a single button press.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 8Z"/>
+                <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+              </svg>
+            </div>
+            <h3>PlayOS Store built in</h3>
+            <p>Browse, install, update and uninstall games from the PlayOS Store without leaving the sofa. Packages are signed, and catalog icons appear right in your library.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="9.5" r="3"/>
+                <path d="M6.5 19a6 6 0 0 1 11 0"/>
+              </svg>
+            </div>
+            <h3>PlayOSUniverse accounts</h3>
+            <p>Link your account from the device with a short code or QR. Unlock trophies, compare high scores on leaderboards, and unlink or revoke at any time.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/>
                 <path d="M15.5 10a3.5 3.5 0 0 1 0 4"/>
                 <path d="M18 8a7 7 0 0 1 0 8"/>
               </svg>
             </div>
-            <h3>Audio, power, and Wi-Fi handled</h3>
-            <p>ALSA audio with proper device routing, battery and thermal status, suspend, and a built-in Wi-Fi stack — the OS does the chores.</p>
+            <h3>Controllers, Wi-Fi and power</h3>
+            <p>Pair Bluetooth controllers, save Wi-Fi networks, and tune performance profiles, TDP, battery charge limit, brightness and suspend — all from settings.</p>
           </div>
           <div class="card">
             <div class="icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8.5 8 5 12l3.5 4"/>
-                <path d="M15.5 8 19 12l-3.5 4"/>
+                <path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8h1.2a5 5 0 0 0 5-5c0-3.9-4-6.7-9-6.7Z"/>
+                <circle cx="7.6" cy="12" r=".9" fill="currentColor" stroke="none"/>
+                <circle cx="9.6" cy="8.2" r=".9" fill="currentColor" stroke="none"/>
+                <circle cx="14" cy="7.2" r=".9" fill="currentColor" stroke="none"/>
+                <circle cx="17.4" cy="10.2" r=".9" fill="currentColor" stroke="none"/>
               </svg>
             </div>
-            <h3>Games from any engine</h3>
-            <p>PlayOS exposes one stable C API — libplayos — that any engine or toolchain can target. The SDK ships with a ready-to-use toolchain and raylib.</p>
+            <h3>Make it yours</h3>
+            <p>Five themes, accent colours, text size, fonts, icon packs and status-bar choices. Screenshot capture and a built-in gallery keep your best moments.</p>
           </div>
         </div>
       </div>
@@ -237,35 +269,41 @@
         <div class="carousel" id="screenshot-carousel" role="region" aria-roledescription="carousel" aria-label="PlayOS screenshots captured on the ROG Ally">
           <div class="carousel-viewport">
             <ul class="carousel-track">
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 10">
-                <img src="assets/pos_screenshots/playos-1739239020.066.png" alt="PlayOS running on the ASUS ROG Ally — screenshot 1 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 12">
+                <img src="assets/screenshots/profiles.png" alt="PlayOS profile picker on the ASUS ROG Ally — Player 1 selected alongside Guest and other local profiles" width="1920" height="1080" loading="lazy">
               </li>
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 10">
-                <img src="assets/pos_screenshots/playos-1739239022.570.png" alt="PlayOS running on the ASUS ROG Ally — screenshot 2 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 12">
+                <img src="assets/screenshots/home.png" alt="PlayOS Home on the ASUS ROG Ally — PlayOS Store, your games and Game Library on a controller-first shelf" width="1920" height="1080" loading="lazy">
               </li>
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 10">
-                <img src="assets/pos_screenshots/playos-1739239027.766.png" alt="PlayOS running on the ASUS ROG Ally — screenshot 3 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 12">
+                <img src="assets/screenshots/library.png" alt="PlayOS Game Library on the ASUS ROG Ally — installed games with cover art and search" width="1920" height="1080" loading="lazy">
               </li>
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 10">
-                <img src="assets/pos_screenshots/playos-1739239030.971.png" alt="PlayOS running on the ASUS ROG Ally — screenshot 4 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 12">
+                <img src="assets/screenshots/game-detail.png" alt="Game Detail for Background Scrolling on PlayOS — version, play time, last played and size" width="1920" height="1080" loading="lazy">
               </li>
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 10">
-                <img src="assets/pos_screenshots/playos-1739239033.006.png" alt="PlayOS running on the ASUS ROG Ally — screenshot 5 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 12">
+                <img src="assets/screenshots/game.png" alt="Creepers Crawl running full screen on PlayOS on the ASUS ROG Ally" width="1920" height="1080" loading="lazy">
               </li>
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 10">
-                <img src="assets/pos_screenshots/playos-1739239035.238.png" alt="PlayOS running on the ASUS ROG Ally — screenshot 6 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 12">
+                <img src="assets/screenshots/store.png" alt="PlayOS Store catalog on the ASUS ROG Ally — Cel Shading, Colors Palette, Controller Visualizer and C++ Raylib Demo with icons and Install buttons" width="1920" height="1080" loading="lazy">
               </li>
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 10">
-                <img src="assets/pos_screenshots/playos-1739239045.311.png" alt="PlayOS running on the ASUS ROG Ally — screenshot 7 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 12">
+                <img src="assets/screenshots/store-detail.png" alt="Store Detail for Creepy Cavern Crawl on PlayOS, showing the installed badge, Play and Uninstall" width="1920" height="1080" loading="lazy">
               </li>
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 10">
-                <img src="assets/pos_screenshots/playos-1740282088.729.png" alt="The Invaders sample game running on PlayOS on the ASUS ROG Ally — screenshot 8 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 12">
+                <img src="assets/screenshots/settings.png" alt="PlayOS Settings hub with Display, Appearance, Audio, Controller &amp; Input, Bluetooth, Performance &amp; Power, Network and Storage areas" width="1920" height="1080" loading="lazy">
               </li>
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="9 of 10">
-                <img src="assets/pos_screenshots/playos-1740282069.737.png" alt="Wi-Fi settings on PlayOS: the network list and a connected status, with network names redacted — screenshot 9 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="9 of 12">
+                <img src="assets/screenshots/power.png" alt="Performance &amp; Power settings on PlayOS — battery level, temperatures, performance profile, battery limit and TDP preset" width="1920" height="1080" loading="lazy">
               </li>
-              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="10 of 10">
-                <img src="assets/pos_screenshots/playos-1740514647.638.png" alt="The PlayOS system on-screen keyboard, rendered by the trusted overlay above the OSK demo game — showing the prompt Type something and an empty text field — screenshot 10 of 10" width="1920" height="1080" loading="lazy">
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="10 of 12">
+                <img src="assets/screenshots/network.png" alt="PlayOS Network screen showing Wi-Fi connected, connection details and the downloads queue" width="1920" height="1080" loading="lazy">
+              </li>
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="11 of 12">
+                <img src="assets/screenshots/system.png" alt="PlayOS System screen with updates, screenshot capture, trophies, account, switch user and power options" width="1920" height="1080" loading="lazy">
+              </li>
+              <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="12 of 12">
+                <img src="assets/screenshots/account.png" alt="PlayOSUniverse account screen on the ROG Ally showing the profile linked on this device" width="1920" height="1080" loading="lazy">
               </li>
             </ul>
             <button class="carousel-btn carousel-prev" type="button" aria-label="Previous screenshot">
@@ -284,27 +322,12 @@
     <section id="coming" class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Coming to PlayOS</div>
-          <h2 class="section-title">Where the platform is going</h2>
-          <p class="section-sub">These are the services PlayOS is building toward. None of them are live today — and when they arrive, they will stay optional: a device without an account will keep working, offline play always works.</p>
+          <div class="section-kicker">Coming next</div>
+          <h2 class="section-title">Where PlayOS is going</h2>
+          <p class="section-sub">These are the features still in the works. They will stay optional — a device without an account will keep working, and offline play always works.</p>
         </div>
 
         <div class="grid cols-3">
-          <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
-            <h3>Local profiles</h3>
-            <p>Per-player profiles on one device — separate saves, settings, and screenshots for everyone who shares a handheld.</p>
-          </div>
-          <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
-            <h3>PlayOSUniverse accounts</h3>
-            <p>One online identity for PlayOS, linked from your device with a short code. Your account will follow you, never lock you in.</p>
-          </div>
-          <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
-            <h3>PlayOS Marketplace</h3>
-            <p>Discover and install games packaged as signed <code>.gpk</code> bundles, with free content available to every device.</p>
-          </div>
           <div class="card coming-card">
             <span class="tag-coming">Coming</span>
             <h3>Cloud saves</h3>
@@ -312,19 +335,34 @@
           </div>
           <div class="card coming-card">
             <span class="tag-coming">Coming</span>
-            <h3>Achievements &amp; trophies</h3>
-            <p>Unlock achievements in games and keep them on your PlayOSUniverse account.</p>
+            <h3>Online play</h3>
+            <p>Play and compare scores with friends online, while local multiplayer keeps working offline.</p>
           </div>
           <div class="card coming-card">
             <span class="tag-coming">Coming</span>
-            <h3>Leaderboards &amp; online play</h3>
-            <p>Compare high scores and play with friends — with local multiplayer always available offline.</p>
+            <h3>Publisher onboarding</h3>
+            <p>Self-service publisher accounts for the PlayOS Store — free content first, SDK-first publishing, open to everyone.</p>
+          </div>
+          <div class="card coming-card">
+            <span class="tag-coming">Coming</span>
+            <h3>Intel PCs with AMD and NVIDIA GPUs</h3>
+            <p>The same console experience on more hardware — PlayOS is coming to Intel PCs with AMD and NVIDIA GPUs.</p>
+          </div>
+          <div class="card coming-card">
+            <span class="tag-coming">Coming</span>
+            <h3>Media apps</h3>
+            <p>Films, shows and music in the same controller-first interface — your media apps alongside your games.</p>
+          </div>
+          <div class="card coming-card">
+            <span class="tag-coming">Coming</span>
+            <h3>Remote play</h3>
+            <p>Stream your games from your gaming PC to the handheld, right from the PlayOS Network screen.</p>
           </div>
         </div>
 
         <div class="band">
-          <h2>PlayOSUniverse is on the way</h2>
-          <p>Accounts are live on the PlayOSUniverse identity service — <a href="https://auth.playos.dev/auth/register">sign up</a> or <a href="https://auth.playos.dev/auth/login">sign in</a> at <code>auth.playos.dev</code>.</p>
+          <h2>PlayOSUniverse is live</h2>
+          <p>Create a free account at <code>auth.playos.dev</code> and link it from your device with a short code or QR. PlayOSUniverse is optional — your device keeps working without an account.</p>
           <div class="cta-row" style="justify-content:center">
             <a class="btn btn-primary" href="signup.html">Sign up</a>
             <a class="btn btn-ghost" href="signin.html">Sign in</a>
@@ -337,31 +375,46 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-kicker">For publishers</div>
-          <h2 class="section-title">Self-publish to the PlayOS Marketplace</h2>
-          <p class="section-sub">PlayOS is being built so developers can self-publish on their own terms. The marketplace is specified but not live yet — when it ships, publishing will be SDK-first, self-hostable, and open.</p>
+          <h2 class="section-title">Publish to the PlayOS Store</h2>
+          <p class="section-sub">The PlayOS Store is live. Developers package and sign games with the PlayOS SDK and publish them to the official store — SDK-first, self-hostable, and open.</p>
         </div>
 
         <div class="grid cols-3">
-          <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/>
+                <path d="m4 7 8 4 8-4M12 11v10"/>
+              </svg>
+            </div>
             <h3>SDK-first publishing</h3>
-            <p>Package and sign your game as a <code>.gpk</code> with the PlayOS SDK — publish without owning a device.</p>
+            <p>Package and sign your game as a <code>.gpk</code> with the PlayOS SDK and publish it to the Store — no device required.</p>
           </div>
-          <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 8Z"/>
+                <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+              </svg>
+            </div>
             <h3>Your store, your rules</h3>
-            <p>Official, community, OEM, and LAN stores will all serve the same open catalog contract — self-host on any static host.</p>
+            <p>Official, community, OEM and LAN stores all serve the same open catalog — self-host on any static host, or add a source from the device.</p>
           </div>
-          <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
             <h3>Signed, then sandboxed</h3>
-            <p>Every package will carry a platform signature for integrity, while games keep running in the untrusted sandbox.</p>
+            <p>Every package carries a platform signature for integrity, while games keep running in the untrusted sandbox.</p>
           </div>
         </div>
 
         <div class="band">
           <h2>Free content first</h2>
-          <p>Marketplace v1 will be free content only — no payments, no billing, no DRM. Publisher accounts will be granted separately from player sign-up, with publisher onboarding coming later.</p>
+          <p>The PlayOS Store begins with free content only — no payments, no billing, no DRM. Publisher accounts are granted separately from player sign-up, with self-service onboarding coming next.</p>
           <div class="cta-row" style="justify-content:center">
             <a class="btn btn-primary" href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener">Read the marketplace spec</a>
             <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/package-format.html" target="_blank" rel="noopener">.gpk package format</a>
@@ -375,118 +428,48 @@
         <div class="section-head">
           <div class="section-kicker">Developers</div>
           <h2 class="section-title">Built in the open</h2>
-          <p class="section-sub">Every part of PlayOS is open source under the PlayOS Foundation. Games target one stable C API — libplayos — and the reference SDK ships as a relocatable musl toolchain with raylib.</p>
+          <p class="section-sub">Every part of PlayOS is open source under the PlayOS Foundation. Games target one small, stable C API — libplayos — and the SDK ships with a ready-to-use toolchain, raylib and SDL3 starters, and a complete command-line workflow.</p>
         </div>
 
-        <div class="cta-row" style="margin-bottom:36px">
+        <div class="grid cols-3">
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 8 5 12l3.5 4"/>
+                <path d="M15.5 8 19 12l-3.5 4"/>
+              </svg>
+            </div>
+            <h3>One stable API</h3>
+            <p>Games talk to PlayOS through libplayos — input, audio, display, storage, power, logging and lifecycle. No engine lock-in, no platform internals.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2Z"/>
+              </svg>
+            </div>
+            <h3>A complete SDK</h3>
+            <p>Build for device, desktop or emulator with one toolchain: create a project, run it, test it, deploy it to a handheld, read its logs and package it as a signed .gpk.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/>
+              </svg>
+            </div>
+            <h3>Open from top to bottom</h3>
+            <p>From the console interface to the Store and cloud services, every PlayOS component is developed in the open.</p>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-top:36px">
           <a class="btn btn-primary" href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Read the documentation</a>
           <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener">Build it yourself</a>
           <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
             GitHub
           </a>
-        </div>
-
-        <div class="arch">
-          <div class="arch-row">
-            <div class="arch-layer">
-              <span class="badge">Game</span>
-              <span class="name">Isolated game process</span>
-              <span class="desc">One at a time · targets libplayos</span>
-            </div>
-            <div class="arch-arrow">▲</div>
-            <div class="arch-layer">
-              <span class="badge">UX</span>
-              <span class="name">playos-shell</span>
-              <span class="desc">Raylib · controller-first interface</span>
-            </div>
-            <div class="arch-arrow">▲</div>
-            <div class="arch-layer owner">
-              <span class="badge">Display</span>
-              <span class="name">playos-compositor</span>
-              <span class="desc">wlroots · owns DRM/KMS &amp; focus</span>
-            </div>
-            <div class="arch-arrow">▲</div>
-            <div class="arch-layer">
-              <span class="badge">Control</span>
-              <span class="name">playos-runtime + platform-api</span>
-              <span class="desc">lifecycle transport · libplayos C ABI</span>
-            </div>
-            <div class="arch-arrow">▲</div>
-            <div class="arch-layer">
-              <span class="badge">System</span>
-              <span class="name">playos-init</span>
-              <span class="desc">PID 1 · supervises &amp; restarts services</span>
-            </div>
-            <div class="arch-arrow">▲</div>
-            <div class="arch-layer">
-              <span class="badge">Kernel</span>
-              <span class="name">Linux (Buildroot image)</span>
-              <span class="desc">EFI-stub · AMDGPU / Intel i915 · DRM · evdev</span>
-            </div>
-          </div>
-        </div>
-
-        <ul class="principle-list">
-          <li>Linux is the hardware layer, not the product.</li>
-          <li>The system image is immutable; only the data partition is writable.</li>
-          <li>The compositor permanently owns DRM/KMS — no handoffs to games.</li>
-          <li>One game runs at a time; the shell always stays alive.</li>
-          <li>Games target <code>playos-platform-api</code>; they never touch compositor or kernel internals.</li>
-        </ul>
-
-        <div class="eco-group" style="margin-top:44px">
-          <h3>One open platform</h3>
-          <div class="grid cols-2">
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-init" target="_blank" rel="noopener">
-              <span class="name">playos-init</span>
-              <span class="desc">PID 1 init and system supervisor — boots the OS, supervises compositor/shell, launches games.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-compositor" target="_blank" rel="noopener">
-              <span class="name">playos-compositor</span>
-              <span class="desc">Minimal wlroots compositor owning DRM/KMS, Wayland sessions, focus, and input routing.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-shell" target="_blank" rel="noopener">
-              <span class="name">playos-shell</span>
-              <span class="desc">Raylib-based console interface for launching and managing applications.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-runtime" target="_blank" rel="noopener">
-              <span class="name">playos-runtime</span>
-              <span class="desc">Trusted control IPC and policy — the shell and overlay's channel to the platform.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-platform-api" target="_blank" rel="noopener">
-              <span class="name">playos-platform-api</span>
-              <span class="desc">Reference implementation of the public libplayos C ABI (input, audio, display, storage, power, logging, lifecycle).</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-refdistro" target="_blank" rel="noopener">
-              <span class="name">playos-refdistro</span>
-              <span class="desc">Buildroot assembly — builds the immutable, bootable image for ROG Ally, Intel, and QEMU.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-spec" target="_blank" rel="noopener">
-              <span class="name">playos-spec</span>
-              <span class="desc">The official specification, architecture, RFCs, and developer documentation.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-tools" target="_blank" rel="noopener">
-              <span class="name">playos-tools</span>
-              <span class="desc">Packaging, project templates, build utilities, deployment, and SDK tooling.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-samples" target="_blank" rel="noopener">
-              <span class="name">playos-samples</span>
-              <span class="desc">Sample applications and tutorials demonstrating the Platform API.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-marketplace" target="_blank" rel="noopener">
-              <span class="name">playos-marketplace</span>
-              <span class="desc">Open marketplace for publishing, discovering, and installing games and content.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-cloud" target="_blank" rel="noopener">
-              <span class="name">playos-cloud</span>
-              <span class="desc">Self-hostable cloud services: accounts, cloud saves, achievements, leaderboards.</span>
-            </a>
-            <a class="repo" href="https://github.com/PlayOS-Foundation/playos-foundation" target="_blank" rel="noopener">
-              <span class="name">playos-foundation</span>
-              <span class="desc">This website — governance, community guidelines, and branding.</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -503,15 +486,16 @@
             </svg>
             <span class="brand-name">PlayOS</span>
           </a>
-          <p>A console operating system for gaming PCs — the ASUS ROG Ally today, Intel PCs with AMD and NVIDIA GPUs coming. Open source, built in the open.</p>
+          <p>A console operating system for gaming PCs — the ASUS ROG Ally today, with Intel PCs with AMD and NVIDIA GPUs on the way. Open source, built in the open.</p>
         </div>
         <div class="footer-col">
           <h4>Project</h4>
           <a href="#what">What is PlayOS</a>
           <a href="#today">For players</a>
           <a href="#screenshots">Screenshots</a>
-          <a href="#coming">Coming to PlayOS</a>
+          <a href="#coming">Coming next</a>
           <a href="#publishers">For publishers</a>
+          <a href="#developers">Developers</a>
         </div>
         <div class="footer-col">
           <h4>PlayOSUniverse</h4>
