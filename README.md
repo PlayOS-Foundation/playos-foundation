@@ -20,3 +20,8 @@ build step) in [`site/`](site/). It is published to GitHub Pages via
   (relative or the `https://store.playos.dev` origin), redirect authenticated sessions
   straight to `next`, and otherwise forward to the hosted PlayOS-themed Keycloak
   login/register flow (no email-only intermediate form).
+- Publisher page (Sprint 126): `site/publish.html` (+ `assets/publisher.js`,
+  `assets/publish.css`) is served by the PlayOSUniverse BFF at
+  <https://auth.playos.dev/publisher>; signed-in players apply to become publishers,
+  admins approve/reject applications, and approved publishers get `playos auth login` +
+  `playos publish` instructions. `index.html` links "Become a publisher" to it.

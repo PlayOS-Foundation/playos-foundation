@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Become a publisher — PlayOS Store</title>
+  <meta name="description" content="Apply to become a PlayOS Store publisher and publish signed .gpk games and apps.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#06142e">
+  <link rel="canonical" href="https://auth.playos.dev/publisher">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/auth.css?v=2">
+  <link rel="stylesheet" href="assets/publish.css?v=1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
+  <script src="assets/config.js?v=3"></script>
+  <script defer src="assets/auth.js?v=3"></script>
+  <script defer src="assets/publisher.js?v=1"></script>
+</head>
+<body data-page="publisher">
+
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="PlayOS home">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
+          <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#5cc8ff" stroke-opacity="0.4"/>
+          <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
+        </svg>
+        <span class="brand-name">PlayOS</span>
+        <span class="brand-sub">Store</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#publishers">Publishers</a>
+        <a href="https://playos.dev/" rel="noopener">PlayOS.dev</a>
+        <a href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener">Docs</a>
+        <a href="signin.html">Sign in</a>
+        <a class="nav-cta" href="signup.html">Sign up</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </div>
+  </nav>
+
+  <main class="auth-main publish-main">
+    <div class="wrap publish-wrap">
+      <div class="publish-header">
+        <p class="section-kicker">PlayOS Store</p>
+        <h1>Become a PlayOS publisher</h1>
+        <p class="auth-sub">Apply to publish signed <code>.gpk</code> games, demos and tools to the PlayOS Store. Applications are reviewed by a PlayOS admin; approved accounts receive the publisher role for the SDK CLI and API.</p>
+      </div>
+
+      <div id="publisher-root" aria-live="polite">
+        <div class="auth-card">
+          <h2 class="publish-h2">Loading…</h2>
+          <p class="auth-note">Checking your PlayOSUniverse session.</p>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="auth-card">
+          <h2 class="publish-h2">JavaScript is required</h2>
+          <p class="auth-note">Enable JavaScript to apply for a PlayOS publisher account.</p>
+        </div>
+      </noscript>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-bottom">
+        <span>© 2026 PlayOS Foundation</span>
+        <span>Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
