@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Static checks for the playos.dev site (Sprint 141).
+"""Static checks for the playos.dev site (Sprint 141, extended in Sprint 144).
 
 Validates every HTML page under site/: well-formed HTML, required meta and
 landmarks, internal links and anchors, referenced assets, copy-button targets
-and data JSON references.  Data snapshot schemas are validated separately by
+and data JSON references.  Sprint 144 adds the page classes (full/auth),
+indexable-page metadata (canonical, Open Graph, Twitter card, color-scheme),
+JSON-LD on the landing page, the footer-legal trust row, and robots.txt /
+sitemap.xml validation.  Data snapshot schemas are validated separately by
 `tools/gen-site-data.py --check` (run by tools/check-site.sh).
 
 stdlib only. Exit 0 when clean, 1 on findings.
 """
 
+import json
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -22,14 +27,24 @@ VOID_ELEMENTS = {
     "param", "source", "track", "wbr",
 }
 # Pages with a full site chrome that must offer the skip link + main landmark.
-FULL_PAGES = {"index.html", "install.html", "developers.html", "publishers.html", "404.html"}
+FULL_PAGES = {
+    "index.html", "install.html", "developers.html", "publishers.html", "404.html",
+    "privacy.html", "terms.html", "governance.html", "brand.html", "security.html",
+}
+# FULL_PAGES without the 404: pages that carry canonical/OG/Twitter metadata and
+# are listed in sitemap.xml.
+INDEXABLE_PAGES = FULL_PAGES - {"404.html"}
 # Redirect shims and the BFF-hosted publisher page share the auth chrome.
 AUTH_PAGES = {"signin.html", "signup.html", "publish.html"}
+TRUST_PAGES = {"privacy.html", "terms.html", "governance.html", "brand.html", "security.html"}
 DATA_FILES = {
     "shipped": "shipped.json",
     "store-snapshot": "store-snapshot.json",
     "releases": "releases.json",
 }
+SITE_ORIGIN = "https://playos.dev"
+OG_IMAGE = SITE_ORIGIN + "/assets/og.png"
+SITEMAP_URL = SITE_ORIGIN + "/sitemap.xml"
 
 
 class PageParser(HTMLParser):
@@ -50,6 +65,11 @@ class PageParser(HTMLParser):
         self.scripts = []
         self.site_data = []      # (value, line)
         self.copy_targets = []   # (value, line)
+        self.canonical = ""
+        self.anchors = []        # (href, classes, line)
+        self.ldjson_blocks = []
+        self.in_ldjson = False
+        self.ldjson_parts = []
 
     def handle_starttag(self, tag, attrs):
         attrd = {k.lower(): (v or "") for k, v in attrs}
@@ -76,15 +96,19 @@ class PageParser(HTMLParser):
             self.ids.add(attrd["id"])
         if tag == "a":
             href = attrd.get("href", "")
-            if href and "skip-link" in attrd.get("class", "").split():
+            classes = set(attrd.get("class", "").split())
+            if href and "skip-link" in classes:
                 self.skip_links += 1
             if href:
                 self.links.append(("a@href", href, line))
+                self.anchors.append((href, classes, line))
         if tag == "link":
             href = attrd.get("href", "")
             rel = attrd.get("rel", "")
             if "stylesheet" in rel.split() and href:
                 self.stylesheets.append(href)
+            if "canonical" in rel.split() and href:
+                self.canonical = href
             if href:
                 self.links.append(("link@href", href, line))
         if tag == "script":
@@ -92,6 +116,9 @@ class PageParser(HTMLParser):
             if src:
                 self.scripts.append(src)
                 self.links.append(("script@src", src, line))
+            if attrd.get("type", "").lower() == "application/ld+json":
+                self.in_ldjson = True
+                self.ldjson_parts = []
         if tag == "img" and attrd.get("src"):
             self.links.append(("img@src", attrd["src"], line))
         if tag == "source":
@@ -124,6 +151,10 @@ class PageParser(HTMLParser):
             self.stack.pop()
             if tag == "title":
                 self.in_title = False
+            if tag == "script" and self.in_ldjson:
+                self.ldjson_blocks.append("".join(self.ldjson_parts))
+                self.in_ldjson = False
+                self.ldjson_parts = []
             return
         self.errors.append(
             "line %d: closing </%s> does not match open <%s> (line %d)" % (self.getpos()[0], tag, top, line)
@@ -137,6 +168,8 @@ class PageParser(HTMLParser):
     def handle_data(self, data):
         if self.in_title:
             self.title_parts.append(data)
+        if self.in_ldjson:
+            self.ldjson_parts.append(data)
 
     def finish(self):
         for tag, line in self.stack:
@@ -147,6 +180,26 @@ class PageParser(HTMLParser):
 def is_external(url):
     parts = urlsplit(url)
     return bool(parts.scheme) and parts.scheme not in ("",)
+
+
+def ldjson_types(value, found):
+    if isinstance(value, dict):
+        t = value.get("@type")
+        if isinstance(t, str):
+            found.add(t)
+        elif isinstance(t, list):
+            found.update(x for x in t if isinstance(x, str))
+        for child in value.values():
+            ldjson_types(child, found)
+    elif isinstance(value, list):
+        for child in value:
+            ldjson_types(child, found)
+
+
+def expected_canonical(name):
+    if name == "index.html":
+        return SITE_ORIGIN + "/"
+    return SITE_ORIGIN + "/" + name
 
 
 def check_page(path, parsed_pages):
@@ -166,11 +219,17 @@ def check_page(path, parsed_pages):
         errors.append('<html lang="en"> is required')
     if not "".join(parser.title_parts).strip():
         errors.append("missing <title>")
-    for meta_name in ("viewport", "description", "theme-color"):
+    for meta_name in ("viewport", "description", "theme-color", "color-scheme"):
         if not parser.meta.get(meta_name):
             errors.append("missing <meta name=%s>" % meta_name)
+    if parser.meta.get("color-scheme") and parser.meta["color-scheme"].strip().lower() != "dark":
+        errors.append('<meta name="color-scheme" content="dark"> is required')
     if not parser.stylesheets:
         errors.append("no stylesheet linked")
+    if "assets/tokens.css?v=1" not in parser.stylesheets:
+        errors.append("missing assets/tokens.css?v=1 stylesheet")
+    if "assets/style.css?v=5" not in parser.stylesheets:
+        errors.append("missing assets/style.css?v=5 stylesheet")
 
     if name in FULL_PAGES:
         if parser.skip_links != 1:
@@ -180,11 +239,54 @@ def check_page(path, parsed_pages):
             errors.append('expected a single <main id="main">')
         if parser.h1_count != 1:
             errors.append("expected exactly one <h1> (found %d)" % parser.h1_count)
+        if 'data-goatcounter="https://playos.goatcounter.com/count"' not in raw or "//gc.zgo.at/count.js" not in raw:
+            errors.append("missing GoatCounter script on a full page")
+        if "assets/site.js?v=2" not in parser.scripts:
+            errors.append("missing assets/site.js?v=2 script")
     elif name in AUTH_PAGES:
         if not parser.main_tags:
             errors.append("missing <main>")
     else:
         errors.append("unclassified page %s (add it to FULL_PAGES or AUTH_PAGES)" % name)
+
+    if name in INDEXABLE_PAGES:
+        want_canonical = expected_canonical(name)
+        if parser.canonical != want_canonical:
+            errors.append('canonical is %r, expected %r' % (parser.canonical, want_canonical))
+        for key in ("og:title", "og:description", "og:type", "og:url", "og:image",
+                    "twitter:card", "twitter:title", "twitter:description", "twitter:image"):
+            if not parser.meta.get(key):
+                errors.append("missing <meta ...=%s>" % key)
+        if parser.meta.get("og:url") and parser.meta["og:url"] != want_canonical:
+            errors.append("og:url is %r, expected %r" % (parser.meta["og:url"], want_canonical))
+        if parser.meta.get("og:image") and parser.meta["og:image"] != OG_IMAGE:
+            errors.append("og:image is %r, expected %r" % (parser.meta["og:image"], OG_IMAGE))
+        if parser.meta.get("twitter:image") and parser.meta["twitter:image"] != OG_IMAGE:
+            errors.append("twitter:image is %r, expected %r" % (parser.meta["twitter:image"], OG_IMAGE))
+        if parser.meta.get("twitter:card") and parser.meta["twitter:card"] != "summary_large_image":
+            errors.append('twitter:card must be "summary_large_image"')
+
+    # Every page links the trust pages from the footer-legal row.
+    anchor_hrefs = set(href for href, _classes, _line in parser.anchors)
+    missing_trust = sorted(TRUST_PAGES - anchor_hrefs)
+    if missing_trust:
+        errors.append("footer legal links missing: " + " ".join(missing_trust))
+    if "footer-legal" not in raw:
+        errors.append("missing .footer-legal row")
+
+    # JSON-LD: every block must parse; index carries Organization + WebSite.
+    types = set()
+    for block in parser.ldjson_blocks:
+        try:
+            doc = json.loads(block)
+        except ValueError as exc:
+            errors.append("invalid application/ld+json: %s" % exc)
+            continue
+        ldjson_types(doc, types)
+    if name == "index.html":
+        for want in ("Organization", "WebSite"):
+            if want not in types:
+                errors.append("index.html JSON-LD missing @type %s" % want)
 
     # Internal links resolve to files; anchors exist in the target page.
     for attr, value, line in parser.links:
@@ -231,6 +333,49 @@ def check_page(path, parsed_pages):
     return errors
 
 
+def check_discoverability_files():
+    errors = []
+
+    robots = SITE / "robots.txt"
+    if not robots.is_file():
+        errors.append("missing site/robots.txt")
+    else:
+        lines = [line.strip() for line in robots.read_text(encoding="utf-8").splitlines()]
+        for want in ("User-agent: *", "Allow: /", "Disallow: /signin.html",
+                     "Disallow: /signup.html", "Disallow: /publish.html",
+                     "Sitemap: " + SITEMAP_URL):
+            if want not in lines:
+                errors.append("robots.txt missing line %r" % want)
+
+    sitemap = SITE / "sitemap.xml"
+    if not sitemap.is_file():
+        errors.append("missing site/sitemap.xml")
+    else:
+        try:
+            root = ET.fromstring(sitemap.read_text(encoding="utf-8"))
+        except ET.ParseError as exc:
+            errors.append("sitemap.xml is not valid XML: %s" % exc)
+        else:
+            ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            locs = [el.text.strip() for el in root.iter(ns + "loc") if el.text]
+            expected = {expected_canonical(name) for name in INDEXABLE_PAGES}
+            missing = sorted(expected - set(locs))
+            extra = sorted(set(locs) - expected)
+            if missing:
+                errors.append("sitemap.xml missing URLs: " + " ".join(missing))
+            if extra:
+                errors.append("sitemap.xml has unexpected URLs: " + " ".join(extra))
+            for loc in locs:
+                parts = urlsplit(loc)
+                if parts.netloc != "playos.dev":
+                    errors.append("sitemap.xml URL is not on playos.dev: %s" % loc)
+                    continue
+                rel = parts.path.lstrip("/") or "index.html"
+                if not (SITE / rel).is_file():
+                    errors.append("sitemap.xml URL has no page: %s" % loc)
+    return errors
+
+
 def main():
     if not SITE.is_dir():
         print("FAIL  site/ directory not found", file=sys.stderr)
@@ -256,6 +401,13 @@ def main():
                 print("FAIL  %s: %s" % (page.name, err))
         else:
             print("ok    %s" % page.name)
+    errors = check_discoverability_files()
+    if errors:
+        failures += len(errors)
+        for err in errors:
+            print("FAIL  discoverability: %s" % err)
+    else:
+        print("ok    robots.txt and sitemap.xml")
     if failures:
         print("%d site issue(s) found" % failures, file=sys.stderr)
         return 1

@@ -449,6 +449,11 @@ footer {
 
 }
 .footer-bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--faint); font-size: 13px; }
+.footer-legal { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; }
+.footer-legal a { color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .footer-legal a:hover { color: var(--text); }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {

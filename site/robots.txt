@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /signin.html
+Disallow: /signup.html
+Disallow: /publish.html
+
+Sitemap: https://playos.dev/sitemap.xml

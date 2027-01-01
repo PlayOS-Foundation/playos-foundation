@@ -1,0 +1,18 @@
+{
+  "name": "playos-foundation-web-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dev/CI browser checks for playos.dev: Playwright smoke, axe, visual baselines and Lighthouse budgets (Sprint 144)",
+  "scripts": {
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots",
+    "links": "python3 links.py",
+    "lighthouse": "lhci autorun --config=lighthouserc.json",
+    "lighthouse:desktop": "lhci autorun --config=lighthouserc.desktop.json"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1"
+  }
+}

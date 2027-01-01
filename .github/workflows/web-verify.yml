@@ -1,0 +1,68 @@
+name: web-verify
+
+on:
+  push:
+    paths:
+      - 'site/**'
+      - 'tools/**'
+      - 'docs/**'
+      - '.github/workflows/web-verify.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'tools/**'
+      - 'docs/**'
+      - '.github/workflows/web-verify.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check public auth wiring (Sprint 103 / 141)
+        run: bash tools/check-public-auth.sh
+
+      - name: Check web design tokens (Sprint 143)
+        run: bash tools/check-web-tokens.sh
+
+      - name: Check fonts (Sprint 143)
+        run: python3 tools/build-fonts.py --check
+
+      - name: Check site pages, links and data snapshots (Sprint 141 / 144)
+        run: bash tools/check-site.sh
+
+      - name: Check external links (Sprint 144)
+        run: python3 tools/web/links.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+
+      - name: Install browser test tooling
+        working-directory: tools/web
+        run: npm ci
+
+      - name: Install Chromium
+        working-directory: tools/web
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser smoke, axe and visual baselines (Sprint 144)
+        working-directory: tools/web
+        run: npx playwright test
+
+      - name: Lighthouse budgets — mobile landing and desktop install (Sprint 144)
+        working-directory: tools/web
+        run: |
+          python3 serve.py 8080 &
+          for i in $(seq 1 20); do
+            curl -fsS -o /dev/null http://127.0.0.1:8080/ && break
+            sleep 0.5
+          done
+          export CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
+          npx lhci autorun --config=lighthouserc.json
+          npx lhci autorun --config=lighthouserc.desktop.json

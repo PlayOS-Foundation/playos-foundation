@@ -45,6 +45,21 @@
     return href && href.indexOf("https://github.com/PlayOS-Foundation/playos-refdistro/releases/") === 0;
   }
 
+  /* ---------- Privacy-friendly funnel events (Sprint 144) ---------- */
+
+  function trackEvent(name) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: "/event/" + name, title: name });
+      }
+    } catch (err) { /* analytics must never break navigation */ }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var node = ev.target && ev.target.closest ? ev.target.closest("[data-gc-event]") : null;
+    if (node) trackEvent(node.getAttribute("data-gc-event"));
+  });
+
   /* ---------- Mobile nav ---------- */
 
   function initNav() {
@@ -197,6 +212,7 @@
         } else {
           a.href = link;
         }
+        a.setAttribute("data-gc-event", /^https:\/\//.test(link) ? "docs-link" : (link.indexOf("publishers") !== -1 ? "become-publisher" : "docs-link"));
         a.textContent = "Learn more →";
         card.appendChild(a);
       }
@@ -224,6 +240,7 @@
       var href = "https://store.playos.dev/app/" + encodeURIComponent(item.app_id);
       var card = el("a", "spot-card");
       card.href = href;
+      card.setAttribute("data-gc-event", "open-store");
       var icon = el("div", "spot-icon");
       var iconUrl = isStoreUrl(item.icon_url) ? allowedUrl(item.icon_url, [STORE_HOST]) : null;
       if (iconUrl) {
@@ -266,6 +283,7 @@
     tagLink.href = page || "https://github.com/PlayOS-Foundation/playos-refdistro/releases";
     tagLink.target = "_blank";
     tagLink.rel = "noopener";
+    tagLink.setAttribute("data-gc-event", "install-download");
     intro.appendChild(tagLink);
     if (images.published_at) {
       intro.appendChild(document.createTextNode(" · " + String(images.published_at).slice(0, 10)));
@@ -280,6 +298,7 @@
       var main = el("div", "download-main");
       var link = el("a", "download-name", asset.name);
       link.href = url;
+      link.setAttribute("data-gc-event", "install-download");
       main.appendChild(link);
       var size = formatSize(asset.size);
       if (size) main.appendChild(el("span", "download-size", size));
@@ -302,6 +321,7 @@
     var main = el("div", "download-main");
     var link = el("a", "download-name", dev.bundle.name);
     link.href = isReleaseUrl(dev.bundle.url) ? dev.bundle.url : "#";
+    link.setAttribute("data-gc-event", "install-download");
     main.appendChild(link);
     var size = formatSize(dev.bundle.size);
     if (size) main.appendChild(el("span", "download-size", size));
@@ -316,6 +336,7 @@
       a.href = manifest;
       a.target = "_blank";
       a.rel = "noopener";
+      a.setAttribute("data-gc-event", "install-download");
       note.appendChild(a);
       host.appendChild(note);
     }
@@ -333,6 +354,7 @@
       link.href = allowedUrl(prod.page_url, [GITHUB_HOST]) || "https://github.com/PlayOS-Foundation/playos-refdistro/releases";
       link.target = "_blank";
       link.rel = "noopener";
+      link.setAttribute("data-gc-event", "install-download");
       p.appendChild(link);
       host.appendChild(p);
     }
@@ -346,6 +368,7 @@
     var main = el("div", "download-main");
     var link = el("a", "download-name", sdk.name);
     link.href = isReleaseUrl(sdk.url) ? sdk.url : "#";
+    link.setAttribute("data-gc-event", "sdk-download");
     main.appendChild(link);
     var size = formatSize(sdk.size);
     if (size) main.appendChild(el("span", "download-size", size));
@@ -360,6 +383,7 @@
       a.href = checksum;
       a.target = "_blank";
       a.rel = "noopener";
+      a.setAttribute("data-gc-event", "sdk-download");
       note.appendChild(a);
       host.appendChild(note);
     }

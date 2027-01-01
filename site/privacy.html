@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — PlayOS Foundation</title>
+  <meta name="description" content="What playos.dev, PlayOSUniverse accounts and the PlayOS Store collect, how GoatCounter analytics work, and which cookies exist.">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Privacy — PlayOS Foundation">
+  <meta property="og:description" content="What playos.dev and PlayOSUniverse collect: email/password accounts, sealed device tokens, optional cloud saves, publisher applications, cookieless analytics and the essential session cookie.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playos.dev/privacy.html">
+  <meta property="og:image" content="https://playos.dev/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy — PlayOS Foundation">
+  <meta name="twitter:description" content="What playos.dev and PlayOSUniverse collect: email/password accounts, sealed device tokens, optional cloud saves, publisher applications, cookieless analytics and the essential session cookie.">
+  <meta name="twitter:image" content="https://playos.dev/assets/og.png">
+  <link rel="canonical" href="https://playos.dev/privacy.html">
+  <meta name="theme-color" content="#06142e">
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/tokens.css?v=1">
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <script data-goatcounter="https://playos.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <script src="assets/config.js?v=4"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
+          <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#5cc8ff" stroke-opacity="0.4"/>
+          <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
+        </svg>
+        <span class="brand-name">PlayOS</span>
+        <span class="brand-sub">Foundation</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#today">For players</a>
+        <a href="install.html" data-gc-event="get-playos">Get PlayOS</a>
+        <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Store</a>
+        <a href="developers.html">Developers</a>
+        <a href="publishers.html">Publishers</a>
+        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Docs</a>
+        <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
+        <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>Trust</span>
+      <h1>Privacy</h1>
+      <p class="lede">What playos.dev, PlayOSUniverse accounts and the PlayOS Store collect and why — in plain language. The public site loads no advertising scripts and sets no advertising cookies.</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">The short version</h2>
+        </div>
+        <div class="prose">
+<p>PlayOS is an open-source console operating system built in the open. You can browse playos.dev, the documentation and the Store catalog without an account and without accepting a cookie banner: the site sets no non-essential cookies and loads no cross-site trackers.</p>
+<p>An account is only needed to sign in to the PlayOS Store, link a device, use optional cloud services in games, or apply to become a publisher.</p>
+        </div>
+      </div>
+    </section>
+    <section class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">PlayOSUniverse accounts</h2>
+        </div>
+        <div class="prose">
+<p>Accounts are handled by the self-hosted PlayOSUniverse identity service at <code>auth.playos.dev</code>, built on Keycloak, using an email address and a password. Social identity providers are not offered today.</p>
+<p>After signing in, the authentication backend (BFF) keeps your session in an essential cookie named <code>playos_session</code>. It exists only to keep you signed in — it is not used for advertising or analytics, and because only essential cookies are set there is no consent banner.</p>
+        </div>
+      </div>
+    </section>
+    <section class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Devices and cloud services</h2>
+        </div>
+        <div class="prose">
+<p>Linking a PlayOS device uses a short code entered at <code>auth.playos.dev/activate</code>. Device-link tokens are sealed on the device; the account service stores a device record and issue metadata, not your game saves.</p>
+<p>Cloud saves, leaderboards and achievements are opt-in per game. When a game uses cloud services, its save data and score or achievement records are stored under your account. Games that do not use them keep everything on the device under the local profile.</p>
+        </div>
+      </div>
+    </section>
+    <section class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Publisher applications</h2>
+        </div>
+        <div class="prose">
+<p>Applying to become a publisher at <code>auth.playos.dev/publisher</code> stores your publisher name, optional website and application answers in the account and marketplace services so an admin can review the application. Approved publishers sign packages that the PlayOS Store lists and serves as downloads.</p>
+        </div>
+      </div>
+    </section>
+    <section class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Analytics</h2>
+        </div>
+        <div class="prose">
+<p>playos.dev uses <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> (<code>playos.goatcounter.com</code>) for cookieless page-view counting. It records the page path and a small set of named funnel events — for example when a download link or the Store call-to-action is clicked — without cookies, without fingerprinting and without storing your IP address.</p>
+        </div>
+      </div>
+    </section>
+    <section class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Your choices</h2>
+        </div>
+        <div class="prose">
+<p>You can delete local profiles and device data at any time on the device. For account deletion or cloud-data questions, reach the project through the <a href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">PlayOS-Foundation GitHub organization</a>; the reference deployment does not yet offer self-service account deletion.</p>
+        </div>
+      </div>
+    </section>
+    <section class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Changes</h2>
+        </div>
+        <div class="prose">
+<p>This page describes the current reference deployment. Updates are recorded in the public repository history, and material changes are noted in the project's sprint documents.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" style="margin-bottom:12px">
+            <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
+              <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
+            </svg>
+            <span class="brand-name">PlayOS</span>
+          </a>
+          <p>A console operating system for gaming PCs — the ASUS ROG Ally today, with Intel PCs with AMD and NVIDIA GPUs on the way. Open source, built in the open.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="index.html#what">What is PlayOS</a>
+          <a href="index.html#today">For players</a>
+          <a href="index.html#screenshots">Screenshots</a>
+          <a href="index.html#coming">Coming next</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get started</h4>
+          <a href="install.html" data-gc-event="get-playos">Get PlayOS</a>
+          <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">PlayOS Store</a>
+          <a href="developers.html">Developers</a>
+          <a href="publishers.html">For publishers</a>
+        </div>
+        <div class="footer-col">
+          <h4>PlayOSUniverse</h4>
+          <a href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
+          <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
+          <a href="https://auth.playos.dev/activate">Link a device</a>
+        </div>
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Documentation</a>
+          <a href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link">Build guide</a>
+          <a href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener" data-gc-event="docs-link">Roadmap</a>
+          <a class="gh" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PlayOS Foundation</span>
+        <span>Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
+      </div>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="governance.html">Governance</a>
+        <a href="brand.html">Brand</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/auth.js?v=4"></script>
+  <script src="assets/site.js?v=2"></script>
+</body>
+</html>

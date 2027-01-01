@@ -15,13 +15,61 @@ directory read-only at `https://auth.playos.dev/` (including `/publisher`).
   data snapshots near the download table need HTTP, not `file://`)
 - Pages: `index.html` (landing), `install.html` (Get PlayOS), `developers.html`
   (SDK quickstart, templates, samples, agent-native tooling), `publishers.html`
-  (publishing pipeline, channels, self-hosting), `404.html`, `signin.html` /
-  `signup.html` (auth redirect shims), `publish.html` (served at
-  `https://auth.playos.dev/publisher`).
+  (publishing pipeline, channels, self-hosting), `privacy.html`, `terms.html`,
+  `governance.html`, `brand.html`, `security.html` (trust pages, footer-legal row
+  on every page), `404.html`, `signin.html` / `signup.html` (auth redirect shims),
+  `publish.html` (served at `https://auth.playos.dev/publisher`).
 
 ### Data snapshots (Sprint 141)
 
 `site/data/` holds small JSON files rendered progressively by `site/assets/site.js`:
+
+
+### Trust pages, discoverability and analytics (Sprint 144)
+
+- **Trust pages:** `privacy.html`, `terms.html`, `governance.html`, `brand.html`,
+  `security.html` — full chrome, linked from the `.footer-legal` row of every page.
+  `tools/check_site.py` classifies them as `FULL_PAGES` and requires the footer row,
+  canonical/OG/Twitter metadata (`INDEXABLE_PAGES`), `color-scheme`, the GoatCounter
+  script and `assets/site.js?v=2` on every full page.
+- **Discoverability:** `site/robots.txt` (disallows the auth shims, links the sitemap) and
+  `site/sitemap.xml` (the 9 public URLs: index, install, developers, publishers + 5 trust
+  pages). Every indexable page carries canonical, `og:*`, `twitter:*` (`summary_large_image`)
+  and `<meta name="color-scheme" content="dark">`; `index.html` adds JSON-LD `Organization` +
+  `WebSite`. `check-site.sh` validates all of it.
+- **Analytics:** GoatCounter (`playos.goatcounter.com`, cookieless) loads on every full page;
+  `site.js` exposes `trackEvent(name)` (a no-op without `window.goatcounter`) and one delegated
+  click listener for `[data-gc-event]`. Events: `get-playos`, `install-download`, `sdk-download`,
+  `open-store`, `become-publisher`, `docs-link` — on static anchors and on the links rendered
+  from `site/data/*.json`. No other trackers or cookies; the BFF `playos_session` cookie is the
+  only cookie and is essential (see `privacy.html`).
+
+### Browser checks, Lighthouse and external links (Sprint 144, dev/CI only)
+
+`tools/web/` is a dev-only Node package (never shipped under `site/`):
+
+```sh
+cd tools/web
+npm ci
+npx playwright install chromium
+npx playwright test                  # smoke, axe (0 serious/critical) + visual baselines
+python3 links.py                     # external link checker (all https anchors in site/*.html)
+python3 serve.py 8090 &              # static server used by the suites and Lighthouse
+CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')" \
+  npx lhci autorun --config=lighthouserc.json          # mobile landing budgets
+CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')" \
+  npx lhci autorun --config=lighthouserc.desktop.json  # desktop install.html budgets
+```
+
+`PORT` overrides the default 8080 locally (`PORT=8090 npx playwright test`; LHCI configs pin
+8080 so copy them to a temp file for a custom port). Visual baselines live in
+`tools/web/tests/visual.spec.js-snapshots/` and are refreshed intentionally with
+`npx playwright test tests/visual.spec.js --update-snapshots` (reduced motion, frozen clock,
+blocked external requests). Lighthouse asserts performance ≥ 0.85, accessibility ≥ 0.95,
+best-practices ≥ 0.90, SEO ≥ 0.90, LCP ≤ 2.0 s, CLS ≤ 0.05, TBT ≤ 200 ms, script ≤ 80 KB,
+stylesheet ≤ 50 KB, image ≤ 800 KB; external hosts are blocked and `is-on-https` is skipped
+because the suite runs against a local HTTP server. All of it runs in
+`.github/workflows/web-verify.yml` (push + pull_request); `deploy.yml` stays unchanged.
 
 | File | Source | Notes |
 |---|---|---|
@@ -64,7 +112,8 @@ bash tools/check-web-tokens.sh    # canonical tokens pin, no token re-declaratio
 bash tools/check-site.sh          # data snapshots + HTML well-formedness, links/anchors, meta/landmarks, no build tooling
 ```
 
-All three run in the Pages deploy workflow.
+All three run in the Pages deploy workflow and in `web-verify.yml` (together with the
+browser suites, `links.py` and Lighthouse budgets).
 
 ### Identity, Store and publishing wiring
 

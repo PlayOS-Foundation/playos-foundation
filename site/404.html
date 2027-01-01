@@ -7,9 +7,10 @@
   <meta name="description" content="This PlayOS page does not exist. Jump to Get PlayOS, the developer hub, publishers or the store.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#06142e">
+  <meta name="color-scheme" content="dark">
   <link rel="preload" href="assets/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/tokens.css?v=1">
-  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/config.js?v=4"></script>
@@ -22,7 +23,7 @@
 
   <nav class="nav" aria-label="Main">
     <div class="wrap nav-inner">
-      <a class="brand" href="index.html" aria-label="PlayOS home">
+      <a class="brand" href="index.html">
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
           <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#5cc8ff" stroke-opacity="0.4"/>
@@ -33,11 +34,11 @@
       </a>
       <div class="nav-links" id="nav-links">
         <a href="index.html#today">For players</a>
-        <a href="install.html">Get PlayOS</a>
+        <a href="install.html" data-gc-event="get-playos">Get PlayOS</a>
         <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Store</a>
         <a href="developers.html">Developers</a>
         <a href="publishers.html">Publishers</a>
-        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Docs</a>
+        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Docs</a>
         <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
         <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
       </div>
@@ -45,18 +46,18 @@
     </div>
   </nav>
 
-  <main id="main" class="wrap" style="min-height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:720px;padding-top:48px;padding-bottom:48px">
+  <main id="main" tabindex="-1" class="wrap" style="min-height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:720px;padding-top:48px;padding-bottom:48px">
     <p class="section-kicker">404</p>
     <h1 style="margin:8px 0 12px;font-size:40px;letter-spacing:-0.03em">Level not found</h1>
     <p class="muted" style="margin:0 0 22px">This page doesn't exist. It may have been moved or never shipped.</p>
     <p class="muted" style="margin:0 0 20px">Try one of these instead:</p>
     <ul class="prose" style="margin:0 0 26px">
       <li><a href="index.html">PlayOS home</a></li>
-      <li><a href="install.html">Get PlayOS</a></li>
+      <li><a href="install.html" data-gc-event="get-playos">Get PlayOS</a></li>
       <li><a href="developers.html">Developer hub</a></li>
       <li><a href="publishers.html">Publish to the Store</a></li>
-      <li><a href="https://store.playos.dev/" target="_blank" rel="noopener">PlayOS Store</a></li>
-      <li><a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Documentation</a></li>
+      <li><a href="https://store.playos.dev/" target="_blank" rel="noopener" data-gc-event="open-store">PlayOS Store</a></li>
+      <li><a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Documentation</a></li>
     </ul>
     <a class="btn btn-primary" href="index.html">Back to PlayOS</a>
   </main>
@@ -67,10 +68,17 @@
         <span>© 2026 PlayOS Foundation</span>
         <span>Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
       </div>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="governance.html">Governance</a>
+        <a href="brand.html">Brand</a>
+        <a href="security.html">Security</a>
+      </div>
     </div>
   </footer>
 
   <script src="assets/auth.js?v=4"></script>
-  <script src="assets/site.js?v=1"></script>
+  <script src="assets/site.js?v=2"></script>
 </body>
 </html>
