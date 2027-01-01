@@ -28,6 +28,9 @@ jobs:
       - name: Check web design tokens (Sprint 143)
         run: bash tools/check-web-tokens.sh
 
+      - name: Install font tooling (Sprint 143 check)
+        run: python3 -m pip install --quiet fonttools brotli
+
       - name: Check fonts (Sprint 143)
         run: python3 tools/build-fonts.py --check
 
