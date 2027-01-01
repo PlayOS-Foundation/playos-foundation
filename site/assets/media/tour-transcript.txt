@@ -1,0 +1,33 @@
+PlayOS tour — transcript and capture notes
+===========================================
+
+Clip: tour.webm (VP9) / tour.mp4 (H.264), 1280x720, 25 seconds, silent, 2 fps
+Poster: tour-poster.webp
+Captions: tour-captions.vtt
+
+00:00 – 00:01.5  Boot splash
+The PlayOS logo on a dark blue animated background while the shell starts.
+
+00:01.5 – 00:03  Profile picker
+Player 1 is selected alongside Guest and Add User — the local profile selection
+shown at boot on the reference handheld.
+
+00:03 – 00:25  SDK Reference sample running
+The PlayOS SDK Reference 1.0.3 sample launched on the real PlayOS host session:
+an animated particle scene with a frame-rate counter, the quality/power/profile
+readout (BALANCED), and the run/frames/save path overlay. The frame counter
+advances across the clip.
+
+How it was captured
+-------------------
+The clip is a real screen capture of the PlayOS host session (the same
+compositor, shell, overlay and session-profile runtime used on the device)
+running under headless Weston, taken with the shell SIGUSR1 screencopy path at
+roughly 1.7 fps and encoded at 2 fps. No frames were rendered or edited.
+
+Limits of this capture: the host session has no controller/keyboard forwarding
+(playos-spec desktop-session.md), so interactive navigation and the in-game
+overlay cannot be scripted on the capture host; the clip therefore shows boot →
+profile picker → a launched game, and is silent because the session has no
+audio device. The interactive demo (demo.html) and the full-resolution
+screenshot tour cover the rest of the flow.

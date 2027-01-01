@@ -18,6 +18,7 @@ const CONTENT_PAGES = [
   "brand.html",
   "security.html",
   "404.html",
+  "demo.html",
 ];
 
 // Auth shims and the BFF-hosted publisher page are exercised separately.

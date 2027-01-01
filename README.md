@@ -52,13 +52,13 @@ directory read-only at `https://auth.playos.dev/` (including `/publisher`).
 cd tools/web
 npm ci
 npx playwright install chromium
-npx playwright test                  # smoke, axe (0 serious/critical) + visual baselines
+npx playwright test                  # smoke, axe (0 serious/critical), interaction + visual baselines
 python3 links.py                     # external link checker (all https anchors in site/*.html)
 python3 serve.py 8090 &              # static server used by the suites and Lighthouse
 CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')" \
-  npx lhci autorun --config=lighthouserc.json          # mobile landing budgets
+  npx lhci autorun --config=lighthouserc.json          # mobile landing + demo.html budgets
 CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')" \
-  npx lhci autorun --config=lighthouserc.desktop.json  # desktop install.html budgets
+  npx lhci autorun --config=lighthouserc.desktop.json  # desktop install.html + demo.html budgets
 ```
 
 `PORT` overrides the default 8080 locally (`PORT=8090 npx playwright test`; LHCI configs pin
@@ -102,14 +102,30 @@ snapshots together with site changes.
   subset coverage. `@font-face` uses WOFF2 only; the full pages preload the display face (and the
   body face on the landing page) with `crossorigin`.
 - `docs/web-motion.md` is the motion specification (tokens, stagger, triggers, pointer gating,
-  reduced motion, instant history scroll restoration).
+  reduced motion, controller section scroll, instant history scroll restoration).
+
+### Tour media and interactive preview (Sprint 148)
+
+- `tools/build-media.py --all` regenerates the responsive WebP derivatives for the 12 screenshot
+  sources (`site/assets/screenshots/<name>-{640,1280,1920}.webp`) plus `derivatives.json`
+  (source/derivative hashes); `--check` validates them (needs Pillow with WebP; it is installed in
+  `web-verify.yml`). The `.png` originals stay as the `<picture>` fallback.
+- `tools/capture-tour.sh` captures the 25 s silent tour clip from the real PlayOS host session
+  under headless Weston (`site/assets/media/{tour.webm,tour.mp4,tour-poster.webp}` + captions /
+  transcript / `README.md`); see that README for the capture limits (no session input forwarding).
+- Landing page scripts: `site/assets/gamepad.js` (shared Gamepad API helper), `site/assets/tour.js`
+  (carousel, lightbox, hero A/B, D-pad section jumps, connected indicator); `demo.html` uses
+  `site/assets/demo.js` for the Home/Library/Store preview. Tests: `tools/web/tests/interaction.spec.js`
+  (synthetic gamepad via `navigator.getGamepads` init script + keyboard), plus `demo.html` in the
+  shared smoke/axe/visual loops.
 
 ### Site checks
 
 ```sh
 bash tools/check-public-auth.sh   # identity wiring: config.js first, redirect shim, Store links, no stale copy, JS syntax
 bash tools/check-web-tokens.sh    # canonical tokens pin, no token re-declarations, shared component classes
-bash tools/check-site.sh          # data snapshots + HTML well-formedness, links/anchors, meta/landmarks, no build tooling
+bash tools/check-site.sh          # data snapshots + HTML well-formedness, links/anchors/srcset, meta/landmarks, no build tooling
+python3 tools/build-media.py --check  # committed WebP derivatives + manifest (needs Pillow)
 ```
 
 All three run in the Pages deploy workflow and in `web-verify.yml` (together with the

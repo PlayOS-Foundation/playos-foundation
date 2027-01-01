@@ -14,6 +14,8 @@ async function settle(page, name) {
     await page.waitForSelector(".shipped-item");
   } else if (name === "install.html" || name === "developers.html") {
     await page.waitForSelector(".download-row");
+  } else if (name === "demo.html") {
+    await page.waitForSelector("#demo-app.demo-ready .demo-rail-item");
   }
   await page.waitForTimeout(100);
 }

@@ -61,7 +61,12 @@ scroll timeline. With reduced motion the content is identical; only the transiti
 
 ## 5. Scroll behaviour
 
-- Anchor links and `html { scroll-behavior: smooth }` are the only smooth scrolling.
+- Anchor links, `html { scroll-behavior: smooth }` and **explicit controller-driven section jumps**
+  are the only smooth scrolling. The landing page's gamepad D-pad scrolls to the next/previous
+  section with `scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })` in
+  DOM order (`what → today → shipped → screenshots → spotlight → coming → publishers →
+  developers`); wheel/touch/scrollbar scrolling is never intercepted and the landing page has
+  no global keyboard shortcuts.
 - History restoration (`back`/`forward`, reload) must be **instant**: the Store portal saves
   `window.scrollY` in `history.state` and restores with
   `window.scrollTo({ top, left: 0, behavior: "instant" })` (`scrollToInstant` in
@@ -73,6 +78,7 @@ scroll timeline. With reduced motion the content is identical; only the transiti
 | Surface | File | Motion |
 |---|---|---|
 | Foundation site | `site/assets/style.css` | `@font-face` WOFF2; `.reveal` (`.js` class + IntersectionObserver in `site.js`); `.terminal-line` reveal + `[data-terminal-replay]`; `.skip-link` slide; `@media (hover: hover) and (pointer: fine)` blocks around every hover rule; carousel `transform var(--motion-reveal) var(--ease-reveal)`; ambient aurora/pulse/blink |
+| Foundation tour + demo (S148) | `site/assets/tour.js`, `site/assets/gamepad.js`, `site/assets/demo.js`, `site/assets/style.css` | `.carousel-slide`/`.lightbox` transitions inherit the reduced-motion collapse (opacity/instant only); gamepad section jumps `scrollIntoView` smooth, `auto` under reduced motion; demo focus changes are CSS border/box-shadow state changes (no movement), no autoplay; `content-visibility: auto` on below-the-fold sections |
 | Store portal | `web/assets/portal.css`, `web/assets/portal.js` | skeleton shimmer (`--motion-shimmer`), pointer-gated hover lifts (`.app-card`, `.btn`, `.spot-*`), `.skip-link`, `.auth-menu` reveal; `portal.js` handles history scroll restore (`scrollToInstant`) and view state changes without animation |
 | BFF auth pages | `playos-cloud/internal/web/server.go` (`activateTmpl`) | shared tokens + `auth.css` card transitions only |
 
@@ -81,6 +87,8 @@ scroll timeline. With reduced motion the content is identical; only the transiti
 - New animation uses a `--motion-*`/`--ease-*` token, or is a documented ambient loop.
 - Hover styling is inside `@media (hover: hover) and (pointer: fine)`.
 - Scroll-driven rules sit inside `@media (prefers-reduced-motion: no-preference)`.
-- With reduced motion emulated, the page renders all content instantly (no hidden `.reveal`).
+- Controller/keyboard-driven scrolling is explicit (gamepad D-pad only), never hijacks wheel/touch.
+- With reduced motion emulated, the page renders all content instantly (no hidden `.reveal`),
+  the carousel does not autoplay and controller section jumps use `behavior: "auto"`.
 - History back/forward on the Store portal restores the scroll position instantly.
 - No animation runs while the user types in a search field.

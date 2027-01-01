@@ -20,12 +20,14 @@
   <link rel="preload" href="assets/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/tokens.css?v=1">
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=6">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <script data-goatcounter="https://playos.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script src="assets/config.js?v=4"></script>
+  <script defer src="assets/gamepad.js?v=1"></script>
+  <script defer src="assets/tour.js?v=1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -71,6 +73,13 @@
           </svg>
           <span>P1</span>
         </span>
+        <span class="status-item status-pad" data-gamepad-status hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/>
+            <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+          </svg>
+          <span>Controller</span>
+        </span>
         <span class="status-item status-clock" id="status-clock">--:--</span>
       </span>
     </div>
@@ -112,6 +121,7 @@
         <div class="cta-row">
           <a class="btn btn-primary" href="install.html" data-gc-event="get-playos">Get PlayOS</a>
           <a class="btn btn-ghost" data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Open the Store</a>
+          <a class="btn btn-ghost" href="demo.html">Try the interface</a>
           <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
             View on GitHub
@@ -359,47 +369,83 @@
         <div class="section-head">
           <div class="section-kicker">On device</div>
           <h2 class="section-title">Straight from the ROG Ally</h2>
-          <p class="section-sub">Unedited captures from a working ASUS ROG Ally running the current build — no mockups, no renders.</p>
+          <p class="section-sub">Unedited captures from a working ASUS ROG Ally running the current build — no mockups, no renders. <a href="demo.html">Try the interface in your browser</a>.</p>
         </div>
 
         <div class="carousel" id="screenshot-carousel" role="region" aria-roledescription="carousel" aria-label="PlayOS screenshots captured on the ROG Ally">
           <div class="carousel-viewport">
             <div class="carousel-track">
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 12">
-                <img src="assets/screenshots/profiles.png" alt="PlayOS profile picker on the ASUS ROG Ally — Player 1 selected alongside Guest and other local profiles" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 12" data-name="profiles" data-caption="PlayOS profile picker — Player 1 selected alongside Guest and other local profiles">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/profiles-640.webp 640w, assets/screenshots/profiles-1280.webp 1280w, assets/screenshots/profiles-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/profiles.png" alt="PlayOS profile picker on the ASUS ROG Ally — Player 1 selected alongside Guest and other local profiles" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 12">
-                <img src="assets/screenshots/home.png" alt="PlayOS Home on the ASUS ROG Ally — PlayOS Store, your games and Game Library on a controller-first shelf" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 12" data-name="home" data-caption="PlayOS Home — Store, games and Game Library on one controller-first shelf">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/home-640.webp 640w, assets/screenshots/home-1280.webp 1280w, assets/screenshots/home-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/home.png" alt="PlayOS Home on the ASUS ROG Ally — PlayOS Store, your games and Game Library on a controller-first shelf" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 12">
-                <img src="assets/screenshots/library.png" alt="PlayOS Game Library on the ASUS ROG Ally — installed games with cover art and search" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 12" data-name="library" data-caption="Game Library — installed games with cover art and search">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/library-640.webp 640w, assets/screenshots/library-1280.webp 1280w, assets/screenshots/library-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/library.png" alt="PlayOS Game Library on the ASUS ROG Ally — installed games with cover art and search" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 12">
-                <img src="assets/screenshots/game-detail.png" alt="Game Detail for Background Scrolling on PlayOS — version, play time, last played and size" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 12" data-name="game-detail" data-caption="Game Detail — version, play time, last played and size">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/game-detail-640.webp 640w, assets/screenshots/game-detail-1280.webp 1280w, assets/screenshots/game-detail-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/game-detail.png" alt="Game Detail for Background Scrolling on PlayOS — version, play time, last played and size" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 12">
-                <img src="assets/screenshots/game.png" alt="Creepers Crawl running full screen on PlayOS on the ASUS ROG Ally" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 12" data-name="game" data-caption="Creepers Crawl running full screen on PlayOS">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/game-640.webp 640w, assets/screenshots/game-1280.webp 1280w, assets/screenshots/game-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/game.png" alt="Creepers Crawl running full screen on PlayOS on the ASUS ROG Ally" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 12">
-                <img src="assets/screenshots/store.png" alt="PlayOS Store catalog on the ASUS ROG Ally — Cel Shading, Colors Palette, Controller Visualizer and C++ Raylib Demo with icons and Install buttons" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 12" data-name="store" data-caption="PlayOS Store catalog — Cel Shading, Colors Palette, Controller Visualizer and C++ Raylib Demo">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/store-640.webp 640w, assets/screenshots/store-1280.webp 1280w, assets/screenshots/store-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/store.png" alt="PlayOS Store catalog on the ASUS ROG Ally — Cel Shading, Colors Palette, Controller Visualizer and C++ Raylib Demo with icons and Install buttons" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 12">
-                <img src="assets/screenshots/store-detail.png" alt="Store Detail for Creepy Cavern Crawl on PlayOS, showing the installed badge, Play and Uninstall" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 12" data-name="store-detail" data-caption="Store Detail for Creepy Cavern Crawl — installed badge, Play and Uninstall">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/store-detail-640.webp 640w, assets/screenshots/store-detail-1280.webp 1280w, assets/screenshots/store-detail-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/store-detail.png" alt="Store Detail for Creepy Cavern Crawl on PlayOS, showing the installed badge, Play and Uninstall" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 12">
-                <img src="assets/screenshots/settings.png" alt="PlayOS Settings hub with Display, Appearance, Audio, Controller &amp; Input, Bluetooth, Performance &amp; Power, Network and Storage areas" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 12" data-name="settings" data-caption="Settings hub — Display, Appearance, Audio, Controller &amp; Input, Bluetooth, Performance &amp; Power, Network, Storage">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/settings-640.webp 640w, assets/screenshots/settings-1280.webp 1280w, assets/screenshots/settings-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/settings.png" alt="PlayOS Settings hub with Display, Appearance, Audio, Controller &amp; Input, Bluetooth, Performance &amp; Power, Network and Storage areas" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="9 of 12">
-                <img src="assets/screenshots/power.png" alt="Performance &amp; Power settings on PlayOS — battery level, temperatures, performance profile, battery limit and TDP preset" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="9 of 12" data-name="power" data-caption="Performance &amp; Power — battery level, temperatures, performance profile, battery limit and TDP preset">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/power-640.webp 640w, assets/screenshots/power-1280.webp 1280w, assets/screenshots/power-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/power.png" alt="Performance &amp; Power settings on PlayOS — battery level, temperatures, performance profile, battery limit and TDP preset" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="10 of 12">
-                <img src="assets/screenshots/network.png" alt="PlayOS Network screen showing Wi-Fi connected, connection details and the downloads queue" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="10 of 12" data-name="network" data-caption="Network — Wi-Fi connected, connection details and the downloads queue">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/network-640.webp 640w, assets/screenshots/network-1280.webp 1280w, assets/screenshots/network-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/network.png" alt="PlayOS Network screen showing Wi-Fi connected, connection details and the downloads queue" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="11 of 12">
-                <img src="assets/screenshots/system.png" alt="PlayOS System screen with updates, screenshot capture, trophies, account, switch user and power options" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="11 of 12" data-name="system" data-caption="System — updates, screenshot capture, trophies, account, switch user and power options">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/system-640.webp 640w, assets/screenshots/system-1280.webp 1280w, assets/screenshots/system-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/system.png" alt="PlayOS System screen with updates, screenshot capture, trophies, account, switch user and power options" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="12 of 12">
-                <img src="assets/screenshots/account.png" alt="PlayOSUniverse account screen on the ROG Ally showing the profile linked on this device" width="1920" height="1080" loading="lazy">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="12 of 12" data-name="account" data-caption="PlayOSUniverse account — the profile linked on this device">
+                <picture>
+                  <source type="image/webp" srcset="assets/screenshots/account-640.webp 640w, assets/screenshots/account-1280.webp 1280w, assets/screenshots/account-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 960px">
+                  <img src="assets/screenshots/account.png" alt="PlayOSUniverse account screen on the ROG Ally showing the profile linked on this device" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
               </div>
             </div>
             <button class="carousel-btn carousel-prev" type="button" aria-label="Previous screenshot">
@@ -409,9 +455,24 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
+          <div class="carousel-controls">
+            <button class="carousel-toggle" id="carousel-toggle" type="button" aria-label="Pause slideshow" aria-pressed="false"><span class="carousel-toggle-label">Pause</span></button>
+            <span class="carousel-counter" id="carousel-counter">1 / 12</span>
+            <button class="btn btn-ghost carousel-fullsize" id="tour-open" type="button">Full size</button>
+          </div>
+          <p class="carousel-slide-caption" id="carousel-caption-text">PlayOS profile picker — Player 1 selected alongside Guest and other local profiles</p>
           <div class="carousel-dots"></div>
           <p class="carousel-caption">Captured on the ASUS ROG Ally (2023) · 1920 × 1080</p>
         </div>
+
+        <figure class="tour-video" id="tour-video">
+          <video controls muted playsinline preload="none" poster="assets/media/tour-poster.webp" width="1280" height="720">
+            <source src="assets/media/tour.webm" type="video/webm">
+            <source src="assets/media/tour.mp4" type="video/mp4">
+            <track kind="captions" src="assets/media/tour-captions.vtt" srclang="en" label="English" default>
+          </video>
+          <figcaption>Silent screen capture (25 s, 2 fps) from the real PlayOS host session: boot → profile picker → SDK Reference sample. <a href="assets/media/tour-transcript.txt">Read the transcript</a>.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -669,100 +730,6 @@
       setInterval(tick, 30000);
     })();
 
-    (function () {
-      var carousel = document.getElementById('screenshot-carousel');
-      if (!carousel) { return; }
-      var track = carousel.querySelector('.carousel-track');
-      var slides = carousel.querySelectorAll('.carousel-slide');
-      var dotsWrap = carousel.querySelector('.carousel-dots');
-      var prevBtn = carousel.querySelector('.carousel-prev');
-      var nextBtn = carousel.querySelector('.carousel-next');
-      var count = slides.length;
-      var index = 0;
-      var timer = null;
-      var AUTOPLAY_MS = 5000;
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      var dots = [];
-      for (var i = 0; i < count; i++) {
-        (function (n) {
-          var dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'carousel-dot';
-          dot.setAttribute('aria-label', 'Go to screenshot ' + (n + 1) + ' of ' + count);
-          dot.addEventListener('click', function () { goTo(n, true); });
-          dotsWrap.appendChild(dot);
-          dots.push(dot);
-        })(i);
-      }
-
-      function goTo(n, userInitiated) {
-        index = ((n % count) + count) % count;
-        track.style.transform = 'translateX(-' + (index * 100) + '%)';
-        for (var i = 0; i < count; i++) {
-          dots[i].classList.toggle('active', i === index);
-          if (i === index) { dots[i].setAttribute('aria-current', 'true'); }
-          else { dots[i].removeAttribute('aria-current'); }
-        }
-        if (userInitiated) { restart(); }
-      }
-      function next() { goTo(index + 1, true); }
-      function prev() { goTo(index - 1, true); }
-
-      function stop() { if (timer) { clearInterval(timer); timer = null; } }
-      function start() {
-        if (reduceMotion) { return; }
-        stop();
-        timer = setInterval(function () { goTo(index + 1, false); }, AUTOPLAY_MS);
-      }
-      function restart() { start(); }
-
-      nextBtn.addEventListener('click', next);
-      prevBtn.addEventListener('click', prev);
-      carousel.addEventListener('mouseenter', stop);
-      carousel.addEventListener('mouseleave', start);
-      carousel.addEventListener('focusin', stop);
-      carousel.addEventListener('focusout', start);
-
-      carousel.setAttribute('tabindex', '0');
-      carousel.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { prev(); e.preventDefault(); }
-        else if (e.key === 'ArrowRight') { next(); e.preventDefault(); }
-      });
-
-      var pointerStartX = null;
-      carousel.addEventListener('pointerdown', function (e) {
-        pointerStartX = e.clientX;
-        stop();
-      });
-      carousel.addEventListener('pointerup', function (e) {
-        if (pointerStartX === null) { return; }
-        var dx = e.clientX - pointerStartX;
-        pointerStartX = null;
-        if (dx > 40) { prev(); }
-        else if (dx < -40) { next(); }
-        else { restart(); }
-      });
-      carousel.addEventListener('pointercancel', function () {
-        pointerStartX = null;
-        restart();
-      });
-
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) { start(); }
-            else { stop(); }
-          });
-        }, { threshold: 0.25 });
-        io.observe(carousel);
-      } else {
-        start();
-      }
-
-      goTo(0, false);
-      start();
-    })();
   </script>
   <script src="assets/auth.js?v=4"></script>
   <script src="assets/site.js?v=2"></script>

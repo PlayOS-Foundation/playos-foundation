@@ -30,6 +30,7 @@ VOID_ELEMENTS = {
 FULL_PAGES = {
     "index.html", "install.html", "developers.html", "publishers.html", "404.html",
     "privacy.html", "terms.html", "governance.html", "brand.html", "security.html",
+    "demo.html",
 }
 # FULL_PAGES without the 404: pages that carry canonical/OG/Twitter metadata and
 # are listed in sitemap.xml.
@@ -45,6 +46,19 @@ DATA_FILES = {
 SITE_ORIGIN = "https://playos.dev"
 OG_IMAGE = SITE_ORIGIN + "/assets/og.png"
 SITEMAP_URL = SITE_ORIGIN + "/sitemap.xml"
+
+
+def srcset_candidates(value):
+    """Return every URL candidate from a srcset / imagesrcset attribute."""
+    out = []
+    for part in (value or "").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        url = part.split()[0]
+        if url:
+            out.append(url)
+    return out
 
 
 class PageParser(HTMLParser):
@@ -111,6 +125,9 @@ class PageParser(HTMLParser):
                 self.canonical = href
             if href:
                 self.links.append(("link@href", href, line))
+            if attrd.get("imagesrcset"):
+                for candidate in srcset_candidates(attrd["imagesrcset"]):
+                    self.links.append(("link@imagesrcset", candidate, line))
         if tag == "script":
             src = attrd.get("src", "")
             if src:
@@ -119,17 +136,21 @@ class PageParser(HTMLParser):
             if attrd.get("type", "").lower() == "application/ld+json":
                 self.in_ldjson = True
                 self.ldjson_parts = []
-        if tag == "img" and attrd.get("src"):
-            self.links.append(("img@src", attrd["src"], line))
+        if tag == "img":
+            if attrd.get("src"):
+                self.links.append(("img@src", attrd["src"], line))
+            for candidate in srcset_candidates(attrd.get("srcset", "")):
+                self.links.append(("img@srcset", candidate, line))
         if tag == "source":
-            for attr in ("src", "srcset"):
-                if attrd.get(attr):
-                    value = attrd[attr]
-                    if attr == "srcset":
-                        value = value.split(",")[0].strip().split(" ")[0]
-                    self.links.append(("source@" + attr, value, line))
-        if tag == "video" and attrd.get("poster"):
-            self.links.append(("video@poster", attrd["poster"], line))
+            if attrd.get("src"):
+                self.links.append(("source@src", attrd["src"], line))
+            for candidate in srcset_candidates(attrd.get("srcset", "")):
+                self.links.append(("source@srcset", candidate, line))
+        if tag == "video":
+            if attrd.get("poster"):
+                self.links.append(("video@poster", attrd["poster"], line))
+            if attrd.get("src"):
+                self.links.append(("video@src", attrd["src"], line))
         if "data-site-data" in attrd:
             self.site_data.append((attrd["data-site-data"], line))
         if "data-copy-target" in attrd:
@@ -228,8 +249,8 @@ def check_page(path, parsed_pages):
         errors.append("no stylesheet linked")
     if "assets/tokens.css?v=1" not in parser.stylesheets:
         errors.append("missing assets/tokens.css?v=1 stylesheet")
-    if "assets/style.css?v=5" not in parser.stylesheets:
-        errors.append("missing assets/style.css?v=5 stylesheet")
+    if "assets/style.css?v=6" not in parser.stylesheets:
+        errors.append("missing assets/style.css?v=6 stylesheet")
 
     if name in FULL_PAGES:
         if parser.skip_links != 1:

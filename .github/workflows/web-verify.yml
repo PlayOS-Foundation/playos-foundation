@@ -28,11 +28,14 @@ jobs:
       - name: Check web design tokens (Sprint 143)
         run: bash tools/check-web-tokens.sh
 
-      - name: Install font tooling (Sprint 143 check)
-        run: python3 -m pip install --quiet fonttools brotli
+      - name: Install font tooling (Sprint 143 check + media derivatives 148)
+        run: python3 -m pip install --quiet fonttools brotli pillow
 
       - name: Check fonts (Sprint 143)
         run: python3 tools/build-fonts.py --check
+
+      - name: Check tour media derivatives (Sprint 148)
+        run: python3 tools/build-media.py --check
 
       - name: Check site pages, links and data snapshots (Sprint 141 / 144)
         run: bash tools/check-site.sh
@@ -58,7 +61,7 @@ jobs:
         working-directory: tools/web
         run: npx playwright test
 
-      - name: Lighthouse budgets — mobile landing and desktop install (Sprint 144)
+      - name: Lighthouse budgets — mobile landing + demo and desktop install + demo (Sprint 144/148)
         working-directory: tools/web
         run: |
           python3 serve.py 8080 &

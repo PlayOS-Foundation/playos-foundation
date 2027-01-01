@@ -1,0 +1,362 @@
+{
+  "account": {
+    "derivatives": {
+      "1280": {
+        "bytes": 21110,
+        "file": "account-1280.webp",
+        "height": 720,
+        "sha256": "6ee7767f0db798e437604f7f777615b8f0beff1fb1ecccebfac195134cb0e623",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 35746,
+        "file": "account-1920.webp",
+        "height": 1080,
+        "sha256": "0388c75743e237b01fbcf84629c6c32233d71b20a3675f6ff523e7b78224ea38",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 8338,
+        "file": "account-640.webp",
+        "height": 360,
+        "sha256": "510cf63e6ac8f712b1ae62ba0b4dafbe7582cb6acfb521887186f5f66ba6fa8d",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 114421,
+      "file": "account.png",
+      "sha256": "f710570a89237e4d217badc6672fb881ef1e14283fca229809622ac666d9745d"
+    }
+  },
+  "game": {
+    "derivatives": {
+      "1280": {
+        "bytes": 81466,
+        "file": "game-1280.webp",
+        "height": 720,
+        "sha256": "995a35fc6f9746cb9919f447c6dfcf6bc15dce595a9f137fed96d10615c68f98",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 118522,
+        "file": "game-1920.webp",
+        "height": 1080,
+        "sha256": "eaa4247600bea8cab0b8b4afdcd2f0e7ba6d5819fd3bfb4f06bfecf0723f66fd",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 34458,
+        "file": "game-640.webp",
+        "height": 360,
+        "sha256": "c03f5a832b89848e87d62dec0c40ebfe35733118152b8e702aaa94c6274bc980",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 425379,
+      "file": "game.png",
+      "sha256": "47eab0a456eb72026e221ae3f2e8811a52e96665538d8f205b0b3f6882d4fa15"
+    }
+  },
+  "game-detail": {
+    "derivatives": {
+      "1280": {
+        "bytes": 16654,
+        "file": "game-detail-1280.webp",
+        "height": 720,
+        "sha256": "e704c5865d2cfb0478bdea40f13e7195cd0492a98f50cac71cefa124ec8f88aa",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 27710,
+        "file": "game-detail-1920.webp",
+        "height": 1080,
+        "sha256": "d69b2782076e8a4c986b2350f7111c1db4f96625afab8811e6f07a96a9b6bffd",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 6822,
+        "file": "game-detail-640.webp",
+        "height": 360,
+        "sha256": "77e44f08f32fcc1aff7e9f7de525c71f70d6d555a5afa86ac5bca6cee57ba27c",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 65665,
+      "file": "game-detail.png",
+      "sha256": "510488bf2700ed0815d71e4c75d643cf2aad045aba31daa03d00e82ac7b33933"
+    }
+  },
+  "home": {
+    "derivatives": {
+      "1280": {
+        "bytes": 13460,
+        "file": "home-1280.webp",
+        "height": 720,
+        "sha256": "1f3a127c96a3fcfaa9718b4ef976807295730392f874270e56fb2b285736318b",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 21924,
+        "file": "home-1920.webp",
+        "height": 1080,
+        "sha256": "9fdf61919b5be7b72aedd525dc280a071f5af1b84bfae626a34ac23c7f7e62be",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 5588,
+        "file": "home-640.webp",
+        "height": 360,
+        "sha256": "bd2e1fe640f0b1ab29e31107918f02e2820829101eca0a32c6730346a431491a",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 57472,
+      "file": "home.png",
+      "sha256": "a0f63be020a0a856114551cb47672a21f0e28b5ebad05083225d7617b9d8cd4a"
+    }
+  },
+  "library": {
+    "derivatives": {
+      "1280": {
+        "bytes": 19024,
+        "file": "library-1280.webp",
+        "height": 720,
+        "sha256": "80ed2bca5356d67ed34e2de7a501088f67c4cb36d962c024cd2f81fbb788cd3b",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 31456,
+        "file": "library-1920.webp",
+        "height": 1080,
+        "sha256": "c4b217b48efd2c5d7d6ae05fe4a58aa51c143666a92d4e6999ea5ca26339e2fd",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 8322,
+        "file": "library-640.webp",
+        "height": 360,
+        "sha256": "569899c77c6189aa678c8ff35d8fcc1e48a957406cf756ef4d8a27ac89c75a97",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 75550,
+      "file": "library.png",
+      "sha256": "cab1968ad22529cbf8bc4bc5b4699fb709f513cfe0e7eb9473a3005bf0569cac"
+    }
+  },
+  "network": {
+    "derivatives": {
+      "1280": {
+        "bytes": 21198,
+        "file": "network-1280.webp",
+        "height": 720,
+        "sha256": "17f5b1c2fcb831fca8e744525c682c8240249e41bf40147338462467ffd6dbb8",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 35890,
+        "file": "network-1920.webp",
+        "height": 1080,
+        "sha256": "be57175b794a717b30e7fe50fac7be7a7290db084d868f2ade0df69924be3b3f",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 8460,
+        "file": "network-640.webp",
+        "height": 360,
+        "sha256": "8609510d295cda0148b3eadef3b7846b33bd6bdd2b5acd468776488366ae6319",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 84825,
+      "file": "network.png",
+      "sha256": "95de0047e4c373419c14820b5218c33e299e1c7ac9c876f850577729adbb7e47"
+    }
+  },
+  "power": {
+    "derivatives": {
+      "1280": {
+        "bytes": 15570,
+        "file": "power-1280.webp",
+        "height": 720,
+        "sha256": "b447d7ad00987f030c8041228528afd1d94e09a5fb89ad88b80a6caa9fbf581f",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 26052,
+        "file": "power-1920.webp",
+        "height": 1080,
+        "sha256": "57b0c2375adb0f824506a5139d4efb2914d5e215cf48cd89b0daab2a3b8d43fc",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 6124,
+        "file": "power-640.webp",
+        "height": 360,
+        "sha256": "38e9b160f30b6a530149b292ba2a0112d92d07807d596a2f8997ff38db151d95",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 59271,
+      "file": "power.png",
+      "sha256": "bceb7af1128b17571b04a0a0415cb27b6246fc8e697438ce8f9a7a82d153964d"
+    }
+  },
+  "profiles": {
+    "derivatives": {
+      "1280": {
+        "bytes": 12030,
+        "file": "profiles-1280.webp",
+        "height": 720,
+        "sha256": "c3047e1fc10dc5fec20dadbb204462316114d0772635e07d2ed0b55afe63bf70",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 20948,
+        "file": "profiles-1920.webp",
+        "height": 1080,
+        "sha256": "fdea04a3b7b083feb967cd6f31d4351324f676e2cecf508c0f1af9fe78fc3ad4",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 4342,
+        "file": "profiles-640.webp",
+        "height": 360,
+        "sha256": "670c5fadfdca355f5ae32b6d7c1e7b0d407588cb07197de688021965f0580ba8",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 138456,
+      "file": "profiles.png",
+      "sha256": "fb17c8979f80957d5696f9256031e56fdb04952642af742e537fe0655c730cbc"
+    }
+  },
+  "settings": {
+    "derivatives": {
+      "1280": {
+        "bytes": 33268,
+        "file": "settings-1280.webp",
+        "height": 720,
+        "sha256": "4c5b4d97e135ce389771de20d4ebbc3316e24bd2707852f5a7ec150aecc0e720",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 54532,
+        "file": "settings-1920.webp",
+        "height": 1080,
+        "sha256": "f8dff4ad8659c3f1605dcd97b79d65fa7d6aae9db5fceeab93b725149ce74010",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 12954,
+        "file": "settings-640.webp",
+        "height": 360,
+        "sha256": "57812eaebcf0d386c302d02299372e0f48cada397a75203b43d7f7bf117459c2",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 114619,
+      "file": "settings.png",
+      "sha256": "eba23fa098df5a46a29058c5df3cac98b3fab4bd8c74b03dfac573604253ad25"
+    }
+  },
+  "store": {
+    "derivatives": {
+      "1280": {
+        "bytes": 41034,
+        "file": "store-1280.webp",
+        "height": 720,
+        "sha256": "bf93992b5ac36adffe4aee03c7b9d78c5b04a6fd97c0cdd4e5caf161cb816949",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 67026,
+        "file": "store-1920.webp",
+        "height": 1080,
+        "sha256": "e89dc45c5948699afa6ca7d05d7c046e16c9e131266f41a1908f7069a2204765",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 16370,
+        "file": "store-640.webp",
+        "height": 360,
+        "sha256": "bccf73174bed0ca160d4d978a29dffbe950e3f85b0de3f2d11501a0358fd471a",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 125562,
+      "file": "store.png",
+      "sha256": "69c0e39ef162eb67a0467043019c703566d8a340735cc04895d1fae374f50d5a"
+    }
+  },
+  "store-detail": {
+    "derivatives": {
+      "1280": {
+        "bytes": 22378,
+        "file": "store-detail-1280.webp",
+        "height": 720,
+        "sha256": "a0e2bf84c2ee9befc774829e9e63861c22cdbd7645c5b156db607bd0c61a2680",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 36572,
+        "file": "store-detail-1920.webp",
+        "height": 1080,
+        "sha256": "17d2e40651981d08b9e45853024ed8c1572786ce059dabd3f66d9e5145747569",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 8764,
+        "file": "store-detail-640.webp",
+        "height": 360,
+        "sha256": "d30a463c998c01618bcd54716d53714895fa5ed07746084ac9b758f7f3902748",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 72880,
+      "file": "store-detail.png",
+      "sha256": "028869f02ed121de5b8d05d4ee0a55bdb8e661ba88172423bbd887a2e39cfecc"
+    }
+  },
+  "system": {
+    "derivatives": {
+      "1280": {
+        "bytes": 23660,
+        "file": "system-1280.webp",
+        "height": 720,
+        "sha256": "6b23e9529b84114383d0f168591b8e0492cd60918264845a132360889a7bde65",
+        "width": 1280
+      },
+      "1920": {
+        "bytes": 39972,
+        "file": "system-1920.webp",
+        "height": 1080,
+        "sha256": "aee2ac68237a20532eb77623dac0b65a0fedf4665536849118f92abf221d9565",
+        "width": 1920
+      },
+      "640": {
+        "bytes": 8984,
+        "file": "system-640.webp",
+        "height": 360,
+        "sha256": "260637f4ef268a501c8b2da4a21ad821925cc5916533d203ef504b8679362955",
+        "width": 640
+      }
+    },
+    "source": {
+      "bytes": 99539,
+      "file": "system.png",
+      "sha256": "918f142dcebaa11bd1e511022824fbe1d8b83410d408f4bf45fd2ede0287b06c"
+    }
+  }
+}
