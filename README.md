@@ -125,8 +125,15 @@ browser suites, `links.py` and Lighthouse budgets).
 - **Store links (Sprint 133):** nav/hero/footer `data-store-link` entries check the
   PlayOSUniverse session via `assets/auth.js`; signed-in visitors go to
   <https://store.playos.dev/>, others to `https://auth.playos.dev/auth/login?next=…`.
-- **Publisher page (Sprint 126):** `site/publish.html` (+ `assets/publisher.js`,
+- **Publisher page (Sprint 126, console in Sprint 147):** `site/publish.html` (+ `assets/publisher.js`,
   `assets/publish.css`) is served by the PlayOSUniverse BFF at
   <https://auth.playos.dev/publisher>; signed-in players apply to become publishers,
-  admins approve/reject applications, and approved publishers get `playos auth login` +
-  `playos publish` instructions. `publishers.html` on playos.dev explains the flow.
+  admins approve/reject applications. Approved publishers get a tabbed console
+  (Overview with lifecycle timeline + onboarding checklist + CLI quickstart, Packages with
+  status filter/publish/unpublish/channel toggles/metadata editor/download/store link,
+  Upload with drag-and-drop `.gpk` preflight/progress/mapped errors, Profile with
+  app-level metadata) and admins get Applications (search/paging/details/approve/reject)
+  and Audit (filters/paging/JSON drawer) tabs — everything goes through
+  `/publisher/api/marketplace/*` BFF routes, so no token ever reaches the browser.
+  `publishers.html` on playos.dev explains the flow. Browser tests:
+  `tools/web/tests/publisher.spec.js` (mocked `auth.playos.dev` via `serveAuthHost`).

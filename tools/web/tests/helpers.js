@@ -54,15 +54,46 @@ async function isolate(context, origin) {
 
 /* Serve the auth hosting origin (auth.playos.dev) from the committed site
  * files: /publisher -> publish.html, /assets/* -> site/assets/*, and the BFF
- * JSON endpoints used by the publisher page. */
-async function serveAuthHost(context) {
-  await context.route("https://auth.playos.dev/**", (route) => {
-    const url = new URL(route.request().url());
+ * JSON endpoints used by the publisher page.
+ *
+ * options (all optional):
+ *   me      — /publisher/api/me body for a signed-in user (default signed-out 401)
+ *   api     — fn({method, path, url, request}) => null | {status, body, headers}
+ *             called for /publisher/api/* before the built-in defaults
+ *   requests — array collecting {method, path} for every auth-origin request */
+async function serveAuthHost(context, options) {
+  const opts = options || {};
+  const requests = opts.requests || null;
+  await context.route("https://auth.playos.dev/**", async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const method = request.method();
+    if (requests) requests.push({ method, path: url.pathname + url.search });
     const cors = {
       "Access-Control-Allow-Origin": BASE_URL,
       "Access-Control-Allow-Credentials": "true",
     };
+    if (typeof opts.api === "function" && url.pathname.startsWith("/publisher/api/")) {
+      const result = await opts.api({ method, path: url.pathname + url.search, url, request });
+      if (result) {
+        const body =
+          typeof result.body === "string" ? result.body : JSON.stringify(result.body === undefined ? {} : result.body);
+        return route.fulfill({
+          status: result.status || 200,
+          contentType: result.contentType || "application/json",
+          headers: Object.assign({}, cors, result.headers || {}),
+          body,
+        });
+      }
+    }
     if (url.pathname === "/publisher/api/me") {
+      if (opts.me) {
+        return route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify(opts.me),
+        });
+      }
       return route.fulfill({
         status: 401,
         contentType: "application/json",

@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="assets/tokens.css?v=1">
   <link rel="stylesheet" href="assets/style.css?v=5">
   <link rel="stylesheet" href="assets/auth.css?v=2">
-  <link rel="stylesheet" href="assets/publish.css?v=1">
+  <link rel="stylesheet" href="assets/publish.css?v=2">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
   <script src="assets/config.js?v=4"></script>
   <script defer src="assets/auth.js?v=4"></script>
-  <script defer src="assets/publisher.js?v=1"></script>
+  <script defer src="assets/publisher.js?v=2"></script>
 </head>
 <body data-page="publisher">
 
@@ -50,7 +50,9 @@
         <p class="auth-sub">Apply to publish signed <code>.gpk</code> games, demos and tools to the PlayOS Store. Applications are reviewed by a PlayOS admin; approved accounts receive the publisher role for the SDK CLI and API.</p>
       </div>
 
-      <div id="publisher-root" aria-live="polite">
+      <div id="publisher-status" class="pub-status" role="status" aria-live="polite"></div>
+
+      <div id="publisher-root">
         <div class="auth-card">
           <h2 class="publish-h2">Loading…</h2>
           <p class="auth-note">Checking your PlayOSUniverse session.</p>
