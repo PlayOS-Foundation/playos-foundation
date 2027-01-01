@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developers — build games for PlayOS</title>
+  <meta name="description" content="The PlayOS SDK: download the toolchain, create a project, build for desktop and device, test with the acceptance kit, and publish to the PlayOS Store.">
+  <meta property="og:title" content="Developers — build games for PlayOS">
+  <meta property="og:description" content="One stable C API, a complete SDK with raylib and SDL3 starters, and an agent-native toolchain.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playos.dev/developers.html">
+  <meta property="og:image" content="https://playos.dev/assets/og.png">
+  <link rel="canonical" href="https://playos.dev/developers.html">
+  <meta name="theme-color" content="#06142e">
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/config.js?v=4"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="PlayOS home">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
+          <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#5cc8ff" stroke-opacity="0.4"/>
+          <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
+        </svg>
+        <span class="brand-name">PlayOS</span>
+        <span class="brand-sub">Foundation</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#today">For players</a>
+        <a href="install.html">Get PlayOS</a>
+        <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Store</a>
+        <a href="developers.html">Developers</a>
+        <a href="publishers.html">Publishers</a>
+        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Docs</a>
+        <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
+        <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>Developers</span>
+      <h1>Build games for PlayOS</h1>
+      <p class="lede">One small, stable C API — libplayos — plus a complete SDK: create a project, run it on your desktop, build for the handheld, test it, package it as a signed <code>.gpk</code> and publish it to the Store. The toolchain is agent-native too.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#quickstart">Start the quickstart</a>
+        <a class="btn btn-ghost" href="#sdk">Download the SDK</a>
+        <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Documentation</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="reveal" id="sdk">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">1 · Install</div>
+          <h2 class="section-title">Get the SDK</h2>
+          <p class="section-sub">Supported hosts are Linux x86_64 and WSL2 Ubuntu x86_64. The bundle includes the musl device toolchain, libplayos, the graphics/audio headers, Wayland-EGL, raylib and SDL3 frameworks.</p>
+        </div>
+        <div class="data-panel" data-site-data="releases" data-render-target="sdk">
+          <p class="data-note">Latest SDK bundle: see the
+            <a href="https://github.com/PlayOS-Foundation/playos-refdistro/releases/tag/dev-latest" target="_blank" rel="noopener">dev-latest release</a>.</p>
+        </div>
+        <div class="code-block">
+          <button class="copy-btn" type="button" data-copy-target="#sdk-install">Copy</button>
+          <pre><code id="sdk-install"># download the newest dev SDK and activate it (checksum verified)
+playos sdk install 0.3.57
+playos sdk use 0.3.57
+playos doctor --verify-checksums</code></pre>
+        </div>
+        <p class="muted">Or extract a manually downloaded <code>playos-sdk-&lt;version&gt;-linux-x86_64.tar.xz</code> and set <code>PLAYOS_SDK</code> to that directory. <code>playos doctor</code> checks host prerequisites (CMake, Meson, Wayland/EGL/ALSA development packages and glslang).</p>
+      </div>
+    </section>
+
+    <section class="reveal" id="quickstart">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">2 · Quickstart</div>
+          <h2 class="section-title">From project to device in one loop</h2>
+          <p class="section-sub">Every command below is copyable and works with the SDK installed above. <code>playos new</code> also writes a project <code>AGENTS.md</code> and lockfile.</p>
+        </div>
+        <div class="code-block">
+          <button class="copy-btn" type="button" data-copy-target="#quickstart-code">Copy</button>
+          <pre><code id="quickstart-code"># create and validate a project (nine canonical templates)
+playos new raylib-2d-starter ~/playos-games/my-game
+cd ~/playos-games/my-game
+playos validate .
+playos check .
+
+# iterate on your desktop
+playos run . --profile desktop
+
+# build for the handheld and preview it in the real PlayOS UI
+playos build . --profile device
+playos build . --profile session
+playos session . --no-build --launch --screenshot preview.png
+
+# deploy to a dev Ally and read the game log
+playos deploy . --host &lt;ally-ip&gt;
+playos logs &lt;game-id&gt; --profile device --host &lt;ally-ip&gt; --lines 80
+
+# acceptance verdict, package and publish
+playos test . --acceptance
+playos pkg package . my-game.gpk
+playos pkg verify my-game.gpk
+playos publish --store https://store.playos.dev my-game.gpk</code></pre>
+        </div>
+        <div class="chip-row">
+          <span class="chip">device</span><span class="chip">desktop</span><span class="chip">emulator</span><span class="chip">session</span>
+        </div>
+        <p class="muted">Profiles: <code>device</code> produces the shippable musl <code>bin/game</code>; <code>desktop</code> builds a host window for iteration; <code>session</code> runs the real compositor, shell and overlay on your host Wayland desktop; <code>emulator</code> builds for the minimal QEMU image.</p>
+      </div>
+    </section>
+
+    <section class="reveal" id="api">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Platform API</div>
+          <h2 class="section-title">One stable API: libplayos</h2>
+          <p class="section-sub">Games use libplayos and nothing else — no compositor internals, no DRM, no package manager. The ABI is frozen at version 1 (<code>libplayos.so.0</code>, currently 0.13.0) and only grows additively.</p>
+        </div>
+        <div class="grid cols-3">
+          <div class="card"><h3>Input</h3><p>Controller buttons and analog sticks, touch input, on-screen keyboard text entry, haptics (bounded rumble) and hotplug/generation queries.</p></div>
+          <div class="card"><h3>Display &amp; audio</h3><p>Display info and refresh rate, ALSA audio playback and capture, frame pacing hints and the performance-metrics helper header.</p></div>
+          <div class="card"><h3>Runtime</h3><p>Lifecycle events (foreground, background, suspend, resume, terminate), logging, storage paths for saves and cache, power/thermal quality recommendations.</p></div>
+          <div class="card"><h3>Cloud &amp; identity</h3><p>Local-first cloud saves with conflict handling, leaderboards and achievements backed by your PlayOSUniverse account — all optional and offline-safe.</p></div>
+          <div class="card"><h3>Store</h3><p>List store sources and apps, check installed state, and read cached catalog icons through the trusted store API.</p></div>
+          <div class="card"><h3>Graphics</h3><p>Raw GLES 3.2, desktop GL 4.6, Vulkan 1.3 (RADV), or Raylib 6.0 (ES3 by default, GL 4.3 variant) — the window contract is the same.</p></div>
+        </div>
+        <div class="section-link">
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/platform-api.html" target="_blank" rel="noopener">Platform API reference</a>
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/game-window-contract.html" target="_blank" rel="noopener">Window contract</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="templates">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Templates</div>
+          <h2 class="section-title">Nine canonical starters</h2>
+          <p class="section-sub">Pick the framework that fits; all of them target the same libplayos API and lifecycle.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Template</th><th scope="col">Language &amp; framework</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>raylib-2d-starter</code></td><td>C99 + Raylib</td><td>Full starter: lifecycle, input, saves, audio, assets, fractional layout</td></tr>
+              <tr><td><code>raylib-recipe</code></td><td>C99 + Raylib</td><td>Data-driven <code>game-recipe-v1</code> runtime with bundled recipe packs</td></tr>
+              <tr><td><code>raylib-game</code></td><td>C99 + Raylib</td><td>Minimal Raylib game; ES3 and GL 4.3 variants</td></tr>
+              <tr><td><code>gl-wsi</code></td><td>C99, raw GLES3 / GL4.6</td><td>Wayland + EGL client without a rendering framework</td></tr>
+              <tr><td><code>vulkan-wsi</code></td><td>C99, Vulkan 1.3</td><td>Raw Wayland + Vulkan client with committed SPIR-V</td></tr>
+              <tr><td><code>sdl3-game</code></td><td>C99 + SDL3 (Meson)</td><td>SDL3 3.4 runtime shipped in the image and SDK</td></tr>
+              <tr><td><code>cpp-game</code></td><td>C++17 + Raylib</td><td>C++ starter using the public C ABI</td></tr>
+              <tr><td><code>rust-game</code></td><td>Rust (FFI)</td><td>Needs an external Rust toolchain; device cross-build support is limited</td></tr>
+              <tr><td><code>zig-game</code></td><td>Zig (FFI)</td><td>Needs an external Zig toolchain; device cross-build support is limited</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block">
+          <button class="copy-btn" type="button" data-copy-target="#templates-cmd">Copy</button>
+          <pre><code id="templates-cmd">playos templates list
+playos new &lt;template&gt; ~/playos-games/my-game</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="samples">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Samples</div>
+          <h2 class="section-title">Learn from working games</h2>
+          <p class="section-sub">Twenty open-source samples exercise every part of the API — build and run any of them with the commands above.</p>
+        </div>
+        <div class="grid cols-3">
+          <div class="card"><h3><code>sdk-reference</code></h3><p>Minimal reference game built entirely with the SDK: lifecycle, input, saves, audio, assets and adaptive quality.</p></div>
+          <div class="card"><h3><code>controller-visualizer</code></h3><p>Draws an on-screen gamepad, lights each control as you press it, and demonstrates haptics and capabilities.</p></div>
+          <div class="card"><h3><code>cloud-demo</code></h3><p>PlayOSUniverse leaderboard, achievement and versioned cloud-save reference.</p></div>
+          <div class="card"><h3><code>gl-wsi-demo</code> / <code>vulkan-wsi-demo</code></h3><p>Raw Wayland clients for GLES3/GL46 and Vulkan 1.3 — no rendering framework.</p></div>
+          <div class="card"><h3><code>cel-shading</code> / <code>fog</code> / <code>spotlight</code></h3><p>GLSL ES 3.00 shader demos: toon shading, fog volumes and a fragment-shader spotlight.</p></div>
+          <div class="card"><h3><code>bunnymark</code> / <code>bullet-hell</code> / <code>invaders</code></h3><p>Renderer throughput and gameplay samples, measured with the performance-metrics helper.</p></div>
+          <div class="card"><h3><code>audio-sine</code> / <code>audio-module</code> / <code>metracker</code></h3><p>ALSA audio, FastTracker II module playback and a full module-tracker UI.</p></div>
+          <div class="card"><h3><code>osk-demo</code> / <code>touch-demo</code></h3><p>System on-screen keyboard text input and touch input proofs.</p></div>
+          <div class="card"><h3><code>cpp-demo</code> / <code>background-scrolling</code> / <code>colors-palette</code> / <code>rotating-squares</code></h3><p>Language and rendering basics — C++17, parallax backgrounds, palette and shader squares.</p></div>
+        </div>
+        <div class="section-link">
+          <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation/playos-samples" target="_blank" rel="noopener">Browse the samples on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="agent">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Agent-native</div>
+          <h2 class="section-title">Built for humans and AI agents</h2>
+          <p class="section-sub">The PlayOS CLI ships a machine-readable context, an error-code explainer, project orientation files and a stdio MCP server — so an AI assistant can scaffold, build, test and package a game with no hidden context.</p>
+        </div>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Machine-readable context</h3>
+            <p><code>playos context --json</code> describes the SDK, templates, commands and docs. <code>playos explain &lt;code&gt;</code> explains every error code it can emit.</p>
+          </div>
+          <div class="card">
+            <h3>Project AGENTS.md</h3>
+            <p><code>playos new</code> writes a deterministic <code>AGENTS.md</code> into every project with the command loop and rules an assistant needs.</p>
+          </div>
+          <div class="card">
+            <h3>MCP server</h3>
+            <p><code>playos mcp</code> is a stdio Model Context Protocol server (18 tools) for editors and agent runtimes: build, test, package, session screenshots, asset checks and explain.</p>
+          </div>
+          <div class="card">
+            <h3>Recipes and generated assets</h3>
+            <p>A <code>game-recipe-v1</code> runtime plus deterministic <code>playos asset generate</code> for icons, sprites, sound effects, music and levels.</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <button class="copy-btn" type="button" data-copy-target="#mcp-config">Copy</button>
+          <pre><code id="mcp-config">{
+  "mcpServers": {
+    "playos-sdk": { "command": "playos", "args": ["mcp"] }
+  }
+}</code></pre>
+        </div>
+        <div class="section-link">
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/sdk-agent-surface.html" target="_blank" rel="noopener">Agent surface spec</a>
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/game-recipes.html" target="_blank" rel="noopener">Game recipes spec</a>
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/sdk-assets-localization.html" target="_blank" rel="noopener">Assets &amp; localization</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="ci">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">CI &amp; checks</div>
+          <h2 class="section-title">Catch problems before your players do</h2>
+        </div>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Contract checks</h3>
+            <p><code>playos check .</code> runs the manifest, assets, package hygiene, secrets, runtime-import and API-compatibility checks with stable machine-readable IDs.</p>
+          </div>
+          <div class="card">
+            <h3>Acceptance kit</h3>
+            <p><code>playos test . --acceptance</code> runs validate, checks, a headless session smoke, screenshot capture and package verification into one report.</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <button class="copy-btn" type="button" data-copy-target="#ci-code">Copy</button>
+          <pre><code id="ci-code">playos check . --json
+playos test . --report report.json
+playos test . --acceptance --screenshot preview.png
+playos ci init .</code></pre>
+        </div>
+        <p class="muted"><code>playos ci init</code> writes a GitHub Actions workflow using the released SDK bundle.</p>
+      </div>
+    </section>
+
+    <section class="reveal" id="publish">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Publish</div>
+          <h2 class="section-title">Ship to the PlayOS Store</h2>
+          <p class="section-sub">Apply to become a publisher, sign in once with <code>playos auth login</code>, then publish signed <code>.gpk</code> packages with optional beta/dev channels, release notes and categories.</p>
+        </div>
+        <div class="code-block">
+          <button class="copy-btn" type="button" data-copy-target="#publish-code">Copy</button>
+          <pre><code id="publish-code">playos auth login
+playos auth status
+playos publish --store https://store.playos.dev my-game.gpk
+
+# optional: release channels and metadata
+playos publish --store https://store.playos.dev --channel beta \
+  --release-notes-file notes.md --category puzzle my-game.gpk</code></pre>
+        </div>
+        <div class="section-link">
+          <a class="btn btn-primary" href="publishers.html">Publisher guide</a>
+          <a class="btn btn-ghost" href="https://auth.playos.dev/publisher">Publisher console</a>
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener">Marketplace spec</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal section-compact">
+      <div class="wrap">
+        <div class="band">
+          <h2>Read the spec, build the OS</h2>
+          <p>Every part of PlayOS — console shell, compositor, SDK and Store — is developed in the open with the specification as the source of truth.</p>
+          <div class="cta-row" style="justify-content:center">
+            <a class="btn btn-primary" href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Documentation</a>
+            <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener">Build guide</a>
+            <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" style="margin-bottom:12px">
+            <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
+              <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
+            </svg>
+            <span class="brand-name">PlayOS</span>
+          </a>
+          <p>A console operating system for gaming PCs — the ASUS ROG Ally today, with Intel PCs with AMD and NVIDIA GPUs on the way. Open source, built in the open.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="index.html#what">What is PlayOS</a>
+          <a href="index.html#today">For players</a>
+          <a href="index.html#screenshots">Screenshots</a>
+          <a href="index.html#coming">Coming next</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get started</h4>
+          <a href="install.html">Get PlayOS</a>
+          <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">PlayOS Store</a>
+          <a href="developers.html">Developers</a>
+          <a href="publishers.html">For publishers</a>
+        </div>
+        <div class="footer-col">
+          <h4>PlayOSUniverse</h4>
+          <a href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
+          <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
+          <a href="https://auth.playos.dev/activate">Link a device</a>
+        </div>
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Documentation</a>
+          <a href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener">Build guide</a>
+          <a href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener">Roadmap</a>
+          <a class="gh" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PlayOS Foundation</span>
+        <span>Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/auth.js?v=4"></script>
+  <script src="assets/site.js?v=1"></script>
+</body>
+</html>

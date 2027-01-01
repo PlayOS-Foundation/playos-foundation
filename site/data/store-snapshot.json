@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-30T22:48:52Z",
+  "source": "https://store.playos.dev/api/v1/marketplace/catalog.json",
+  "store_url": "https://store.playos.dev/",
+  "items": [
+    {
+      "app_id": "com.playos.sample-audio",
+      "name": "Audio Sine",
+      "version": "1.0.1",
+      "description": "Plays a continuous 440 Hz stereo sine tone with lifecycle pause/resume.",
+      "type": "game",
+      "size": 27036,
+      "icon_url": "https://store.playos.dev/packages/com.playos.sample-audio/1.0.1/icon.png"
+    },
+    {
+      "app_id": "com.playos.sample-background-scrolling",
+      "name": "Background Scrolling",
+      "version": "1.0.1",
+      "description": "A cyberpunk street scene with three parallax layers scrolling at different speeds. Watch-only demo; B quits.",
+      "type": "game",
+      "size": 61367,
+      "icon_url": "https://store.playos.dev/packages/com.playos.sample-background-scrolling/1.0.1/icon.png"
+    },
+    {
+      "app_id": "com.playos.sample-bullet-hell",
+      "name": "Bullet Hell",
+      "version": "1.0.1",
+      "description": "A spinning magic circle sprays a radial fan of bullets. D-pad tunes rows and speed, X/Y tune cooldown, A advances the angle, RB toggles the draw method, LB clears, B quits.",
+      "type": "game",
+      "size": 45631,
+      "icon_url": "https://store.playos.dev/packages/com.playos.sample-bullet-hell/1.0.1/icon.png"
+    },
+    {
+      "app_id": "com.playos.sample-bunnymark",
+      "name": "Bunnymark",
+      "version": "1.0.1",
+      "description": "Spawn up to 80,000 textured bunnies and measure renderer throughput. Hold A to spawn, X pauses, LB clears, B quits.",
+      "type": "game",
+      "size": 40553,
+      "icon_url": "https://store.playos.dev/packages/com.playos.sample-bunnymark/1.0.1/icon.png"
+    },
+    {
+      "app_id": "com.playos.sample-cpp-demo",
+      "name": "C++ Raylib Demo",
+      "version": "1.0.0",
+      "description": "C++17 + Raylib 6.0 sample demonstrating the public libplayos C ABI from C++ (ES3 default or gl43 variant).",
+      "type": "game",
+      "size": 27922,
+      "icon_url": "https://store.playos.dev/packages/com.playos.sample-cpp-demo/1.0.0/icon.png"
+    },
+    {
+      "app_id": "com.playos.sample-cel-shading",
+      "name": "Cel Shading",
+      "version": "1.0.1",
+      "description": "A GLSL ES 3.00 cel (toon) shading demo: a GLB car lit by a spinning directional light and quantized into adjustable toon bands, with an inverted-hull outline pass. A toggles cel, X toggles outline, D-pad up/down steps bands, B quits.",
+      "type": "game",
+      "size": 528509,
+      "icon_url": "https://store.playos.dev/packages/com.playos.sample-cel-shading/1.0.1/icon.png"
+    },
+    {
+      "app_id": "com.example.cloud-demo",
+      "name": "Cloud Demo",
+      "version": "1.0.1",
+      "description": "PlayOSUniverse leaderboard/achievement reference using libplayos cloud services with local-first offline fallback.",
+      "type": "game",
+      "size": 23174,
+      "icon_url": "https://store.playos.dev/packages/com.example.cloud-demo/1.0.1/icon.png"
+    },
+    {
+      "app_id": "com.playos.sample-colors-palette",
+      "name": "Colors Palette",
+      "version": "1.0.1",
+      "description": "Renders raylib's 21 built-in colors as an interactive 7x3 grid. D-pad moves the selection cursor, A toggles name labels, B quits.",
+      "type": "game",
+      "size": 33606,
+      "icon_url": "https://store.playos.dev/packages/com.playos.sample-colors-palette/1.0.1/icon.png"
+    }
+  ]
+}

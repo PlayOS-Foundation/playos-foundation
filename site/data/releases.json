@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generated_at": "2027-01-01T14:46:43Z",
+  "source": "https://github.com/PlayOS-Foundation/playos-refdistro/releases",
+  "dev": {
+    "channel": "dev",
+    "version": "0.3.57",
+    "tag": "dev-latest",
+    "manifest_url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases/download/dev-latest/playos-update.json",
+    "bundle": {
+      "name": "playos-dev-rog-ally-update.playosb",
+      "size": 191219569,
+      "sha256": "88d505d923e35500a2b8dc00663c8e449694cf07452110a85e9926f8d6447b86",
+      "url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases/download/dev-latest/playos-dev-rog-ally-update.playosb"
+    },
+    "sdk": {
+      "name": "playos-sdk-0.3.57-linux-x86_64.tar.xz",
+      "size": 111191136,
+      "sha256": "e62b61e1a0278cfda36a3b5c4f1566ebe821e740b871a3e0c9fe07b89bc28a51",
+      "url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases/download/dev-latest/playos-sdk-0.3.57-linux-x86_64.tar.xz",
+      "version": "0.3.57",
+      "sha256_url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases/download/dev-latest/playos-sdk-0.3.57-linux-x86_64.tar.xz.sha256"
+    }
+  },
+  "install_images": {
+    "tag": "dev-v0.3.9",
+    "published_at": "2026-12-18T12:06:07Z",
+    "page_url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases/tag/dev-v0.3.9",
+    "assets": [
+      {
+        "name": "playos-ally-dev-usb.img.xz",
+        "size": 325651296,
+        "sha256": "d7c418255fc374624debddbdb9fe09575e0631717a9227a6652a5d495fd7f1d0",
+        "url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases/download/dev-v0.3.9/playos-ally-dev-usb.img.xz"
+      },
+      {
+        "name": "playos-ally-dev-usb.img.xz.sha256",
+        "size": 93,
+        "sha256": "d649410e4d1b59fe08063d9d98468eaa705e9cd7a1e29c961ead48cd9c1be17b",
+        "url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases/download/dev-v0.3.9/playos-ally-dev-usb.img.xz.sha256"
+      },
+      {
+        "name": "playos-ally-prod-usb.img.xz",
+        "size": 306150748,
+        "sha256": "4d28a87b8fc44f1726a1c964ff7d637b5e140b4196fc867fa7bf935c131fbcd2",
+        "url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases/download/dev-v0.3.9/playos-ally-prod-usb.img.xz"
+      },
+      {
+        "name": "playos-ally-prod-usb.img.xz.sha256",
+        "size": 94,
+        "sha256": "c1b14ba0acc56c38738ef73dae39c6c558f09b47a8d8f2f57e2379f545b2948c",
+        "url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases/download/dev-v0.3.9/playos-ally-prod-usb.img.xz.sha256"
+      }
+    ]
+  },
+  "production": {
+    "tag": null,
+    "note": "No production release is published yet. Production images will appear with release tags.",
+    "page_url": "https://github.com/PlayOS-Foundation/playos-refdistro/releases"
+  }
+}

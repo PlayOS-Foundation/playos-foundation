@@ -12,14 +12,16 @@
   <meta property="og:image" content="https://playos.dev/assets/og.png">
   <link rel="canonical" href="https://playos.dev/">
   <meta name="theme-color" content="#06142e">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=3">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <script data-goatcounter="https://playos.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
-  <script src="assets/config.js?v=3"></script>
+  <script src="assets/config.js?v=4"></script>
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="statusbar" aria-hidden="true">
     <div class="wrap statusbar-inner">
@@ -40,9 +42,9 @@
     </div>
   </div>
 
-  <nav class="nav">
+  <nav class="nav" aria-label="Main">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="PlayOS home">
+      <a class="brand" href="index.html" aria-label="PlayOS home">
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
           <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#5cc8ff" stroke-opacity="0.4"/>
@@ -52,13 +54,12 @@
         <span class="brand-sub">Foundation</span>
       </a>
       <div class="nav-links" id="nav-links">
-        <a href="#what">What is PlayOS</a>
         <a href="#today">For players</a>
+        <a href="install.html">Get PlayOS</a>
         <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Store</a>
         <a href="#screenshots">Screenshots</a>
-        <a href="#coming">Coming next</a>
-        <a href="#publishers">Publishers</a>
-        <a href="#developers">Developers</a>
+        <a href="developers.html">Developers</a>
+        <a href="publishers.html">Publishers</a>
         <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Docs</a>
         <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
         <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
@@ -75,12 +76,17 @@
         <p class="tagline">A fast, open, controller-first console operating system for handheld gaming PCs — coming to Intel PCs with AMD and NVIDIA GPUs.</p>
         <p class="lede">PlayOS turns a gaming PC into a console: turn it on and you're in your game library — no desktop, no setup, no Linux knowledge required. Today it runs on the ASUS ROG Ally, with local profiles for everyone on the handheld, a built-in PlayOS Store, and PlayOSUniverse accounts.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Open the Store</a>
-          <a class="btn btn-ghost" href="#today">See what players get today</a>
+          <a class="btn btn-primary" href="install.html">Get PlayOS</a>
+          <a class="btn btn-ghost" data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Open the Store</a>
           <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
             View on GitHub
           </a>
+        </div>
+        <div class="facts" role="list" aria-label="PlayOS on the ASUS ROG Ally">
+          <div class="fact" role="listitem"><strong>≈3 s</strong><span>boot to the shell on the ROG Ally</span></div>
+          <div class="fact" role="listitem"><strong>100%</strong><span>direct scanout on the ROG Ally</span></div>
+          <div class="fact" role="listitem"><strong>3-strike</strong><span>A/B update rollback</span></div>
         </div>
         <div class="gamepad-hints" aria-hidden="true">
           <span class="hint"><span class="keycap">A</span> For players</span>
@@ -88,25 +94,26 @@
         </div>
       </div>
 
-      <div class="terminal" aria-hidden="true">
+      <div class="terminal" data-hero-terminal>
         <div class="terminal-bar">
-          <div class="dots"><span></span><span></span><span></span></div>
-          <span class="title">playos — home</span>
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="title terminal-title-grow">playos — home</span>
+          <button class="terminal-replay" type="button" data-terminal-replay hidden>Replay</button>
         </div>
         <div class="terminal-body">
-          <div><span class="dim">Power on · controller-first console</span></div>
-          <div><span class="ok">[ OK ]</span> Profile: <span class="acc">Player 1</span></div>
-          <div><span class="ok">[ OK ]</span> Game Library ready</div>
-          <div><span class="ok">[ OK ]</span> PlayOS Store connected</div>
-          <div><span class="ok">[ OK ]</span> PlayOSUniverse linked</div>
-          <div><span class="ok">[ OK ]</span> Wi-Fi &amp; Bluetooth ready</div>
-          <div><span class="acc">Ready — press A to play</span> <span class="cursor"></span></div>
+          <div class="terminal-line"><span class="dim">Power on · controller-first console</span></div>
+          <div class="terminal-line"><span class="ok">[ OK ]</span> Profile: <span class="acc">Player 1</span></div>
+          <div class="terminal-line"><span class="ok">[ OK ]</span> Game Library ready</div>
+          <div class="terminal-line"><span class="ok">[ OK ]</span> PlayOS Store connected</div>
+          <div class="terminal-line"><span class="ok">[ OK ]</span> PlayOSUniverse linked</div>
+          <div class="terminal-line"><span class="ok">[ OK ]</span> Wi-Fi &amp; Bluetooth ready</div>
+          <div class="terminal-line"><span class="acc">Ready — press A to play</span> <span class="cursor"></span></div>
         </div>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section id="what" class="reveal">
       <div class="wrap">
         <div class="section-head">
@@ -235,6 +242,26 @@
           <div class="card">
             <div class="icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5-1.5A3.5 3.5 0 0 1 17.5 18H7Z"/>
+                <path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/>
+              </svg>
+            </div>
+            <h3>Cloud saves</h3>
+            <p>Save progress syncs between devices through your PlayOSUniverse account with conflict handling — and local saves keep working offline, always.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/>
+                <path d="m4 7 8 4 8-4M12 11v10"/>
+              </svg>
+            </div>
+            <h3>Publisher self-service</h3>
+            <p>Apply to become a publisher, get reviewed by an admin, then ship signed packages yourself with dev, beta and prod release channels.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/>
                 <path d="M15.5 10a3.5 3.5 0 0 1 0 4"/>
                 <path d="M18 8a7 7 0 0 1 0 8"/>
@@ -255,6 +282,39 @@
             </div>
             <h3>Make it yours</h3>
             <p>Five themes, accent colours, text size, fonts, icon packs and status-bar choices. Screenshot capture and a built-in gallery keep your best moments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shipped" class="reveal section-compact">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Recently shipped</div>
+          <h2 class="section-title">Fresh on the platform</h2>
+        </div>
+        <div id="shipped-list" data-site-data="shipped">
+          <div class="shipped-list">
+            <div class="shipped-item">
+              <h3>Cloud saves</h3>
+              <p>Local-first saves keep working offline and sync between devices through your PlayOSUniverse account.</p>
+              <a class="shipped-link" href="https://playos-foundation.github.io/playos-spec/cloud-services.html" target="_blank" rel="noopener">Learn more →</a>
+            </div>
+            <div class="shipped-item">
+              <h3>Publisher self-service</h3>
+              <p>Apply to publish, get reviewed by an admin, and ship packages yourself with dev, beta and prod release channels.</p>
+              <a class="shipped-link" href="publishers.html">Learn more →</a>
+            </div>
+            <div class="shipped-item">
+              <h3>Agent-native SDK</h3>
+              <p>playos context, playos explain, project AGENTS.md files and a built-in MCP server let assistants build, test and package games.</p>
+              <a class="shipped-link" href="developers.html">Learn more →</a>
+            </div>
+            <div class="shipped-item">
+              <h3>Game recipes and procedural assets</h3>
+              <p>A data-driven recipe runtime and deterministic playos asset generate for icons, sprites, music and levels.</p>
+              <a class="shipped-link" href="developers.html">Learn more →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -321,53 +381,77 @@
       </div>
     </section>
 
+    <section id="spotlight" class="reveal" data-spotlight-section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">From the Store</div>
+          <h2 class="section-title">New on the PlayOS Store</h2>
+          <p class="section-sub">A snapshot of the signed catalog — open the Store to browse every app, or install them from the Store on your device.</p>
+        </div>
+        <div id="store-spotlight-grid" data-site-data="store-snapshot">
+          <p class="muted">Browse the signed catalog at <a href="https://store.playos.dev/" target="_blank" rel="noopener">store.playos.dev</a>.</p>
+        </div>
+        <noscript>
+          <p class="muted">The Store spotlight needs JavaScript; browse the catalog at <a href="https://store.playos.dev/" target="_blank" rel="noopener">store.playos.dev</a>.</p>
+        </noscript>
+        <div class="section-link">
+          <a class="btn btn-ghost" data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Open the PlayOS Store</a>
+          <a class="btn btn-ghost" href="https://store.playos.dev/" target="_blank" rel="noopener">Browse without signing in</a>
+        </div>
+      </div>
+    </section>
+
     <section id="coming" class="reveal">
       <div class="wrap">
         <div class="section-head">
           <div class="section-kicker">Coming next</div>
           <h2 class="section-title">Where PlayOS is going</h2>
-          <p class="section-sub">These are the features still in the works. They will stay optional — a device without an account will keep working, and offline play always works.</p>
+          <p class="section-sub">These are things we plan or are validating. Everything stays optional — a device without an account keeps working, and offline play always works.</p>
         </div>
 
         <div class="grid cols-3">
           <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
-            <h3>Cloud saves</h3>
-            <p>Your progress will follow you between devices — and local saves keep working offline, always.</p>
-          </div>
-          <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
-            <h3>Online play</h3>
-            <p>Play and compare scores with friends online, while local multiplayer keeps working offline.</p>
-          </div>
-          <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
-            <h3>Publisher onboarding</h3>
-            <p>Self-service publisher accounts for the PlayOS Store — free content first, SDK-first publishing, open to everyone.</p>
-          </div>
-          <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
+            <span class="tag-coming planned">Planned</span>
             <h3>Intel PCs with AMD and NVIDIA GPUs</h3>
-            <p>The same console experience on more hardware — PlayOS is coming to Intel PCs with AMD and NVIDIA GPUs.</p>
+            <p>The same console experience on more hardware — Intel PCs with AMD and NVIDIA GPUs are on the roadmap and not supported yet.</p>
           </div>
           <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
+            <span class="tag-coming progress">In progress</span>
+            <h3>MicroSD card support</h3>
+            <p>Read-only microSD storage with a Storage &amp; Saves screen and safe eject is implemented and verified in QEMU — validation on the ROG Ally is pending.</p>
+          </div>
+          <div class="card coming-card">
+            <span class="tag-coming planned">Planned</span>
+            <h3>Crash diagnostics and support bundles</h3>
+            <p>Optional redacted support bundles and deterministic crash reports to make problems easier to diagnose.</p>
+          </div>
+          <div class="card coming-card">
+            <span class="tag-coming unscheduled">Not scheduled</span>
             <h3>Media apps</h3>
-            <p>Films, shows and music in the same controller-first interface — your media apps alongside your games.</p>
+            <p>Films, shows and music in the same controller-first interface — the native media/browser work is parked, not scheduled.</p>
           </div>
           <div class="card coming-card">
-            <span class="tag-coming">Coming</span>
+            <span class="tag-coming unscheduled">Not scheduled</span>
             <h3>Remote play</h3>
-            <p>Stream your games from your gaming PC to the handheld, right from the PlayOS Network screen.</p>
+            <p>Streaming games from your gaming PC to the handheld is a concept only; it is not scheduled.</p>
           </div>
+          <div class="card coming-card">
+            <span class="tag-coming unscheduled">Not scheduled</span>
+            <h3>Online multiplayer</h3>
+            <p>Online play is not scheduled; leaderboards and achievements already work online today.</p>
+          </div>
+        </div>
+        <div class="section-link">
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener">Read the full roadmap</a>
         </div>
 
         <div class="band">
           <h2>PlayOSUniverse is live</h2>
-          <p>Create a free account at <code>auth.playos.dev</code> and link it from your device with a short code or QR. PlayOSUniverse is optional — your device keeps working without an account.</p>
+          <p>Create a free account at <code>auth.playos.dev</code> and link it from your device with a short code or QR. Cloud saves, leaderboards and achievements are live — and everything stays optional: your device keeps working without an account.</p>
           <div class="cta-row" style="justify-content:center">
             <a class="btn btn-primary" href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
             <a class="btn btn-ghost" href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
+            <a class="btn btn-ghost" href="https://auth.playos.dev/activate">Link a device</a>
           </div>
         </div>
       </div>
@@ -419,6 +503,7 @@
           <p>The PlayOS Store begins with free content only — no payments, no billing, no DRM. Publisher accounts are granted separately from player sign-up: apply with your PlayOSUniverse account and an admin reviews your request.</p>
           <div class="cta-row" style="justify-content:center">
             <a class="btn btn-primary" href="https://auth.playos.dev/publisher">Become a publisher</a>
+            <a class="btn btn-ghost" href="publishers.html">Publishing guide</a>
             <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener">Read the marketplace spec</a>
             <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/package-format.html" target="_blank" rel="noopener">.gpk package format</a>
           </div>
@@ -467,7 +552,8 @@
         </div>
 
         <div class="cta-row" style="margin-top:36px">
-          <a class="btn btn-primary" href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Read the documentation</a>
+          <a class="btn btn-primary" href="developers.html">Open the developer hub</a>
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Read the documentation</a>
           <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener">Build it yourself</a>
           <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -482,7 +568,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="#top" style="margin-bottom:12px">
+          <a class="brand" href="index.html" style="margin-bottom:12px">
             <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
               <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
               <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
@@ -493,23 +579,29 @@
         </div>
         <div class="footer-col">
           <h4>Project</h4>
-          <a href="#what">What is PlayOS</a>
-          <a href="#today">For players</a>
+          <a href="index.html#what">What is PlayOS</a>
+          <a href="index.html#today">For players</a>
+          <a href="index.html#screenshots">Screenshots</a>
+          <a href="index.html#coming">Coming next</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get started</h4>
+          <a href="install.html">Get PlayOS</a>
           <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">PlayOS Store</a>
-          <a href="#screenshots">Screenshots</a>
-          <a href="#coming">Coming next</a>
-          <a href="#publishers">For publishers</a>
-          <a href="#developers">Developers</a>
+          <a href="developers.html">Developers</a>
+          <a href="publishers.html">For publishers</a>
         </div>
         <div class="footer-col">
           <h4>PlayOSUniverse</h4>
           <a href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
           <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
+          <a href="https://auth.playos.dev/activate">Link a device</a>
         </div>
         <div class="footer-col">
           <h4>Developers</h4>
           <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener">Documentation</a>
           <a href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener">Build guide</a>
+          <a href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener">Roadmap</a>
           <a class="gh" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
             GitHub
@@ -524,34 +616,6 @@
   </footer>
 
   <script>
-    var navToggle = document.getElementById('nav-toggle');
-    var navLinks = document.getElementById('nav-links');
-    navToggle.addEventListener('click', function () {
-      var open = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-
-    (function () {
-      var reveals = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        for (var i = 0; i < reveals.length; i++) {
-          reveals[i].classList.add('is-visible');
-        }
-        return;
-      }
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      for (var j = 0; j < reveals.length; j++) {
-        observer.observe(reveals[j]);
-      }
-    })();
-
     (function () {
       var clock = document.getElementById('status-clock');
       if (!clock) { return; }
@@ -659,6 +723,7 @@
       start();
     })();
   </script>
-  <script src="assets/auth.js?v=3"></script>
+  <script src="assets/auth.js?v=4"></script>
+  <script src="assets/site.js?v=1"></script>
 </body>
 </html>

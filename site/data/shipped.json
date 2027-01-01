@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "updated": "2027-01-01",
+  "items": [
+    {
+      "title": "Cloud saves",
+      "text": "Local-first saves keep working offline and sync between devices through your PlayOSUniverse account.",
+      "link": "https://playos-foundation.github.io/playos-spec/cloud-services.html"
+    },
+    {
+      "title": "Publisher self-service",
+      "text": "Apply to publish, get reviewed by an admin, and ship packages yourself with dev, beta and prod release channels.",
+      "link": "publishers.html"
+    },
+    {
+      "title": "Agent-native SDK",
+      "text": "playos context, playos explain, project AGENTS.md files and a built-in MCP server let assistants build, test and package games.",
+      "link": "developers.html"
+    },
+    {
+      "title": "Game recipes and procedural assets",
+      "text": "A data-driven recipe runtime and deterministic playos asset generate for icons, sprites, music and levels.",
+      "link": "developers.html"
+    }
+  ]
+}

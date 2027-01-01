@@ -4,32 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign up — PlayOSUniverse</title>
-  <meta name="description" content="Continue to https://auth.playos.dev/auth/register on PlayOSUniverse.">
+  <meta name="description" content="Continue to the PlayOSUniverse account registration screen at auth.playos.dev.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#06142e">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=3">
   <link rel="stylesheet" href="assets/auth.css?v=2">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
-  <script src="assets/config.js?v=3"></script>
-  <script>
-    (function () {
-      var origin = (window.PLAYOS_PUBLIC_ORIGIN || '').replace(/\/+$/, '');
-      if (!origin) { return; }
-      var raw = new URLSearchParams(window.location.search).get('next') || '/';
-      var next = '/';
-      if (raw.charAt(0) === '/' && raw.slice(0, 2) !== '//' && raw.indexOf('\\') === -1 && !/[\r\n]/.test(raw)) {
-        next = raw;
-      } else {
-        try {
-          var u = new URL(raw);
-          if (u.protocol === 'https:' && u.host === 'store.playos.dev' && !u.username && !u.password) {
-            next = u.href;
-          }
-        } catch (e) { /* fall back to '/' */ }
-      }
-      window.location.replace(origin + '/auth/register?next=' + encodeURIComponent(next));
-    })();
-  </script>
+  <script src="assets/config.js?v=4"></script>
+  <script src="assets/auth-redirect.js?v=1" data-mode="signup"></script>
 </head>
 <body>
 
@@ -38,9 +20,9 @@
       <div class="auth-card">
         <p class="section-kicker">PlayOSUniverse</p>
         <h1>Taking you to sign up…</h1>
-        <p class="auth-sub">You can continue on the PlayOSUniverse sign-in screen.</p>
+        <p class="auth-sub">You can continue on the PlayOSUniverse account registration screen.</p>
         <p class="auth-note"><a href="https://auth.playos.dev/auth/register">Continue to sign up</a></p>
-        <p class="auth-note">New to PlayOSUniverse? <a href="https://auth.playos.dev/auth/register">Create an account</a>.</p>
+        <p class="auth-note">Already have an account? <a href="https://auth.playos.dev/auth/login">Sign in</a>.</p>
       </div>
     </div>
   </main>
