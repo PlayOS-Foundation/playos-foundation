@@ -2,7 +2,7 @@
 # Capture the silent PlayOS tour clip for playos.dev (Sprint 148).
 #
 # Runs the real PlayOS host session under headless Weston (Sprint 135/137) and
-# grabs shell SIGUSR1 screenshots (1280x720) at ~1.7 fps for the SDK Reference
+# grabs shell SIGUSR1 screenshots at ~1.7 fps for the SDK Reference
 # sample, plus one boot-splash frame and one profile-picker frame, then encodes
 # WebM (VP9) / MP4 (H.264) / poster into site/assets/media/.
 #
@@ -11,6 +11,9 @@
 # is not scriptable here. The clip shows boot → profile picker → a launched
 # game (SDK Reference) from the real session; it is silent (no audio device in
 # the session).
+#
+# The session runs at 1920x1080 (the shell lays out its 1920x1080 logical UI; a
+# 1280x720 session output crops it off-centre) and the encode scales to 1280x720.
 #
 # Usage: tools/capture-tour.sh [OUT_DIR]
 #   OUT_DIR defaults to site/assets/media; frames stay in a temp dir only when
@@ -29,6 +32,7 @@ PLAYOS_BIN="$PLAYOS_SDK/bin/playos"
 SESSION_BIN="$PLAYOS_SDK/session/bin"
 FPS=2
 GAME_SECONDS="${GAME_SECONDS:-22}"
+SIZE="${SIZE:-1920x1080}"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/playos-tour.XXXXXX")"
 export XDG_RUNTIME_DIR="$WORK/wayland"
 mkdir -p "$XDG_RUNTIME_DIR"
@@ -57,7 +61,9 @@ done
 [ -x "$PLAYOS_BIN" ] || { echo "error: playos CLI not found at $PLAYOS_BIN (set PLAYOS_SDK)" >&2; exit 2; }
 [ -d "$SAMPLE_DIR" ] || { echo "error: sample not found at $SAMPLE_DIR" >&2; exit 2; }
 
-weston --backend=headless-backend.so --socket="$WAYLAND_DISPLAY" --width=1280 --height=720 --idle-time=0 \
+W="${SIZE%x*}"
+H="${SIZE#*x}"
+weston --backend=headless-backend.so --socket="$WAYLAND_DISPLAY" --width="$W" --height="$H" --idle-time=0 \
     >"$WORK/weston.log" 2>&1 &
 WPID=$!
 sleep 2
@@ -111,14 +117,14 @@ grab_new() {
 
 echo "== 1/4 boot splash frame"
 rm -rf "$PLAYOS_SESSION_ROOT"
-timeout 150 "$PLAYOS_BIN" session --screenshot "$WORK/splash.png" --size 1280x720 \
+timeout 150 "$PLAYOS_BIN" session --screenshot "$WORK/splash.png" --size "$SIZE" \
     --screenshot-timeout 60 --json >"$WORK/session-splash.json" 2>&1 || true
 [ -s "$WORK/splash.png" ] || { echo "error: boot splash capture failed" >&2; exit 1; }
 cleanup_session_procs
 
 echo "== 2/4 profile picker frame"
 rm -rf "$PLAYOS_SESSION_ROOT/run"
-timeout 60 "$PLAYOS_BIN" session --timeout 24 --size 1280x720 --json >"$WORK/session-picker.json" 2>&1 &
+timeout 60 "$PLAYOS_BIN" session --timeout 24 --size "$SIZE" --json >"$WORK/session-picker.json" 2>&1 &
 SPID=$!
 SHELL_PID="$(wait_for_shell)" || { echo "error: shell process never appeared" >&2; exit 1; }
 sleep 10
@@ -131,7 +137,7 @@ game_frames=0
 for attempt in 1 2 3; do
     rm -f "$WORK"/game-*.png 2>/dev/null || true
     rm -rf "$PLAYOS_SESSION_ROOT/run"
-    timeout 180 "$PLAYOS_BIN" session "$SAMPLE_DIR" --launch --size 1280x720 \
+    timeout 180 "$PLAYOS_BIN" session "$SAMPLE_DIR" --launch --size "$SIZE" \
         --timeout $((GAME_SECONDS + 14)) --json >"$WORK/session-game.json" 2>&1 &
     SPID=$!
     SHELL_PID="$(wait_for_shell)" || { echo "attempt $attempt: shell never appeared" >&2; cleanup_session_procs; continue; }
