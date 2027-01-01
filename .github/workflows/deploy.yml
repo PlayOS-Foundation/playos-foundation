@@ -26,6 +26,9 @@ jobs:
       - name: Check public auth wiring (Sprint 103 / 141)
         run: bash tools/check-public-auth.sh
 
+      - name: Check web design tokens (Sprint 143)
+        run: bash tools/check-web-tokens.sh
+
       - name: Refresh site data snapshots (Sprint 141, best effort)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

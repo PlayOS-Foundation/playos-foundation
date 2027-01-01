@@ -1,0 +1,84 @@
+/* PlayOS web design tokens — canonical source (Sprint 143).
+ *
+ * This file is the single source for the PlayOS palette, semantic colours,
+ * layout, spacing, typography and motion timing used by:
+ *   - playos.dev (playos-foundation/site)
+ *   - store.playos.dev (playos-marketplace/web)
+ * and aligned (by table-driven check) with the Keycloak PlayOS theme in
+ * playos-cloud. The marketplace carries a byte-identical vendored copy at
+ * web/assets/tokens.css.
+ *
+ * To change a token: edit this file, copy it to the marketplace, update
+ * TOKENS_SHA256 in playos-foundation/tools/check-web-tokens.sh and
+ * playos-marketplace/web/tools/check-web-tokens.sh, and run both checks.
+ * Motion rules live in playos-foundation/docs/web-motion.md.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Base palette */
+  --bg: #06142e;
+  --bg-soft: #0a1d3d;
+  --bg-start: #071936;
+  --bg-deep: #040e20;
+  --surface: rgba(11, 30, 62, 0.72);
+  --surface-2: rgba(15, 40, 78, 0.82);
+  --border: rgba(144, 207, 255, 0.14);
+  --border-strong: rgba(144, 207, 255, 0.28);
+  --text: #edf3fb;
+  --muted: #aebdd1;
+  --faint: #8296b1;
+  --accent: #5cc8ff;
+  --accent-strong: #38b6ff;
+  --accent2: #8ea6ff;
+  --accent3: #ffd68a;
+  --accent-dim: rgba(92, 200, 255, 0.12);
+  --accent-glow: rgba(56, 182, 255, 0.35);
+  --accent-grad: linear-gradient(135deg, #2ea8ff 0%, #5cc8ff 55%, #9fb8ff 100%);
+  --on-accent: #041226;
+
+  /* Semantic state colours */
+  --ok: #8ef0c8;
+  --warn: #ffe0a3;
+  --info: #bfe8ff;
+  --danger: #ffb3b3;
+  --violet: #b6c4ff;
+  --cyan-soft: #9bd9ff;
+  --cyan-bright: #8fdcff;
+  --code-text: #cfe6ff;
+
+  /* Layout and radii */
+  --maxw: 1080px;
+  --radius: 16px;
+  --card-radius: 22px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Typography stacks */
+  --font-display: "Space Grotesk", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Legacy aliases consumed by existing rules (same values as the --font-* tokens). */
+  --display: var(--font-display);
+  --sans: var(--font-sans);
+  --mono: var(--font-mono);
+
+  /* Motion (see docs/web-motion.md) */
+  --motion-instant: 50ms;
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 240ms;
+  --motion-slower: 320ms;
+  --motion-reveal: 550ms;
+  --motion-shimmer: 1400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-reveal: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
