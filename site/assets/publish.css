@@ -169,3 +169,10 @@ textarea.publish-textarea:focus-visible { outline: none; border-color: var(--acc
 .admin-featured-row .publish-actions { margin-top: 6px; }
 .admin-featured-row .field { margin: 10px 0 0; }
 .admin-featured-row .field input { width: 100%; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: rgba(8, 24, 52, 0.6); color: var(--text); font-family: var(--sans); font-size: 14px; }
+
+/* Sprint 158: app-level publisher display name + category picker */
+.pub-cat-field { border: 0; padding: 0; margin: 0 0 14px; }
+.pub-cat-field legend { padding: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+.pub-cat-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pub-cat-option { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.pub-cat-option input { margin: 0; }

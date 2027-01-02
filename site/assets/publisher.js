@@ -19,6 +19,47 @@
   var MAX_UPLOAD_BYTES = 1073741824;
   var PAGE_LIMIT = 20;
 
+  // Sprint 158: canonical PlayOS category vocabulary (slug -> label, kind/genre),
+  // mirrored in the Store portal (playos-marketplace/web/assets/portal.js).
+  var CANONICAL_CATEGORIES = [
+    { slug: "game", label: "Game", group: "kind" },
+    { slug: "demo", label: "Demo", group: "kind" },
+    { slug: "sdk-sample", label: "SDK Sample", group: "kind" },
+    { slug: "sample", label: "Sample", group: "kind" },
+    { slug: "tool", label: "Tool", group: "kind" },
+    { slug: "theme", label: "Theme", group: "kind" },
+    { slug: "audio", label: "Audio", group: "kind" },
+    { slug: "graphics", label: "Graphics", group: "kind" },
+    { slug: "asset-pack", label: "Asset Pack", group: "kind" },
+    { slug: "action", label: "Action", group: "genre" },
+    { slug: "adventure", label: "Adventure", group: "genre" },
+    { slug: "arcade", label: "Arcade", group: "genre" },
+    { slug: "puzzle", label: "Puzzle", group: "genre" },
+    { slug: "racing", label: "Racing", group: "genre" },
+    { slug: "rpg", label: "RPG", group: "genre" },
+    { slug: "shooter", label: "Shooter", group: "genre" },
+    { slug: "simulation", label: "Simulation", group: "genre" },
+    { slug: "sports", label: "Sports", group: "genre" },
+    { slug: "strategy", label: "Strategy", group: "genre" }
+  ];
+  var CANONICAL_CATEGORY_MAP = (function () {
+    var map = Object.create(null);
+    for (var i = 0; i < CANONICAL_CATEGORIES.length; i++) {
+      map[CANONICAL_CATEGORIES[i].slug] = CANONICAL_CATEGORIES[i].label;
+    }
+    return map;
+  })();
+  var CATEGORY_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,23}$/;
+
+  function categoryText(slug) {
+    var value = typeof slug === "string" ? slug.trim() : "";
+    if (!value) return "";
+    var canonical = CANONICAL_CATEGORY_MAP[value];
+    if (canonical) return t("category." + value, null, canonical);
+    var pretty = value.replace(/-/g, " ");
+    return t("category." + value, null, pretty.charAt(0).toUpperCase() + pretty.slice(1));
+  }
+
   var state = {
     me: null,
     activeTab: "overview",
@@ -1067,6 +1108,41 @@
     select.className = "pub-select";
     block.appendChild(field(t("js.publisher.app", null, "App"), select));
 
+    var publisher = document.createElement("input");
+    publisher.type = "text";
+    publisher.id = "pub-app-publisher";
+    publisher.maxLength = 80;
+    var publisherField = field(t("js.publisher.publisher-display-name", null, "Publisher display name (optional)"), publisher);
+    block.appendChild(publisherField);
+    publisherField.appendChild(el("p", "publish-muted",
+      t("js.publisher.publisher-display-name-hint", null, "Shown on the Store app page and Publisher filter. Leave empty to use the account publisher name.")));
+
+    var catField = document.createElement("fieldset");
+    catField.className = "field pub-cat-field";
+    catField.appendChild(el("legend", "", t("js.publisher.categories-canonical", null, "Categories (optional, max 8)")));
+    var catHost = el("div", "pub-cat-grid");
+    catHost.id = "pub-app-categories";
+    catHost.setAttribute("role", "group");
+    catHost.setAttribute("aria-label", t("js.publisher.categories", null, "Categories"));
+    CANONICAL_CATEGORIES.forEach(function (entry) {
+      var label = el("label", "pub-cat-option");
+      var input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = entry.slug;
+      input.id = "pub-cat-" + entry.slug;
+      label.appendChild(input);
+      label.appendChild(el("span", "", categoryText(entry.slug)));
+      catHost.appendChild(label);
+    });
+    catField.appendChild(catHost);
+    block.appendChild(catField);
+
+    var extra = document.createElement("input");
+    extra.type = "text";
+    extra.id = "pub-app-cat-extra";
+    extra.placeholder = t("js.publisher.extra-categories-placeholder", null, "extra-slugs, comma-separated");
+    block.appendChild(field(t("js.publisher.extra-categories", null, "Additional categories (comma-separated slugs)"), extra));
+
     var longDesc = document.createElement("textarea");
     longDesc.className = "publish-textarea";
     longDesc.id = "pub-app-long";
@@ -1148,6 +1224,28 @@
         homepage.value = meta.homepage || "";
         license.value = meta.license || "";
         shots.value = (meta.screenshots || []).join("\n");
+        var versions = (res.data && Array.isArray(res.data.versions)) ? res.data.versions : [];
+        var fallbackPublisher = "";
+        for (var vi = 0; vi < versions.length; vi++) {
+          if (versions[vi] && versions[vi].publisher_name) {
+            fallbackPublisher = versions[vi].publisher_name;
+            break;
+          }
+        }
+        publisher.placeholder = fallbackPublisher || t("js.publisher.account-publisher-name", null, "Account publisher name");
+        var display = typeof meta.publisher === "string" ? meta.publisher : "";
+        publisher.value = (display && display !== fallbackPublisher) ? display : "";
+        var selected = Array.isArray(meta.categories) ? meta.categories : [];
+        var boxes = catHost.querySelectorAll("input[type=checkbox]");
+        for (var bi = 0; bi < boxes.length; bi++) {
+          boxes[bi].checked = selected.indexOf(boxes[bi].value) !== -1;
+        }
+        var extras = [];
+        for (var si = 0; si < selected.length; si++) {
+          if (CANONICAL_CATEGORY_MAP[selected[si]]) continue;
+          extras.push(selected[si]);
+        }
+        extra.value = extras.join(", ");
       }).catch(function () {
         msg.appendChild(el("p", "publish-deny", t("js.publisher.network-error-loading-metadata", null, "Network error loading metadata.")));
       });
@@ -1160,8 +1258,31 @@
       if (!id) return;
       save.disabled = true;
       clear(msg);
+      var cats = [];
+      var checked = catHost.querySelectorAll("input[type=checkbox]");
+      for (var ci = 0; ci < checked.length; ci++) {
+        if (checked[ci].checked) cats.push(checked[ci].value);
+      }
+      var extraRaw = extra.value.split(",");
+      for (var ei = 0; ei < extraRaw.length; ei++) {
+        var slug = extraRaw[ei].trim().toLowerCase();
+        if (!slug || cats.indexOf(slug) !== -1) continue;
+        cats.push(slug);
+      }
+      var validCats = cats.length <= 8;
+      for (var vi = 0; vi < cats.length; vi++) {
+        if (!CATEGORY_SLUG_RE.test(cats[vi])) validCats = false;
+      }
+      if (!validCats) {
+        save.disabled = false;
+        msg.appendChild(el("p", "publish-deny",
+          t("js.publisher.categories-invalid", null, "Use up to 8 lowercase slugs (a-z, 0-9, hyphen), e.g. sdk-sample.")));
+        return;
+      }
       var list = shots.value.split("\n").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
       request("PUT", "/publisher/api/marketplace/apps/" + encodeURIComponent(id) + "/meta", {
+        publisher: publisher.value.trim(),
+        categories: cats,
         long_description: longDesc.value,
         homepage: homepage.value.trim(),
         license: license.value.trim(),

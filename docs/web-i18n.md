@@ -38,12 +38,11 @@ Rules (enforced by `tools/i18n-check.py` and `web/tools/i18n-check.py`):
   `t("key", null, "English fallback")` so offline/loader-failure rendering keeps
   English text.
 - `i18n.language`, `i18n.draft_note` — loader chrome.
-- **Reserved for S158 (Store app display metadata):** `category.<slug>` for the
-  19 canonical category labels (`game`, `demo`, `sdk-sample`, `sample`, `tool`,
-  `theme`, `audio`, `graphics`, `asset-pack`, `action`, `adventure`, `arcade`,
-  `puzzle`, `racing`, `rpg`, `shooter`, `simulation`, `sports`, `strategy`) plus
-  the publisher/category console strings S158 adds. S158 adds both `en` and `de`
-  entries and runs both checkers; S150 does not pre-seed unused keys.
+- `category.<slug>` — the 19 canonical category labels and the publisher/category
+  console strings added by S158 (Store app display metadata), present in both
+  `en` and `de` on both surfaces; the canonical English label table stays in
+  `portal.js`/`publisher.js` as the runtime fallback for unknown slugs and
+  no-i18n rendering.
 
 ## Runtime
 

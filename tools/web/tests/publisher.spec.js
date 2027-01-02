@@ -349,6 +349,8 @@ test("upload tab stores a draft, publishes it, and reports duplicates", async ({
 
 test("profile tab loads and saves app-level metadata", async ({ page, context }) => {
   const meta = {
+    publisher: "pub-a-account",
+    categories: [],
     long_description: "Old long description",
     homepage: "https://old.example.test",
     license: "MIT",
@@ -359,7 +361,8 @@ test("profile tab loads and saves app-level metadata", async ({ page, context })
       return { status: 200, body: { ok: true, packages: [basePackage()] } };
     }
     if (method === "GET" && path === "/publisher/api/marketplace/apps/com.example.rehearsal") {
-      return { status: 200, body: { ok: true, app_id: "com.example.rehearsal", metadata: meta } };
+      return { status: 200, body: { ok: true, app_id: "com.example.rehearsal", metadata: meta,
+        versions: [{ version: "1.0.0", publisher_name: "pub-a-account" }] } };
     }
     if (method === "PUT" && path === "/publisher/api/marketplace/apps/com.example.rehearsal/meta") {
       Object.assign(meta, body);
@@ -372,6 +375,10 @@ test("profile tab loads and saves app-level metadata", async ({ page, context })
   await expect(page.locator("#pub-app-long")).toHaveValue("Old long description");
   await expect(page.locator("#pub-app-license")).toHaveValue("MIT");
   await expect(page.locator("#pub-app-shots")).toHaveValue("https://store.playos.dev/media/s1.png");
+  // No override: the publisher input stays empty with the package name as placeholder.
+  await expect(page.locator("#pub-app-publisher")).toHaveValue("");
+  await expect(page.locator("#pub-app-publisher")).toHaveAttribute("placeholder", "pub-a-account");
+  await expect(page.locator("#pub-cat-game")).not.toBeChecked();
 
   await page.locator("#pub-app-license").fill("Apache-2.0");
   await page.locator("#pub-app-homepage").fill("https://rehearsal.example.test");
@@ -380,12 +387,71 @@ test("profile tab loads and saves app-level metadata", async ({ page, context })
   await expect(page.locator("#publisher-status")).toContainText("Saved app metadata");
   const put = calls.filter((c) => c.method === "PUT").pop();
   expect(put.body).toEqual({
+    publisher: "",
+    categories: [],
     long_description: "Old long description",
     homepage: "https://rehearsal.example.test",
     license: "Apache-2.0",
     screenshots: ["https://store.playos.dev/media/s1.png", "https://store.playos.dev/media/s2.png"],
   });
   await expect(page.locator("#pub-app-status")).toContainText("Saved.");
+});
+
+test("profile tab edits publisher display name and app categories with validation", async ({ page, context }) => {
+  const meta = {
+    publisher: "PlayOS Team",
+    categories: ["game", "sdk-sample", "custom-slug"],
+    long_description: "Desc",
+    homepage: "https://example.test",
+    license: "MIT",
+    screenshots: [],
+  };
+  const calls = await openConsole(page, context, approvedMe(), async ({ method, path, body }) => {
+    if (method === "GET" && path === "/publisher/api/marketplace/packages") {
+      return { status: 200, body: { ok: true, packages: [basePackage()] } };
+    }
+    if (method === "GET" && path === "/publisher/api/marketplace/apps/com.example.rehearsal") {
+      return { status: 200, body: { ok: true, app_id: "com.example.rehearsal", metadata: meta,
+        versions: [{ version: "1.0.0", publisher_name: "pub-a-account" }] } };
+    }
+    if (method === "PUT" && path === "/publisher/api/marketplace/apps/com.example.rehearsal/meta") {
+      return { status: 200, body: { ok: true } };
+    }
+    return null;
+  });
+  await page.getByRole("tab", { name: "Profile" }).click();
+  // Canonical vocabulary parity with the spec table / portal (S158).
+  const slugs = await page.locator("#pub-app-categories input[type=checkbox]").evaluateAll((els) => els.map((e) => e.value));
+  expect(slugs).toEqual([
+    "game", "demo", "sdk-sample", "sample", "tool", "theme", "audio", "graphics",
+    "asset-pack", "action", "adventure", "arcade", "puzzle", "racing", "rpg",
+    "shooter", "simulation", "sports", "strategy",
+  ]);
+  const pub = page.locator("#pub-app-publisher");
+  await expect(pub).toHaveValue("PlayOS Team");
+  await expect(pub).toHaveAttribute("placeholder", "pub-a-account");
+  await expect(page.locator("#pub-app-categories")).toContainText("SDK Sample");
+  await expect(page.locator("#pub-cat-game")).toBeChecked();
+  await expect(page.locator("#pub-cat-sdk-sample")).toBeChecked();
+  await expect(page.locator("#pub-cat-puzzle")).not.toBeChecked();
+  await expect(page.locator("#pub-app-cat-extra")).toHaveValue("custom-slug");
+
+  // Client-side validation: more than 8 slugs never reaches the API.
+  await page.locator("#pub-app-cat-extra").fill("a1,a2,a3,a4,a5,a6,a7");
+  await page.locator("button", { hasText: "Save app metadata" }).click();
+  await expect(page.locator("#pub-app-status")).toContainText("up to 8");
+  expect(calls.filter((c) => c.method === "PUT").length).toBe(0);
+
+  await page.locator("#pub-cat-puzzle").check();
+  await page.locator("#pub-cat-demo").check();
+  await page.locator("#pub-app-cat-extra").fill("custom-slug");
+  await page.locator("#pub-app-publisher").fill("PlayOS Samples");
+  await page.locator("button", { hasText: "Save app metadata" }).click();
+  await expect(page.locator("#pub-app-status")).toContainText("Saved.");
+  const puts = calls.filter((c) => c.method === "PUT");
+  expect(puts.length).toBe(1);
+  expect(puts[0].body.publisher).toBe("PlayOS Samples");
+  expect(puts[0].body.categories).toEqual(["game", "demo", "sdk-sample", "puzzle", "custom-slug"]);
 });
 
 test("rejected application shows the reason and a prefilled re-apply form", async ({ page, context }) => {

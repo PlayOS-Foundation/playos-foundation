@@ -165,7 +165,9 @@ browser suites, `links.py` and Lighthouse budgets).
   (Overview with lifecycle timeline + onboarding checklist + CLI quickstart, Packages with
   status filter/publish/unpublish/channel toggles/metadata editor/download/store link,
   Upload with drag-and-drop `.gpk` preflight/progress/mapped errors, Profile with
-  app-level metadata) and admins get Applications (search/paging/details/approve/reject)
+  app-level metadata — publisher display name with override-vs-fallback prefill,
+  canonical category picker + extra slugs with ≤8/slug validation, long description,
+  homepage, license and screenshots) and admins get Applications (search/paging/details/approve/reject)
   and Audit (filters/paging/JSON drawer) tabs — everything goes through
   `/publisher/api/marketplace/*` BFF routes, so no token ever reaches the browser.
   `publishers.html` on playos.dev explains the flow. Browser tests:
