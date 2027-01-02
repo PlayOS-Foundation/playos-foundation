@@ -1172,7 +1172,107 @@
     shots.className = "publish-textarea";
     shots.id = "pub-app-shots";
     shots.placeholder = "https://store.playos.dev/media/shot1.png\n(one https URL per line, up to 8)";
-    block.appendChild(field(t("js.publisher.screenshots-https-urls-one-per-l", null, "Screenshots (https URLs, one per line, ≤ 8)"), shots));
+    var shotsField = field(t("js.publisher.screenshots-https-urls-one-per-l", null, "Screenshots (https URLs, one per line, ≤ 8)"), shots);
+    block.appendChild(shotsField);
+
+    // Sprint 177: store-hosted screenshot upload (PNG/JPEG -> /media/<app>/<name>).
+    var uploadRow = el("div", "publish-upload-row");
+    var uploadInput = document.createElement("input");
+    uploadInput.type = "file";
+    uploadInput.id = "pub-app-shot-files";
+    uploadInput.accept = "image/png,image/jpeg";
+    uploadInput.multiple = true;
+    uploadRow.appendChild(uploadInput);
+    var uploadBtn = el("button", "btn btn-ghost", t("js.publisher.upload-screenshots", null, "Upload screenshots"));
+    uploadBtn.type = "button";
+    uploadBtn.id = "pub-app-shot-upload";
+    uploadRow.appendChild(uploadBtn);
+    shotsField.appendChild(uploadRow);
+    var uploadStatus = el("div", "pub-inline-status");
+    uploadStatus.id = "pub-app-shot-upload-status";
+    shotsField.appendChild(uploadStatus);
+    shotsField.appendChild(el("p", "publish-muted",
+      t("js.publisher.screenshot-upload-hint", null, "PNG or JPEG up to 5 MB, 16–4096 px. Uploads are stored on the PlayOS Store and the URL is added to the list above; save app metadata to publish the list.")));
+
+    function shotFileName(ext) {
+      var used = {};
+      var lines = shots.value.split("\n");
+      for (var i = 0; i < lines.length; i++) {
+        var m = /\/shot-(\d+)\.[A-Za-z0-9]+(?:\?|$)/.exec(lines[i].trim());
+        if (m) used[String(parseInt(m[1], 10))] = true;
+      }
+      var n = 1;
+      while (used[String(n)]) n++;
+      return "shot-" + n + "." + ext;
+    }
+
+    function uploadShotFile(id, file) {
+      var lower = String(file.name || "").toLowerCase();
+      var ext = /\.jpeg$/.test(lower) ? "jpeg" : (/\.jpg$/.test(lower) ? "jpg" : "png");
+      var name = shotFileName(ext);
+      var path = "/publisher/api/marketplace/apps/" + encodeURIComponent(id) + "/media/" + encodeURIComponent(name);
+      var type = file.type === "image/jpeg" ? "image/jpeg" : "image/png";
+      return fetch(path, {
+        method: "PUT",
+        credentials: "same-origin",
+        headers: { "Accept": "application/json", "Content-Type": type },
+        body: file
+      }).then(function (res) {
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+          return { ok: res.ok, status: res.status, data: data };
+        });
+      });
+    }
+
+    uploadBtn.addEventListener("click", function () {
+      var id = select.value;
+      if (!id) return;
+      var files = uploadInput.files ? Array.prototype.slice.call(uploadInput.files) : [];
+      clear(uploadStatus);
+      if (!files.length) {
+        uploadStatus.appendChild(el("p", "publish-deny", t("js.publisher.choose-screenshot-files", null, "Choose one or more PNG/JPEG files first.")));
+        return;
+      }
+      uploadBtn.disabled = true;
+      uploadStatus.appendChild(el("p", "publish-muted", t("js.publisher.uploading-screenshots", null, "Uploading…")));
+      var uploaded = [];
+      var failed = null;
+      var chain = Promise.resolve();
+      files.forEach(function (file) {
+        chain = chain.then(function () {
+          if (failed) return null;
+          return uploadShotFile(id, file).then(function (res) {
+            if (!res.ok || !res.data || !res.data.url) {
+              failed = errorText(res, t("js.publisher.could-not-upload-screenshot", null, "Could not upload the screenshot."));
+              return null;
+            }
+            uploaded.push(res.data.url);
+            return null;
+          }).catch(function () {
+            failed = t("js.publisher.network-error-uploading-screenshot", null, "Network error uploading the screenshot.");
+          });
+        });
+      });
+      chain.then(function () {
+        uploadBtn.disabled = false;
+        clear(uploadStatus);
+        if (uploaded.length) {
+          var existing = shots.value.split("\n").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+          for (var ui = 0; ui < uploaded.length; ui++) {
+            if (existing.indexOf(uploaded[ui]) === -1 && existing.length < 8) existing.push(uploaded[ui]);
+          }
+          shots.value = existing.join("\n");
+        }
+        if (failed) {
+          uploadStatus.appendChild(el("p", "publish-deny", failed));
+        } else {
+          uploadStatus.appendChild(el("p", "publish-ok", t("js.publisher.screenshots-uploaded-save", null, "Screenshots uploaded — save app metadata to publish the list.")));
+          uploadInput.value = "";
+        }
+      });
+    });
 
     var row = el("div", "publish-row");
     var save = el("button", "btn btn-primary", t("js.publisher.save-app-metadata", null, "Save app metadata"));
