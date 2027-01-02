@@ -49,6 +49,7 @@ function basePackage(extra) {
       release_notes: "Initial release",
       categories: ["arcade"],
       download_url: "https://store.playos.dev/media/com.example.rehearsal-1.0.0.gpk",
+      downloads: 1234,
     },
     extra || {}
   );
@@ -97,6 +98,7 @@ test("approved publisher overview shows identity, lifecycle, checklist and CLI q
   await expect(page.getByRole("tab", { name: "Overview" })).toBeVisible();
   await expect(page.locator("#pub-tabs")).toBeVisible();
   await expect(page.locator(".pub-tabs .pub-tab")).toHaveCount(4);
+  await expect(page.getByRole("tab", { name: "Featured" })).toHaveCount(0);
   await expect(page.locator(".pub-identity")).toContainText("Rehearsal Studio");
   await expect(page.locator(".pub-timeline")).toContainText("Admin review");
   await expect(page.locator(".pub-checklist")).toContainText("Upload your first package");
@@ -173,6 +175,7 @@ test("packages tab lists packages, confirms actions, edits metadata and links to
   await page.getByRole("tab", { name: "Packages" }).click();
   await expect(page.locator(".pkg-row")).toHaveCount(1);
   await expect(page.locator(".pkg-app")).toHaveText("com.example.rehearsal");
+  await expect(page.locator(".pkg-row")).toContainText("1,234 downloads");
   await expect(page.locator(".pkg-status")).toHaveText("published");
   await expect(page.locator('.chan-btn[data-channel="prod"]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator('.chan-btn[data-channel="dev"]')).toHaveAttribute("aria-pressed", "false");
@@ -590,6 +593,7 @@ test("admin audit tab filters, paginates and draws event JSON", async ({ page, c
   });
 
   await page.getByRole("tab", { name: "Audit" }).click();
+  await expect(page.locator('#audit-kind option[value="featured_update"]')).toHaveCount(1);
   await expect(page.locator(".audit-row")).toHaveCount(20);
   await expect(page.locator("#audit-page")).toContainText("Page 1");
   await expect(page.locator("#audit-prev")).toBeDisabled();
@@ -657,4 +661,62 @@ test("approved console passes axe and fits a 360px viewport", async ({ page, con
     await page.waitForTimeout(50);
     expect(await fits(), `horizontal overflow on the ${tab} tab at 360px`).toBe(true);
   }
+});
+
+test("admin Featured tab edits, reorders and saves the ordered list via the BFF proxy", async ({
+  page,
+  context,
+}) => {
+  const adminMe = approvedMe({ username: "admin", email: "admin@example.test", roles: ["admin", "publisher"] });
+  const second = basePackage({
+    app_id: "com.example.second",
+    name: "Second Game",
+    downloads: 0,
+  });
+  const calls = await openConsole(page, context, adminMe, async ({ method, path, body }) => {
+    if (method === "GET" && path.startsWith("/publisher/api/marketplace/packages")) {
+      return { status: 200, body: { ok: true, packages: [basePackage(), second] } };
+    }
+    if (method === "GET" && path === "/publisher/api/marketplace/admin/featured") {
+      return {
+        status: 200,
+        body: { ok: true, items: [{ app_id: "com.example.rehearsal", position: 0, blurb: "Editor pick" }] },
+      };
+    }
+    if (method === "PUT" && path === "/publisher/api/marketplace/admin/featured") {
+      return { status: 200, body: { ok: true, items: (body && body.items) || [] } };
+    }
+    return null;
+  });
+
+  await expect(page.getByRole("tab", { name: "Featured" })).toBeVisible();
+  await page.getByRole("tab", { name: "Featured" }).click();
+  await expect(page.locator(".admin-featured-row")).toHaveCount(1);
+  await expect(page.locator(".admin-featured-row .featured-app-id")).toHaveText("com.example.rehearsal");
+  await expect(page.locator(".admin-featured-row .featured-blurb")).toHaveValue("Editor pick");
+
+  // Only the not-yet-featured published app is offered in the add select.
+  await expect(page.locator("#featured-add-app option")).toHaveCount(1);
+  await expect(page.locator("#featured-add-app option")).toHaveText("com.example.second");
+  await page.locator("#featured-add").click();
+  await expect(page.locator(".admin-featured-row")).toHaveCount(2);
+
+  // Move the new entry up, add a blurb, then save.
+  await page.locator(".admin-featured-row").nth(1).locator(".featured-up").click();
+  await expect(page.locator(".admin-featured-row").first().locator(".featured-app-id")).toHaveText("com.example.second");
+  await page.locator(".admin-featured-row").first().locator(".featured-blurb").fill("Second pick");
+  await page.locator("#featured-save").click();
+  await expect(page.locator("#publisher-status")).toContainText("Featured list saved (2 apps)");
+  const put = calls.filter((c) => c.method === "PUT" && c.path === "/publisher/api/marketplace/admin/featured").pop();
+  expect(put.body).toEqual({
+    items: [
+      { app_id: "com.example.second", blurb: "Second pick" },
+      { app_id: "com.example.rehearsal", blurb: "Editor pick" },
+    ],
+  });
+
+  // Removing a row drops it from the model and re-offers it in the add select.
+  await page.locator(".admin-featured-row").nth(1).locator(".featured-remove").click();
+  await expect(page.locator(".admin-featured-row")).toHaveCount(1);
+  await expect(page.locator("#featured-add-app option")).toHaveText("com.example.rehearsal");
 });

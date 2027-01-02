@@ -153,3 +153,7 @@ browser suites, `links.py` and Lighthouse budgets).
   `/publisher/api/marketplace/*` BFF routes, so no token ever reaches the browser.
   `publishers.html` on playos.dev explains the flow. Browser tests:
   `tools/web/tests/publisher.spec.js` (mocked `auth.playos.dev` via `serveAuthHost`).
+  Sprint 149: the Packages rows show aggregate download counts and admins get a **Featured**
+  tab that edits the ordered storefront featured list (move up/down, optional blurb, add/remove)
+  through `PUT /publisher/api/marketplace/admin/featured`; the Audit kind filter includes
+  `featured_update`. `publisher.js?v=3` / `publish.css?v=3`.

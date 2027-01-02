@@ -19,6 +19,7 @@
     packagesStatus: "",
     appMetaApps: [],
     adminApps: { offset: 0, status: "pending", query: "", items: [], loading: false },
+    featured: { items: [], published: [], loading: false },
     audit: { offset: 0, app: "", version: "", kind: "", actor: "", items: [], loading: false }
   };
 
@@ -344,6 +345,7 @@
     if (isAdmin(me)) {
       tabs.push({ id: "applications", label: "Applications" });
       tabs.push({ id: "audit", label: "Audit" });
+      tabs.push({ id: "featured", label: "Featured" });
     }
     return tabs;
   }
@@ -430,6 +432,7 @@
     else if (state.activeTab === "profile") renderProfilePanel(panel);
     else if (state.activeTab === "applications") renderAdminApplicationsPanel(panel);
     else if (state.activeTab === "audit") renderAdminAuditPanel(panel);
+    else if (state.activeTab === "featured") renderAdminFeaturedPanel(panel);
   }
 
   function loadPackages(callback) {
@@ -719,8 +722,13 @@
     var title = el("div", "pkg-title");
     title.appendChild(el("strong", "pkg-app", pkg.app_id));
     if (pkg.name) title.appendChild(el("span", "publish-muted", pkg.name));
-    title.appendChild(el("span", "publish-muted",
-      "v" + pkg.version + (pkg.size ? " · " + fmtSize(pkg.size) : "") + (pkg.updated_at ? " · " + fmtDate(pkg.updated_at) : "")));
+    var downloadsText = "";
+    if (typeof pkg.downloads === "number") {
+      downloadsText = " · " + pkg.downloads.toLocaleString() + (pkg.downloads === 1 ? " download" : " downloads");
+    }
+    title.appendChild(el("span", "publish-muted pkg-meta-line",
+      "v" + pkg.version + (pkg.size ? " · " + fmtSize(pkg.size) : "") + downloadsText +
+      (pkg.updated_at ? " · " + fmtDate(pkg.updated_at) : "")));
     head.appendChild(title);
     row.appendChild(head);
 
@@ -1426,7 +1434,8 @@
     kindSel.id = "audit-kind";
     kindSel.className = "pub-select";
     [["", "All kinds"], ["channel_publish", "channel_publish"], ["channel_unpublish", "channel_unpublish"],
-      ["metadata_update", "metadata_update"], ["app_metadata_update", "app_metadata_update"]].forEach(function (opt) {
+      ["metadata_update", "metadata_update"], ["app_metadata_update", "app_metadata_update"],
+      ["featured_update", "featured_update"]].forEach(function (opt) {
       var o = document.createElement("option");
       o.value = opt[0];
       o.textContent = opt[1];
@@ -1553,6 +1562,212 @@
       fetchAudit();
     });
     fetchAudit();
+  }
+
+  /* ---------- Admin: featured list (Sprint 149) ---------- */
+
+  function renderAdminFeaturedPanel(panel) {
+    var st = state.featured;
+    var intro = el("p", "publish-muted",
+      "Curate the storefront Featured shelf: pick published apps, order them and add an optional blurb (\u2264 200 characters). The public featured.json is display-only and never changes the signed catalog.");
+    panel.appendChild(intro);
+
+    var toolbar = el("div", "pub-toolbar");
+    var reload = el("button", "btn btn-ghost", "Reload");
+    reload.type = "button";
+    toolbar.appendChild(reload);
+    var addLabel = el("label", "sr-only", "Add a published app");
+    addLabel.setAttribute("for", "featured-add-app");
+    toolbar.appendChild(addLabel);
+    var addSelect = document.createElement("select");
+    addSelect.id = "featured-add-app";
+    addSelect.className = "pub-select";
+    toolbar.appendChild(addSelect);
+    var addBtn = el("button", "btn btn-primary", "Add app");
+    addBtn.type = "button";
+    addBtn.id = "featured-add";
+    toolbar.appendChild(addBtn);
+    panel.appendChild(toolbar);
+
+    var listHost = el("div", "publish-list featured-list");
+    listHost.id = "admin-featured-list";
+    panel.appendChild(listHost);
+    var row = el("div", "publish-row");
+    var save = el("button", "btn btn-primary", "Save featured list");
+    save.type = "button";
+    save.id = "featured-save";
+    row.appendChild(save);
+    panel.appendChild(row);
+    var status = el("div", "pub-inline-status");
+    status.id = "featured-status";
+    panel.appendChild(status);
+
+    function listedIDs() {
+      var seen = {};
+      st.items.forEach(function (it) { seen[it.app_id] = true; });
+      return seen;
+    }
+
+    function renderAddSelect() {
+      var listed = listedIDs();
+      clear(addSelect);
+      var options = st.published.filter(function (id) { return !listed[id]; });
+      if (!options.length) {
+        var none = document.createElement("option");
+        none.value = "";
+        none.textContent = st.published.length ? "All published apps are featured" : "No published apps yet";
+        addSelect.appendChild(none);
+        addSelect.disabled = true;
+        addBtn.disabled = true;
+        return;
+      }
+      addSelect.disabled = false;
+      addBtn.disabled = false;
+      options.forEach(function (id) {
+        var o = document.createElement("option");
+        o.value = id;
+        o.textContent = id;
+        addSelect.appendChild(o);
+      });
+    }
+
+    function renderRows() {
+      clear(listHost);
+      if (!st.items.length) {
+        listHost.appendChild(el("p", "publish-muted", "No featured apps yet — add a published app above."));
+      }
+      st.items.forEach(function (item, idx) {
+        var rowEl = el("div", "publish-item admin-featured-row");
+        var head = el("div", "featured-row-head");
+        head.appendChild(el("span", "publish-item-meta", "#" + (idx + 1)));
+        head.appendChild(el("strong", "featured-app-id", item.app_id));
+        rowEl.appendChild(head);
+        var actions = el("div", "publish-actions");
+        var up = el("button", "btn btn-ghost featured-up", "Move up");
+        up.type = "button";
+        up.disabled = idx === 0;
+        up.addEventListener("click", function () {
+          if (idx === 0) return;
+          var tmp = st.items[idx - 1];
+          st.items[idx - 1] = st.items[idx];
+          st.items[idx] = tmp;
+          renderRows();
+          renderAddSelect();
+        });
+        var down = el("button", "btn btn-ghost featured-down", "Move down");
+        down.type = "button";
+        down.disabled = idx === st.items.length - 1;
+        down.addEventListener("click", function () {
+          if (idx === st.items.length - 1) return;
+          var tmp = st.items[idx + 1];
+          st.items[idx + 1] = st.items[idx];
+          st.items[idx] = tmp;
+          renderRows();
+          renderAddSelect();
+        });
+        var remove = el("button", "btn btn-ghost featured-remove", "Remove");
+        remove.type = "button";
+        remove.addEventListener("click", function () {
+          st.items.splice(idx, 1);
+          renderRows();
+          renderAddSelect();
+        });
+        actions.appendChild(up);
+        actions.appendChild(down);
+        actions.appendChild(remove);
+        rowEl.appendChild(actions);
+        var blurb = document.createElement("input");
+        blurb.type = "text";
+        blurb.className = "featured-blurb";
+        blurb.maxLength = 200;
+        blurb.placeholder = "Optional blurb (\u2264 200 characters)";
+        blurb.value = item.blurb || "";
+        blurb.addEventListener("input", function () { item.blurb = blurb.value; });
+        rowEl.appendChild(field("Blurb", blurb));
+        listHost.appendChild(rowEl);
+      });
+    }
+
+    addBtn.addEventListener("click", function () {
+      var id = addSelect.value;
+      if (!id) return;
+      st.items.push({ app_id: id, blurb: "" });
+      renderAddSelect();
+      renderRows();
+    });
+
+    save.addEventListener("click", function () {
+      save.disabled = true;
+      clear(status);
+      var body = {
+        items: st.items.map(function (it) {
+          return { app_id: it.app_id, blurb: String(it.blurb || "").trim() };
+        })
+      };
+      request("PUT", "/publisher/api/marketplace/admin/featured", body).then(function (res) {
+        save.disabled = false;
+        if (!res.ok) {
+          status.appendChild(errorBlock(res, "Could not save the featured list."));
+          setStatus(errorText(res, "Could not save the featured list."), "error");
+          return;
+        }
+        var saved = (res.data && res.data.items) || [];
+        st.items = saved.map(function (it) { return { app_id: it.app_id, blurb: it.blurb || "" }; });
+        renderAddSelect();
+        renderRows();
+        setStatus("Featured list saved (" + st.items.length + " " + (st.items.length === 1 ? "app" : "apps") + ").", "ok");
+        status.appendChild(el("p", "publish-ok", "Saved."));
+      }).catch(function () {
+        save.disabled = false;
+        status.appendChild(el("p", "publish-deny", "Network error — please try again."));
+      });
+    });
+
+    function loadAll() {
+      clear(status);
+      clear(listHost);
+      listHost.appendChild(el("p", "publish-muted", "Loading featured list…"));
+      st.loading = true;
+      Promise.all([
+        request("GET", "/publisher/api/marketplace/admin/featured"),
+        request("GET", "/publisher/api/marketplace/packages?status=published")
+      ]).then(function (results) {
+        st.loading = false;
+        var featRes = results[0];
+        var pkgRes = results[1];
+        if (!featRes.ok) {
+          clear(listHost);
+          listHost.appendChild(errorBlock(featRes, "Could not load the featured list."));
+          return;
+        }
+        if (!pkgRes.ok) {
+          clear(listHost);
+          listHost.appendChild(errorBlock(pkgRes, "Could not load the published apps."));
+          return;
+        }
+        var items = (featRes.data && featRes.data.items) || [];
+        st.items = items.map(function (it) { return { app_id: it.app_id, blurb: it.blurb || "" }; });
+        var seen = {};
+        var ids = [];
+        ((pkgRes.data && pkgRes.data.packages) || []).forEach(function (pkg) {
+          if (pkg && pkg.app_id && pkg.status === "published" && !seen[pkg.app_id]) {
+            seen[pkg.app_id] = true;
+            ids.push(pkg.app_id);
+          }
+        });
+        ids.sort();
+        st.published = ids;
+        renderAddSelect();
+        renderRows();
+      }).catch(function () {
+        st.loading = false;
+        clear(listHost);
+        listHost.appendChild(el("p", "publish-deny", "Network error loading featured settings."));
+      });
+    }
+
+    reload.addEventListener("click", loadAll);
+    loadAll();
   }
 
   /* ---------- boot / load ---------- */
