@@ -64,7 +64,7 @@
         if (!PUBLIC_ORIGIN) { window.location.assign(fallback); return; }
         authSession(function (data) {
           if (data && data.authenticated) {
-            window.location.assign(STORE_URL);
+            window.location.assign(isEarlybird(data) ? welcomeUrl() : STORE_URL);
           } else {
             window.location.assign(storeFallback());
           }
@@ -81,6 +81,20 @@
   function isPublisherRole(roles) {
     if (!Array.isArray(roles)) return false;
     return roles.indexOf("publisher") !== -1 || roles.indexOf("admin") !== -1;
+  }
+
+  // Sprint 176: Early Bird accounts are parked on the PlayOSUniverse welcome
+  // page until the service opens; admin/publisher roles bypass the gate.
+  function isEarlybird(session) {
+    if (!session) return false;
+    if (session.early_bird === true) return true;
+    var roles = Array.isArray(session.roles) ? session.roles : [];
+    return roles.indexOf("earlybird") !== -1 &&
+      roles.indexOf("admin") === -1 && roles.indexOf("publisher") === -1;
+  }
+
+  function welcomeUrl() {
+    return PUBLIC_ORIGIN + "/welcome";
   }
 
   function logoutUrl() {
@@ -124,10 +138,17 @@
     menu.id = "nav-account-menu";
     menu.setAttribute("role", "menu");
     menu.hidden = true;
-    var store = el("a", "", t("page.index.playos-store", null, "PlayOS Store"));
-    store.href = STORE_URL;
-    store.setAttribute("role", "menuitem");
-    menu.appendChild(store);
+    if (isEarlybird(session)) {
+      var early = el("a", "", t("js.auth.earlybird-coming-soon", null, "Early Bird — coming soon"));
+      early.href = welcomeUrl();
+      early.setAttribute("role", "menuitem");
+      menu.appendChild(early);
+    } else {
+      var store = el("a", "", t("page.index.playos-store", null, "PlayOS Store"));
+      store.href = STORE_URL;
+      store.setAttribute("role", "menuitem");
+      menu.appendChild(store);
+    }
     if (isPublisherRole(roles)) {
       var publisher = el("a", "", t("page.developers.publisher-console", null, "Publisher console"));
       publisher.href = PUBLIC_ORIGIN + "/publisher";
