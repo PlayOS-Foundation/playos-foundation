@@ -170,6 +170,78 @@ test("data-store-link falls back to sign-in when signed out", async ({ page }) =
   );
 });
 
+test("nav shows an account menu with sign out when signed in", async ({ page }) => {
+  await page.route("**/auth/session", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: {
+        "Access-Control-Allow-Origin": BASE_URL,
+        "Access-Control-Allow-Credentials": "true",
+      },
+      body: JSON.stringify({
+        enabled: true,
+        authenticated: true,
+        sub: "s",
+        email: "player@example.test",
+        username: "player",
+        roles: ["player", "publisher"],
+      }),
+    })
+  );
+  await page.goto("/index.html");
+  const button = page.locator("#nav-links .auth-menu-button");
+  await expect(button).toBeVisible();
+  await expect(button).toContainText("player");
+  await expect(page.locator('#nav-links a[href*="/auth/login"]')).toHaveCount(0);
+  await expect(page.locator('#nav-links a[href*="/auth/register"]')).toHaveCount(0);
+
+  await button.click();
+  const menu = page.locator("#nav-account-menu");
+  await expect(menu).toBeVisible();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await expect(menu.locator('a[href="https://store.playos.dev/"]')).toHaveCount(1);
+  await expect(menu).toContainText("Publisher console");
+  const signout = menu.locator('a[href^="https://auth.playos.dev/auth/logout"]');
+  await expect(signout).toHaveText("Sign out");
+  await expect(signout).toHaveAttribute(
+    "href",
+    "https://auth.playos.dev/auth/logout?next=https%3A%2F%2Fplayos.dev%2F"
+  );
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test("account menu hides the publisher console for player-only sessions", async ({ page }) => {
+  await page.route("**/auth/session", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: {
+        "Access-Control-Allow-Origin": BASE_URL,
+        "Access-Control-Allow-Credentials": "true",
+      },
+      body: JSON.stringify({
+        enabled: true,
+        authenticated: true,
+        sub: "s",
+        email: "player@example.test",
+        username: "player",
+        roles: ["player"],
+      }),
+    })
+  );
+  await page.goto("/install.html");
+  const button = page.locator("#nav-links .auth-menu-button");
+  await expect(button).toBeVisible();
+  await button.click();
+  const menu = page.locator("#nav-account-menu");
+  await expect(menu).toBeVisible();
+  await expect(menu).not.toContainText("Publisher console");
+  await expect(menu.locator('a[href^="https://auth.playos.dev/auth/logout"]')).toHaveCount(1);
+});
+
 test("sign-in and sign-up shims forward to Keycloak with an allowlisted next", async ({ page }) => {
   await page.route("https://auth.playos.dev/auth/**", (route) =>
     route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>auth</title>ok" })

@@ -1,13 +1,23 @@
-/* PlayOSUniverse session-aware Store links (Sprint 103, simplified in S141).
- * Sign-in / sign-up hand-off lives in auth-redirect.js; this script only makes
- * links marked [data-store-link] skip the login round-trip when the visitor is
- * already signed in, and provides a working fallback when the session check
- * cannot reach auth.playos.dev. */
+/* PlayOSUniverse session-aware nav and Store links (Sprint 103, simplified in S141).
+ * Sign-in / sign-up hand-off lives in auth-redirect.js; this script makes links
+ * marked [data-store-link] skip the login round-trip when the visitor is already
+ * signed in, and replaces the nav Sign in / Sign up links with an account menu
+ * (Store, Publisher console for publisher/admin roles, Sign out) when the
+ * visitor has a PlayOSUniverse session. Without a reachable session the static
+ * links stay exactly as served. */
 (function () {
   "use strict";
 
   var PUBLIC_ORIGIN = (window.PLAYOS_PUBLIC_ORIGIN || "").replace(/\/+$/, "");
   var STORE_URL = "https://store.playos.dev/";
+  var SITE_URL = "https://playos.dev/";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
 
   function storeFallback() {
     if (PUBLIC_ORIGIN) {
@@ -56,5 +66,116 @@
     });
   }
 
+  function initialFor(name) {
+    var text = String(name || "").trim();
+    return text ? text.charAt(0).toUpperCase() : "?";
+  }
+
+  function isPublisherRole(roles) {
+    if (!Array.isArray(roles)) return false;
+    return roles.indexOf("publisher") !== -1 || roles.indexOf("admin") !== -1;
+  }
+
+  function logoutUrl() {
+    return PUBLIC_ORIGIN + "/auth/logout?next=" + encodeURIComponent(SITE_URL);
+  }
+
+  function findNavAuthLink(nav, path) {
+    var links = nav.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href") || "";
+      if (href.indexOf(PUBLIC_ORIGIN + path) === 0 || href.indexOf(path) === 0) return links[i];
+    }
+    return null;
+  }
+
+  function renderAccountMenu(nav, session) {
+    var loginLink = findNavAuthLink(nav, "/auth/login");
+    var registerLink = findNavAuthLink(nav, "/auth/register");
+    if (!loginLink && !registerLink) return;
+
+    var username = String(session.username || session.email || "Account");
+    var roles = Array.isArray(session.roles) ? session.roles : [];
+    var wrap = el("div", "auth-menu");
+
+    var button = el("button", "auth-menu-button");
+    button.type = "button";
+    button.id = "nav-account-button";
+    button.setAttribute("aria-haspopup", "menu");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Account menu for " + username);
+    var avatar = el("span", "auth-avatar");
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.setAttribute("data-initial", initialFor(username));
+    button.appendChild(avatar);
+    button.appendChild(el("span", "auth-menu-name", username));
+    var caret = el("span", "auth-menu-caret");
+    caret.setAttribute("aria-hidden", "true");
+    button.appendChild(caret);
+
+    var menu = el("div", "auth-menu-list");
+    menu.id = "nav-account-menu";
+    menu.setAttribute("role", "menu");
+    menu.hidden = true;
+    var store = el("a", "", "PlayOS Store");
+    store.href = STORE_URL;
+    store.setAttribute("role", "menuitem");
+    menu.appendChild(store);
+    if (isPublisherRole(roles)) {
+      var publisher = el("a", "", "Publisher console");
+      publisher.href = PUBLIC_ORIGIN + "/publisher";
+      publisher.setAttribute("role", "menuitem");
+      menu.appendChild(publisher);
+    }
+    var logout = el("a", "", "Sign out");
+    logout.href = logoutUrl();
+    logout.setAttribute("role", "menuitem");
+    menu.appendChild(logout);
+
+    function setOpen(open) {
+      menu.hidden = !open;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var first = menu.querySelector("a");
+        if (first) first.focus();
+      }
+    }
+
+    button.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      setOpen(menu.hidden);
+    });
+    wrap.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !menu.hidden) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    document.addEventListener("click", function (ev) {
+      if (menu.hidden) return;
+      if (!wrap.contains(ev.target)) setOpen(false);
+    });
+
+    wrap.appendChild(button);
+    wrap.appendChild(menu);
+    nav.insertBefore(wrap, loginLink || registerLink);
+    if (loginLink) loginLink.parentNode.removeChild(loginLink);
+    if (registerLink) registerLink.parentNode.removeChild(registerLink);
+  }
+
+  function initAccountMenu() {
+    if (!PUBLIC_ORIGIN) return;
+    var nav = document.getElementById("nav-links") || document.querySelector(".nav-links");
+    if (!nav) return;
+    authSession(function (data) {
+      if (data && data.authenticated) renderAccountMenu(nav, data);
+    });
+  }
+
   initStoreLinks();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAccountMenu);
+  } else {
+    initAccountMenu();
+  }
 })();

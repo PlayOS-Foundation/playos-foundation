@@ -141,6 +141,12 @@ browser suites, `links.py` and Lighthouse budgets).
 - **Store links (Sprint 133):** nav/hero/footer `data-store-link` entries check the
   PlayOSUniverse session via `assets/auth.js`; signed-in visitors go to
   <https://store.playos.dev/>, others to `https://auth.playos.dev/auth/login?next=…`.
+- **Account menu and sign-out:** when `assets/auth.js` finds an authenticated session
+  (`GET https://auth.playos.dev/auth/session`), the nav Sign in / Sign up links on every
+  full page are replaced with an account menu (username, PlayOS Store, Publisher console
+  when the session has the `publisher`/`admin` role, and **Sign out**). Sign out hits
+  `https://auth.playos.dev/auth/logout?next=https%3A%2F%2Fplayos.dev%2F`, which clears the
+  BFF session and returns to playos.dev. Signed-out pages keep the static links.
 - **Publisher page (Sprint 126, console in Sprint 147):** `site/publish.html` (+ `assets/publisher.js`,
   `assets/publish.css`) is served by the PlayOSUniverse BFF at
   <https://auth.playos.dev/publisher>; signed-in players apply to become publishers,

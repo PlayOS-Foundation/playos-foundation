@@ -249,8 +249,8 @@ def check_page(path, parsed_pages):
         errors.append("no stylesheet linked")
     if "assets/tokens.css?v=1" not in parser.stylesheets:
         errors.append("missing assets/tokens.css?v=1 stylesheet")
-    if "assets/style.css?v=6" not in parser.stylesheets:
-        errors.append("missing assets/style.css?v=6 stylesheet")
+    if "assets/style.css?v=7" not in parser.stylesheets:
+        errors.append("missing assets/style.css?v=7 stylesheet")
 
     if name in FULL_PAGES:
         if parser.skip_links != 1:
