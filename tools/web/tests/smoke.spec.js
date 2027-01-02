@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 const { test, expect } = require("@playwright/test");
 const {
   BASE_URL,
@@ -19,7 +20,7 @@ test.describe("page loads", () => {
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("h1")).toBeVisible();
       expect((await page.title()).length).toBeGreaterThan(0);
-      await expect(page.locator(".footer-legal a")).toHaveCount(5);
+      await expect(page.locator(".footer-legal a")).toHaveCount(6);
       await page.waitForTimeout(150);
       expect(errors).toEqual([]);
     });
@@ -262,7 +263,7 @@ test("publisher page renders the signed-out card from the BFF 401", async ({ pag
   await expect(page).toHaveURL("https://auth.playos.dev/publisher");
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.getByText("Sign in to apply")).toBeVisible();
-  await expect(page.locator(".footer-legal a")).toHaveCount(5);
+  await expect(page.locator(".footer-legal a")).toHaveCount(6);
 });
 
 test.describe("reduced motion", () => {

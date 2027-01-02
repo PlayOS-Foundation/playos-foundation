@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Design-token drift check for the playos.dev website (Sprint 143).
 #
 # Verifies that:

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Stdlib static server for the playos.dev site (Sprint 144 dev/CI tooling).
 
 Serves playos-foundation/site/ on 127.0.0.1:<port> with the MIME types the

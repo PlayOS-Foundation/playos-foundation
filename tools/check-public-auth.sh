@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Static checks for the playos.dev -> PlayOSUniverse identity wiring.
 # Sprint 103; updated in Sprint 141 (shared auth-redirect.js, config.js on every page,
 # no dead "not live yet" copy, syntax checks for every shipped script).

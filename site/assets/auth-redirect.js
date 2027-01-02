@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* PlayOSUniverse auth hand-off (Sprint 141).
  * Loaded by signin.html / signup.html after config.js with data-mode="signin"
  * or data-mode="signup".  Forwards immediately to the hosted Keycloak flow on

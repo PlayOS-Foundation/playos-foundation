@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* PlayOS site behaviour (Sprint 141): mobile nav, boot-terminal reveal,
  * copy buttons and progressive rendering of the committed data snapshots.
  * Dependency-free; every value from JSON is rendered with textContent and

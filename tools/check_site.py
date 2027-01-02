@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Static checks for the playos.dev site (Sprint 141, extended in Sprint 144).
 
 Validates every HTML page under site/: well-formed HTML, required meta and
@@ -30,14 +31,14 @@ VOID_ELEMENTS = {
 FULL_PAGES = {
     "index.html", "install.html", "developers.html", "publishers.html", "404.html",
     "privacy.html", "terms.html", "governance.html", "brand.html", "security.html",
-    "demo.html",
+    "licenses.html", "demo.html",
 }
 # FULL_PAGES without the 404: pages that carry canonical/OG/Twitter metadata and
 # are listed in sitemap.xml.
 INDEXABLE_PAGES = FULL_PAGES - {"404.html"}
 # Redirect shims and the BFF-hosted publisher page share the auth chrome.
 AUTH_PAGES = {"signin.html", "signup.html", "publish.html"}
-TRUST_PAGES = {"privacy.html", "terms.html", "governance.html", "brand.html", "security.html"}
+TRUST_PAGES = {"privacy.html", "terms.html", "governance.html", "brand.html", "security.html", "licenses.html"}
 DATA_FILES = {
     "shipped": "shipped.json",
     "store-snapshot": "store-snapshot.json",

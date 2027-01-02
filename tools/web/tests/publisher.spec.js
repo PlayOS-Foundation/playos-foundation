@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* Publisher console (Sprint 147) — BFF mocked at the auth.playos.dev origin via
  * serveAuthHost({me, api}). Exercises every console tab, the admin views, the
  * inline confirmations, upload preflight/error mapping, and axe/responsive. */

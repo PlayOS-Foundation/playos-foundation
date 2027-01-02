@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* PlayOS Store publisher console (Sprint 126 onboarding, Sprint 147 console).
  * Same-origin on https://auth.playos.dev/publisher; every call goes through the
  * BFF proxy endpoints under /publisher/api/* (session cookie; the browser never
@@ -1078,7 +1079,12 @@
     license.id = "pub-app-license";
     license.maxLength = 200;
     license.placeholder = "MIT";
-    block.appendChild(field("License (optional)", license));
+    license.title = "SPDX license identifier (e.g. MIT, Apache-2.0, GPL-3.0-or-later); max 200 characters. Shown on the public Store app page.";
+    license.pattern = "[A-Za-z0-9.+\\-() ]+";
+    var licenseField = field("License (optional)", license);
+    block.appendChild(licenseField);
+    var licenseHint = el("p", "publish-muted", "SPDX identifier such as MIT or Apache-2.0; displayed on the Store app page. Leave empty for \"License not specified\".");
+    licenseField.appendChild(licenseHint);
 
     var shots = document.createElement("textarea");
     shots.className = "publish-textarea";

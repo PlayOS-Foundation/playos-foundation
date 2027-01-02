@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* Optional smoke for the PlayOSUniverse BFF pages.  Runs only when BFF_URL is
  * set (local `go run ./cmd/web` or the cloud workflow); the canonical axe/smoke
  * suite lives in playos-cloud/tools/webtest. */

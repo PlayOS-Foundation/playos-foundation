@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Capture the silent PlayOS tour clip for playos.dev (Sprint 148).
 #
 # Runs the real PlayOS host session under headless Weston (Sprint 135/137) and

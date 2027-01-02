@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 const { test, expect } = require("@playwright/test");
 const { CONTENT_PAGES, isolate } = require("./helpers");
 

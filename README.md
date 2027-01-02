@@ -163,3 +163,7 @@ browser suites, `links.py` and Lighthouse budgets).
   tab that edits the ordered storefront featured list (move up/down, optional blurb, add/remove)
   through `PUT /publisher/api/marketplace/admin/featured`; the Audit kind filter includes
   `featured_update`. `publisher.js?v=3` / `publish.css?v=3`.
+
+## License
+
+Licensed under **MIT** — see [`LICENSE`](LICENSE): for code; site prose/docs/media are CC BY 4.0 (`LICENSE-CONTENT`); brand assets are reserved (`TRADEMARKS.md`); fonts keep their own licenses.

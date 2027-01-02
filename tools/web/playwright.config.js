@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 const { defineConfig, devices } = require("@playwright/test");
 
 const PORT = process.env.PORT || "8080";

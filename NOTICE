@@ -1,0 +1,14 @@
+PlayOS Foundation — playos-foundation
+Copyright (c) 2026-2027 PlayOS contributors
+
+License structure:
+- Site/tool code (HTML templates, CSS, JavaScript, Python/shell tools): MIT
+  License; see LICENSE.
+- Site prose, documentation, screenshots, og.png and tour media: Creative
+  Commons Attribution 4.0 International (CC BY 4.0); see LICENSE-CONTENT.
+- PlayOS name, wordmark, play-button mark, boot logo and other brand assets are
+  reserved under the brand/trademark policy (TRADEMARKS.md, site/brand.html) and
+  are not licensed by MIT or CC BY 4.0.
+- Third-party fonts (IBM Plex, Space Grotesk and any other bundled fonts) keep
+  their own licenses; see site/assets/fonts/LICENSE-*.txt. Development/test
+  dependencies under node_modules are not redistributed.

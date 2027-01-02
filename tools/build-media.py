@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Build responsive WebP derivatives for the playos.dev screenshot tour (Sprint 148).
 
 Developer-time script; its outputs are committed. Reads the 1920x1080 PNG

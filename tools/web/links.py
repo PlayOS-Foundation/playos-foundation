@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """External link checker for the playos.dev site (Sprint 144).
 
 Collects every external https:// anchor from site/*.html, checks each URL with

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* PlayOSUniverse session-aware nav and Store links (Sprint 103, simplified in S141).
  * Sign-in / sign-up hand-off lives in auth-redirect.js; this script makes links
  * marked [data-store-link] skip the login round-trip when the visitor is already

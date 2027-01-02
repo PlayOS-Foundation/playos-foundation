@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* PlayOS interactive OpenXMB preview (Sprint 148).
  * Dependency-free mock of the shell's Home rail, Library grid and Store list.
  * Driven by keyboard (arrows/HJKL, Enter/Space, Escape/Backspace) and a standard

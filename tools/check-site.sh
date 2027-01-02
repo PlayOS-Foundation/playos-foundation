@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Site checks for the playos.dev static website (Sprint 141).
 #
 #   tools/check-site.sh

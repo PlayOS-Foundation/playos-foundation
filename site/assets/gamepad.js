@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* PlayOS web gamepad input helper (Sprint 148).
  * Shared by the landing tour (assets/tour.js) and the interactive preview (assets/demo.js).
  * Progressive enhancement: only polls when navigator.getGamepads() exists, uses the W3C

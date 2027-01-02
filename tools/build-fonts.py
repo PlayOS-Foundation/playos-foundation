@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Build WOFF2 web-font subsets for the PlayOS web surfaces (Sprint 143).
 
 Developer-time script; its outputs (the .woff2 files) are committed. It reads

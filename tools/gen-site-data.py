@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Generate and validate the PlayOS website data snapshots (Sprint 141).
 
 The static site on playos.dev renders three small JSON files under site/data/:

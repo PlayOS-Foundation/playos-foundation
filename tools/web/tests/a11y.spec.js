@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 const { CONTENT_PAGES, isolate, serveAuthHost } = require("./helpers");

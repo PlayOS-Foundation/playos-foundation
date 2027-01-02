@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -167,7 +168,7 @@ playos pkg delta --from my-game-1.0.0.gpk --to my-game-1.0.1.gpk \
           </div>
           <div class="card">
             <h3>Metadata</h3>
-            <p>Release notes (plain text up to 4000 bytes) and up to 8 category slugs per version; app-level description, homepage, licence and screenshots are editable from the store API and the publisher console.</p>
+            <p>Release notes (plain text up to 4000 bytes) and up to 8 category slugs per version; app-level description, homepage, licence and screenshots are editable from the store API and the publisher console. The license is your choice (an SPDX identifier such as <code>MIT</code>, <code>Apache-2.0</code> or <code>GPL-3.0-or-later</code>, up to 200 characters); it is optional, displayed on the public Store app page (or “License not specified” when absent), and can also be set in the game manifest. PlayOS does not claim ownership of your game and its code licenses do not apply to your package — see the <a href="licenses.html">Licenses page</a>.</p>
           </div>
           <div class="card">
             <h3>Updates</h3>
@@ -234,6 +235,7 @@ playos store serve</code></pre>
           <div class="card">
             <h3>What can I publish?</h3>
             <p>Games, demos and tools packaged as <code>.gpk</code> bundles that use only the public <code>libplayos</code> API and pass the store's verification.</p>
+<p>You keep your game's copyright and choose its license (SPDX identifier); PlayOS displays it on the Store page and does not relicense your content.</p>
           </div>
           <div class="card">
             <h3>Where is the specification?</h3>
@@ -314,6 +316,7 @@ playos store serve</code></pre>
         <a href="governance.html">Governance</a>
         <a href="brand.html">Brand</a>
         <a href="security.html">Security</a>
+        <a href="licenses.html">Licenses</a>
       </div>
     </div>
   </footer>

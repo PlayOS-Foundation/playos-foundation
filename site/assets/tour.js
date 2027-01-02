@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* PlayOS landing screenshot tour + controller navigation (Sprint 148).
  * Upgrades the screenshot carousel (per-slide captions, counter, pause/play,
  * next-slide preload, full-size lightbox with thumbnails and a focus trap) and

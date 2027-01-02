@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* Shared helpers for the playos.dev Playwright suites (Sprint 144). */
 const fs = require("fs");
 const path = require("path");
@@ -17,6 +18,7 @@ const CONTENT_PAGES = [
   "governance.html",
   "brand.html",
   "security.html",
+  "licenses.html",
   "404.html",
   "demo.html",
 ];

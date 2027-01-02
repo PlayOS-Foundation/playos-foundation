@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* Sprint 148 — landing tour + gamepad navigation + demo.html interactive preview. */
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
