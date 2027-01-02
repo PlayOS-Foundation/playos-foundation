@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://playos.dev/</loc></url>
-  <url><loc>https://playos.dev/install.html</loc></url>
-  <url><loc>https://playos.dev/developers.html</loc></url>
-  <url><loc>https://playos.dev/publishers.html</loc></url>
-  <url><loc>https://playos.dev/demo.html</loc></url>
-  <url><loc>https://playos.dev/privacy.html</loc></url>
-  <url><loc>https://playos.dev/terms.html</loc></url>
-  <url><loc>https://playos.dev/governance.html</loc></url>
-  <url><loc>https://playos.dev/brand.html</loc></url>
-  <url><loc>https://playos.dev/security.html</loc></url>
-  <url><loc>https://playos.dev/licenses.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://playos.dev/</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/"/></url>
+  <url><loc>https://playos.dev/install.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/install.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/install.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/install.html"/></url>
+  <url><loc>https://playos.dev/developers.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/developers.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/developers.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/developers.html"/></url>
+  <url><loc>https://playos.dev/publishers.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/publishers.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/publishers.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/publishers.html"/></url>
+  <url><loc>https://playos.dev/demo.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/demo.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/demo.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/demo.html"/></url>
+  <url><loc>https://playos.dev/privacy.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/privacy.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/privacy.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/privacy.html"/></url>
+  <url><loc>https://playos.dev/terms.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/terms.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/terms.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/terms.html"/></url>
+  <url><loc>https://playos.dev/governance.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/governance.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/governance.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/governance.html"/></url>
+  <url><loc>https://playos.dev/brand.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/brand.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/brand.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/brand.html"/></url>
+  <url><loc>https://playos.dev/security.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/security.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/security.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/security.html"/></url>
+  <url><loc>https://playos.dev/licenses.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://playos.dev/licenses.html"/><xhtml:link rel="alternate" hreflang="de" href="https://playos.dev/licenses.html?lang=de"/><xhtml:link rel="alternate" hreflang="x-default" href="https://playos.dev/licenses.html"/></url>
 </urlset>

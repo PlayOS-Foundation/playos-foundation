@@ -17,21 +17,25 @@
   <meta name="twitter:description" content="PlayOS source code is MIT, hosted services AGPL-3.0-only, docs CC BY 4.0; the PlayOS name and logo are reserved trademarks.">
   <meta name="twitter:image" content="https://playos.dev/assets/og.png">
   <link rel="canonical" href="https://playos.dev/licenses.html">
+  <link rel="alternate" hreflang="en" href="https://playos.dev/licenses.html">
+  <link rel="alternate" hreflang="de" href="https://playos.dev/licenses.html?lang=de">
+  <link rel="alternate" hreflang="x-default" href="https://playos.dev/licenses.html">
   <meta name="theme-color" content="#06142e">
   <link rel="preload" href="assets/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/tokens.css?v=1">
-  <link rel="stylesheet" href="assets/style.css?v=7">
+  <link rel="stylesheet" href="assets/style.css?v=8">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <script data-goatcounter="https://playos.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script src="assets/config.js?v=4"></script>
+  <script src="assets/i18n.js?v=1"></script>
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="page.index.skip-to-content">Skip to content</a>
 
-  <nav class="nav" aria-label="Main">
+  <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:page.index.main">
     <div class="wrap nav-inner">
       <a class="brand" href="index.html">
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
@@ -39,28 +43,28 @@
           <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#5cc8ff" stroke-opacity="0.4"/>
           <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
         </svg>
-        <span class="brand-name">PlayOS</span>
-        <span class="brand-sub">Foundation</span>
+        <span class="brand-name" data-i18n="page.index.playos">PlayOS</span>
+        <span class="brand-sub" data-i18n="page.index.foundation">Foundation</span>
       </a>
       <div class="nav-links" id="nav-links">
-        <a href="index.html#today">For players</a>
-        <a href="install.html" data-gc-event="get-playos">Get PlayOS</a>
-        <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Store</a>
-        <a href="developers.html">Developers</a>
-        <a href="publishers.html">Publishers</a>
-        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Docs</a>
-        <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
-        <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
+        <a href="index.html#today" data-i18n="page.index.for-players">For players</a>
+        <a href="install.html" data-gc-event="get-playos" data-i18n="page.index.get-playos">Get PlayOS</a>
+        <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F" data-i18n="page.index.store">Store</a>
+        <a href="developers.html" data-i18n="page.index.developers">Developers</a>
+        <a href="publishers.html" data-i18n="page.index.publishers">Publishers</a>
+        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.docs">Docs</a>
+        <a href="https://auth.playos.dev/auth/login?next=%2F" data-i18n="page.index.sign-in">Sign in</a>
+        <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F" data-i18n="page.index.sign-up">Sign up</a>
       </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:page.index.toggle-menu">☰</button>
     </div>
   </nav>
 
   <header class="page-hero">
     <div class="wrap">
       <span class="eyebrow"><span class="dot"></span>Trust</span>
-      <h1>Terms of use</h1>
-      <p class="lede">How the PlayOS website, preview images and hosted PlayOSUniverse services may be used.</p>
+      <h1 data-i18n="page.terms.terms-of-use">Terms of use</h1>
+      <p class="lede" data-i18n="page.terms.how-the-playos-website-preview-i">How the PlayOS website, preview images and hosted PlayOSUniverse services may be used.</p>
     </div>
   </header>
 
@@ -68,46 +72,46 @@
     <section class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="section-title">PlayOS licenses</h2>
+          <h2 class="section-title" data-i18n="page.licenses.playos-licenses">PlayOS licenses</h2>
         </div>
         <div class="prose">
-<p>PlayOS-authored code is released under the <strong>MIT License</strong> (OS, runtime, shell, platform API, SDK, tools, samples and website code); the hosted server code in <code>playos-cloud</code> and <code>playos-marketplace</code> is <strong>AGPL-3.0-only</strong> with MIT-licensed on-device client components (<code>daemon/</code>, <code>worker/</code>). Specification, memory-map and device documentation are <strong>CC BY 4.0</strong>; JSON schemas, device profiles, fixtures and scripts are MIT. Each repository ships its <code>LICENSE</code>/<code>NOTICE</code>/<code>THIRD_PARTY_NOTICES.md</code> with the exact terms; those files take precedence for their code.</p>
+<p>PlayOS-authored code is released under the <strong data-i18n="page.licenses.mit-license">MIT License</strong> (OS, runtime, shell, platform API, SDK, tools, samples and website code); the hosted server code in <code>playos-cloud</code> and <code>playos-marketplace</code> is <strong data-i18n="page.licenses.agpl-3-0-only">AGPL-3.0-only</strong> with MIT-licensed on-device client components (<code>daemon/</code>, <code>worker/</code>). Specification, memory-map and device documentation are <strong data-i18n="page.licenses.cc-by-4-0">CC BY 4.0</strong>; JSON schemas, device profiles, fixtures and scripts are MIT. Each repository ships its <code>LICENSE</code>/<code>NOTICE</code>/<code>THIRD_PARTY_NOTICES.md</code> with the exact terms; those files take precedence for their code.</p>
         </div>
       </div>
     </section>
     <section class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="section-title">Repositories</h2>
+          <h2 class="section-title" data-i18n="page.licenses.repositories">Repositories</h2>
         </div>
         <div class="prose">
 <ul>
-<li><strong>PlayOS OS, shell, runtime and platform API</strong> — MIT: <code>playos-init</code>, <code>playos-compositor</code>, <code>playos-shell</code>, <code>playos-runtime</code>, <code>playos-platform-api</code>.</li>
-<li><strong>SDK, samples and image build</strong> — MIT: <code>playos-tools</code>, <code>playos-samples</code> (with the documented <code>metracker</code> GPL-2.0-or-later exception), <code>playos-refdistro</code>, <code>playos-skills</code>.</li>
-<li><strong>Hosted services</strong> — AGPL-3.0-only: <code>playos-cloud</code> (MIT <code>daemon/</code>), <code>playos-marketplace</code> (MIT <code>worker/</code>); commercial licensing exceptions available for partners — contact <a href="mailto:hello@playos.dev">hello@playos.dev</a>.</li>
-<li><strong>Specification and docs</strong> — CC BY 4.0 with MIT schemas/profiles/scripts: <code>playos-spec</code>, <code>playos-memorymap</code>, <code>playos-reference-devices</code>.</li>
-<li><strong>Website</strong> — code MIT (<code>playos-foundation</code>); prose/docs/screenshots CC BY 4.0 (<code>LICENSE-CONTENT</code>); brand assets reserved (<code>TRADEMARKS.md</code>).</li>
-<li><strong>Publisher games</strong> — each Store package keeps the license chosen by its publisher (shown on the Store app page); PlayOS's own code license does not apply to games.</li>
+<li><strong data-i18n="page.licenses.playos-os-shell-runtime-and-plat">PlayOS OS, shell, runtime and platform API</strong> — MIT: <code>playos-init</code>, <code>playos-compositor</code>, <code>playos-shell</code>, <code>playos-runtime</code>, <code>playos-platform-api</code>.</li>
+<li><strong data-i18n="page.licenses.sdk-samples-and-image-build">SDK, samples and image build</strong> — MIT: <code>playos-tools</code>, <code>playos-samples</code> (with the documented <code>metracker</code> GPL-2.0-or-later exception), <code>playos-refdistro</code>, <code>playos-skills</code>.</li>
+<li><strong data-i18n="page.licenses.hosted-services">Hosted services</strong> — AGPL-3.0-only: <code>playos-cloud</code> (MIT <code>daemon/</code>), <code>playos-marketplace</code> (MIT <code>worker/</code>); commercial licensing exceptions available for partners — contact <a href="mailto:hello@playos.dev" data-i18n="page.brand.hello-playos-dev">hello@playos.dev</a>.</li>
+<li><strong data-i18n="page.licenses.specification-and-docs">Specification and docs</strong> — CC BY 4.0 with MIT schemas/profiles/scripts: <code>playos-spec</code>, <code>playos-memorymap</code>, <code>playos-reference-devices</code>.</li>
+<li><strong data-i18n="page.licenses.website">Website</strong> — code MIT (<code>playos-foundation</code>); prose/docs/screenshots CC BY 4.0 (<code>LICENSE-CONTENT</code>); brand assets reserved (<code>TRADEMARKS.md</code>).</li>
+<li><strong data-i18n="page.licenses.publisher-games">Publisher games</strong> — each Store package keeps the license chosen by its publisher (shown on the Store app page); PlayOS's own code license does not apply to games.</li>
 </ul>
-<p>See the full list and links at the <a href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">PlayOS-Foundation GitHub organization</a>, and <code>playos-spec/src/licensing.md</code> for the repository license map.</p>
+<p>See the full list and links at the <a href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener" data-i18n="page.privacy.playos-foundation-github-organiz">PlayOS-Foundation GitHub organization</a>, and <code>playos-spec/src/licensing.md</code> for the repository license map.</p>
         </div>
       </div>
     </section>
     <section class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="section-title">Trademarks and brand</h2>
+          <h2 class="section-title" data-i18n="page.licenses.trademarks-and-brand">Trademarks and brand</h2>
         </div>
         <div class="prose">
-<p>The PlayOS name, wordmark, play-button mark, boot logo, “PlayOS Verified” and “PlayOS Certified” marks are reserved brand assets — the MIT, AGPL and CC BY licenses do not grant trademark or brand rights. Nominative/factual use (for example “runs PlayOS” or “community-supported PlayOS device”) is allowed; using the PlayOS logo/branding on products, packaging or marketing, or claiming Verified/Certified/endorsed status, requires a written agreement. See the <a href="brand.html">Brand page</a> and <code>TRADEMARKS.md</code>.</p>
-<p>Linux is the registered trademark of Linus Torvalds; ASUS, ROG and other hardware/platform names are trademarks of their respective owners and are used only to describe compatibility. PlayOS is not affiliated with or endorsed by those owners.</p>
+<p>The PlayOS name, wordmark, play-button mark, boot logo, “PlayOS Verified” and “PlayOS Certified” marks are reserved brand assets — the MIT, AGPL and CC BY licenses do not grant trademark or brand rights. Nominative/factual use (for example “runs PlayOS” or “community-supported PlayOS device”) is allowed; using the PlayOS logo/branding on products, packaging or marketing, or claiming Verified/Certified/endorsed status, requires a written agreement. See the <a href="brand.html" data-i18n="page.licenses.brand-page">Brand page</a> and <code>TRADEMARKS.md</code>.</p>
+<p data-i18n="page.licenses.linux-is-the-registered-trademar">Linux is the registered trademark of Linus Torvalds; ASUS, ROG and other hardware/platform names are trademarks of their respective owners and are used only to describe compatibility. PlayOS is not affiliated with or endorsed by those owners.</p>
         </div>
       </div>
     </section>
     <section class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="section-title">Third-party components and source offer</h2>
+          <h2 class="section-title" data-i18n="page.licenses.third-party-components-and-sourc">Third-party components and source offer</h2>
         </div>
         <div class="prose">
 <p>Bundled third-party libraries, fonts, icons, firmware and OS components keep their own licenses; see each repository's <code>THIRD_PARTY_NOTICES.md</code> and the license files shipped with the OS image, SDK bundle and services. Buildroot-based images include GPL/LGPL/libc/Mesa/kernel components; the corresponding source is identified by <code>versions.lock</code> and Buildroot's <code>legal-info</code> output (see <code>playos-refdistro/docs/licensing.md</code>). The SDK bundle ships third-party license texts under <code>docs/licenses/</code>.</p>
@@ -117,10 +121,10 @@
     <section class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="section-title">Using PlayOS in products</h2>
+          <h2 class="section-title" data-i18n="page.licenses.using-playos-in-products">Using PlayOS in products</h2>
         </div>
         <div class="prose">
-<p>You can install and build PlayOS for free on personal devices, and the code licenses allow porting and redistribution subject to their terms (keep the notices, comply with third-party source/notice obligations, remove PlayOS branding, and do not claim official/Verified/Certified status). Official PlayOS branding, the official Store/PlayOSUniverse services, production signing and certification require a separate agreement; see the <a href="terms.html">Terms</a> and <a href="https://playos.dev/brand.html">Brand</a> pages.</p>
+<p>You can install and build PlayOS for free on personal devices, and the code licenses allow porting and redistribution subject to their terms (keep the notices, comply with third-party source/notice obligations, remove PlayOS branding, and do not claim official/Verified/Certified status). Official PlayOS branding, the official Store/PlayOSUniverse services, production signing and certification require a separate agreement; see the <a href="terms.html" data-i18n="page.index.terms">Terms</a> and <a href="https://playos.dev/brand.html" data-i18n="page.index.brand">Brand</a> pages.</p>
         </div>
       </div>
     </section>
@@ -135,35 +139,35 @@
               <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
               <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
             </svg>
-            <span class="brand-name">PlayOS</span>
+            <span class="brand-name" data-i18n="page.index.playos">PlayOS</span>
           </a>
-          <p>A console operating system for gaming PCs — the ASUS ROG Ally today, with Intel PCs with AMD and NVIDIA GPUs on the way. Open source, built in the open.</p>
+          <p data-i18n="page.index.a-console-operating-system-for-g">A console operating system for gaming PCs — the ASUS ROG Ally today, with Intel PCs with AMD and NVIDIA GPUs on the way. Open source, built in the open.</p>
         </div>
         <div class="footer-col">
-          <h4>Project</h4>
-          <a href="index.html#what">What is PlayOS</a>
-          <a href="index.html#today">For players</a>
-          <a href="index.html#screenshots">Screenshots</a>
-          <a href="index.html#coming">Coming next</a>
+          <h4 data-i18n="page.index.project">Project</h4>
+          <a href="index.html#what" data-i18n="page.index.what-is-playos">What is PlayOS</a>
+          <a href="index.html#today" data-i18n="page.index.for-players">For players</a>
+          <a href="index.html#screenshots" data-i18n="page.index.screenshots">Screenshots</a>
+          <a href="index.html#coming" data-i18n="page.index.coming-next">Coming next</a>
         </div>
         <div class="footer-col">
-          <h4>Get started</h4>
-          <a href="install.html" data-gc-event="get-playos">Get PlayOS</a>
-          <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">PlayOS Store</a>
-          <a href="developers.html">Developers</a>
-          <a href="publishers.html">For publishers</a>
+          <h4 data-i18n="page.index.get-started">Get started</h4>
+          <a href="install.html" data-gc-event="get-playos" data-i18n="page.index.get-playos">Get PlayOS</a>
+          <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F" data-i18n="page.index.playos-store">PlayOS Store</a>
+          <a href="developers.html" data-i18n="page.index.developers">Developers</a>
+          <a href="publishers.html" data-i18n="page.index.for-publishers">For publishers</a>
         </div>
         <div class="footer-col">
-          <h4>PlayOSUniverse</h4>
-          <a href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
-          <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
-          <a href="https://auth.playos.dev/activate">Link a device</a>
+          <h4 data-i18n="page.index.playosuniverse">PlayOSUniverse</h4>
+          <a href="https://auth.playos.dev/auth/register?next=%2F" data-i18n="page.index.sign-up">Sign up</a>
+          <a href="https://auth.playos.dev/auth/login?next=%2F" data-i18n="page.index.sign-in">Sign in</a>
+          <a href="https://auth.playos.dev/activate" data-i18n="page.index.link-a-device">Link a device</a>
         </div>
         <div class="footer-col">
-          <h4>Developers</h4>
-          <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Documentation</a>
-          <a href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link">Build guide</a>
-          <a href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener" data-gc-event="docs-link">Roadmap</a>
+          <h4 data-i18n="page.index.developers">Developers</h4>
+          <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.documentation">Documentation</a>
+          <a href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.build-guide">Build guide</a>
+          <a href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.roadmap">Roadmap</a>
           <a class="gh" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
             GitHub
@@ -171,21 +175,21 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 PlayOS Foundation</span>
-        <span>Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
+        <span data-i18n="page.index.2026-playos-foundation">© 2026 PlayOS Foundation</span>
+        <span data-i18n="page.index.linux-is-the-registered-trademar">Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
       </div>
       <div class="footer-legal">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="governance.html">Governance</a>
-        <a href="brand.html">Brand</a>
-        <a href="security.html">Security</a>
-        <a href="licenses.html">Licenses</a>
+        <a href="privacy.html" data-i18n="page.index.privacy">Privacy</a>
+        <a href="terms.html" data-i18n="page.index.terms">Terms</a>
+        <a href="governance.html" data-i18n="page.index.governance">Governance</a>
+        <a href="brand.html" data-i18n="page.index.brand">Brand</a>
+        <a href="security.html" data-i18n="page.index.security">Security</a>
+        <a href="licenses.html" data-i18n="page.index.licenses">Licenses</a>
       </div>
     </div>
   </footer>
 
-  <script src="assets/auth.js?v=5"></script>
-  <script src="assets/site.js?v=2"></script>
+  <script src="assets/auth.js?v=6"></script>
+  <script src="assets/site.js?v=3"></script>
 </body>
 </html>

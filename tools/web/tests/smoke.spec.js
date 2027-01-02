@@ -243,6 +243,38 @@ test("account menu hides the publisher console for player-only sessions", async 
   await expect(menu.locator('a[href^="https://auth.playos.dev/auth/logout"]')).toHaveCount(1);
 });
 
+test("?lang=de renders the German draft, persists and falls back per key", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/index.html?lang=de");
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await expect(page.locator(".skip-link")).toHaveText("Zum Inhalt springen");
+  await expect(page.locator('.nav-links a[href="#today"]')).toHaveText("Für Spieler");
+  await expect(page.locator('.nav-links a[href="publishers.html"]')).toHaveText("Publisher");
+  const switcher = page.locator(".lang-switcher");
+  await expect(switcher).toBeVisible();
+  await expect(switcher.locator('a[hreflang="de"]')).toHaveAttribute("aria-current", "true");
+  await expect(switcher.locator(".lang-draft")).toContainText("Community-Übersetzungsentwurf");
+  // The choice persists for later pages via localStorage.
+  await page.goto("/install.html");
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await expect(page.locator("h1")).toContainText("PlayOS auf Ihrem Handheld installieren");
+  expect(errors).toEqual([]);
+});
+
+test("invalid ?lang= is ignored and missing de keys fall back to English", async ({ page }) => {
+  await page.goto("/index.html?lang=xx");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".skip-link")).toHaveText("Skip to content");
+  // A de file that omits keys falls back to English per key.
+  await page.route("**/i18n/de.json", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ _meta: { name: "Deutsch" } }) })
+  );
+  await page.goto("/index.html?lang=de");
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await expect(page.locator(".skip-link")).toHaveText("Skip to content");
+  await expect(page.locator('.nav-links a[href="#today"]')).toHaveText("For players");
+});
+
 test("sign-in and sign-up shims forward to Keycloak with an allowlisted next", async ({ page }) => {
   await page.route("https://auth.playos.dev/auth/**", (route) =>
     route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>auth</title>ok" })

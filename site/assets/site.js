@@ -6,6 +6,12 @@
 (function () {
   "use strict";
 
+  function t(key, vars, fallback) {
+    var api = typeof window !== "undefined" ? window.PlayOSI18n : null;
+    if (api && typeof api.t === "function") return api.t(key, vars, fallback);
+    return fallback !== undefined && fallback !== null ? fallback : key;
+  }
+
   var GITHUB_HOST = "github.com";
   var STORE_HOST = "store.playos.dev";
 
@@ -155,14 +161,14 @@
         var original = btn.getAttribute("data-label") || btn.textContent || "Copy";
         btn.setAttribute("data-label", original);
         copyText(text).then(function () {
-          btn.textContent = "Copied";
+          btn.textContent = t("js.site.copied", null, "Copied");
           btn.classList.add("copied");
           window.setTimeout(function () {
             btn.textContent = original;
             btn.classList.remove("copied");
           }, 1600);
         }).catch(function () {
-          btn.textContent = "Copy failed";
+          btn.textContent = t("js.site.copy-failed", null, "Copy failed");
           window.setTimeout(function () { btn.textContent = original; }, 1600);
         });
       });
@@ -189,7 +195,7 @@
   function appendSha(host, sha) {
     if (!sha || !/^[0-9a-f]{64}$/.test(sha)) return;
     var row = el("div", "sha-row");
-    row.appendChild(el("span", "sha-label", "SHA-256"));
+    row.appendChild(el("span", "sha-label", t("js.site.sha-256", null, "SHA-256")));
     row.appendChild(el("code", "sha-value", sha));
     host.appendChild(row);
   }
@@ -214,7 +220,7 @@
           a.href = link;
         }
         a.setAttribute("data-gc-event", /^https:\/\//.test(link) ? "docs-link" : (link.indexOf("publishers") !== -1 ? "become-publisher" : "docs-link"));
-        a.textContent = "Learn more →";
+        a.textContent = t("page.index.learn-more", null, "Learn more →");
         card.appendChild(a);
       }
       list.appendChild(card);
@@ -273,12 +279,12 @@
   function renderInstallImages(host, doc) {
     var images = doc && doc.install_images;
     if (!images || !images.assets || !images.assets.length) {
-      host.textContent = "No tagged install image is published yet — see the releases page.";
+      host.textContent = t("js.site.no-tagged-install-image-is-publi", null, "No tagged install image is published yet — see the releases page.");
       return;
     }
     host.textContent = "";
     var intro = el("p", "data-note");
-    intro.appendChild(document.createTextNode("Latest tagged install images: "));
+    intro.appendChild(document.createTextNode(t("js.site.latest-tagged-install-images", null, "Latest tagged install images: ")));
     var tagLink = el("a", "", images.tag || "release");
     var page = allowedUrl(images.page_url, [GITHUB_HOST]);
     tagLink.href = page || "https://github.com/PlayOS-Foundation/playos-refdistro/releases";
@@ -312,10 +318,10 @@
 
   function renderDevBundle(host, doc) {
     var dev = doc && doc.dev;
-    if (!dev || !dev.bundle) { host.textContent = "Release data unavailable."; return; }
+    if (!dev || !dev.bundle) { host.textContent = t("js.site.release-data-unavailable", null, "Release data unavailable."); return; }
     host.textContent = "";
     var head = el("p", "data-note");
-    head.appendChild(document.createTextNode("Current dev channel: "));
+    head.appendChild(document.createTextNode(t("js.site.current-dev-channel", null, "Current dev channel: ")));
     head.appendChild(el("strong", "", "PlayOS " + dev.version));
     host.appendChild(head);
     var row = el("div", "download-row");
@@ -332,8 +338,8 @@
     var manifest = allowedUrl(dev.manifest_url, [GITHUB_HOST]);
     if (manifest) {
       var note = el("p", "data-note");
-      note.appendChild(document.createTextNode("Update manifest: "));
-      var a = el("a", "", "playos-update.json");
+      note.appendChild(document.createTextNode(t("js.site.update-manifest", null, "Update manifest: ")));
+      var a = el("a", "", t("js.site.playos-update-json", null, "playos-update.json"));
       a.href = manifest;
       a.target = "_blank";
       a.rel = "noopener";
@@ -350,7 +356,7 @@
       host.appendChild(el("p", "data-note", (prod && prod.note) || "No production release is published yet."));
     } else {
       var p = el("p", "data-note");
-      p.appendChild(document.createTextNode("Latest production release: "));
+      p.appendChild(document.createTextNode(t("js.site.latest-production-release", null, "Latest production release: ")));
       var link = el("a", "", prod.tag);
       link.href = allowedUrl(prod.page_url, [GITHUB_HOST]) || "https://github.com/PlayOS-Foundation/playos-refdistro/releases";
       link.target = "_blank";
@@ -363,7 +369,7 @@
 
   function renderSdk(host, doc) {
     var sdk = doc && doc.dev && doc.dev.sdk;
-    if (!sdk || !sdk.url) { host.textContent = "SDK download unavailable right now."; return; }
+    if (!sdk || !sdk.url) { host.textContent = t("js.site.sdk-download-unavailable-right-n", null, "SDK download unavailable right now."); return; }
     host.textContent = "";
     var row = el("div", "download-row");
     var main = el("div", "download-main");
@@ -379,7 +385,7 @@
     var checksum = allowedUrl(sdk.sha256_url, [GITHUB_HOST]);
     if (checksum) {
       var note = el("p", "data-note");
-      note.appendChild(document.createTextNode("Checksum sidecar: "));
+      note.appendChild(document.createTextNode(t("js.site.checksum-sidecar", null, "Checksum sidecar: ")));
       var a = el("a", "", sdk.name + ".sha256");
       a.href = checksum;
       a.target = "_blank";
@@ -444,9 +450,15 @@
     initReveal();
   }
 
+  function whenI18n(fn) {
+    var api = typeof window !== "undefined" ? window.PlayOSI18n : null;
+    if (api && api.ready && typeof api.ready.then === "function") api.ready.then(fn);
+    else fn();
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", function () { whenI18n(boot); });
   } else {
-    boot();
+    whenI18n(boot);
   }
 })();

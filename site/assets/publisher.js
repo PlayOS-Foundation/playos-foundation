@@ -6,6 +6,12 @@
 (function () {
   "use strict";
 
+  function t(key, vars, fallback) {
+    var api = typeof window !== "undefined" ? window.PlayOSI18n : null;
+    if (api && typeof api.t === "function") return api.t(key, vars, fallback);
+    return fallback !== undefined && fallback !== null ? fallback : key;
+  }
+
   var PUBLIC_ORIGIN = (window.PLAYOS_PUBLIC_ORIGIN || "").replace(/\/+$/, "");
   var STORE_ORIGIN = "https://store.playos.dev";
   var root = document.getElementById("publisher-root");
@@ -135,11 +141,11 @@
       if (!text) return;
       copyText(text).then(function () {
         var original = label || "Copy";
-        btn.textContent = "Copied";
+        btn.textContent = t("js.site.copied", null, "Copied");
         window.setTimeout(function () { btn.textContent = original; }, 1400);
       }).catch(function () {
         var original = label || "Copy";
-        btn.textContent = "Copy failed";
+        btn.textContent = t("js.site.copy-failed", null, "Copy failed");
         window.setTimeout(function () { btn.textContent = original; }, 1400);
       });
     });
@@ -188,7 +194,7 @@
     if (code) {
       var details = document.createElement("details");
       details.className = "pub-error-details";
-      details.appendChild(el("summary", "", "Details"));
+      details.appendChild(el("summary", "", t("js.publisher.details", null, "Details")));
       details.appendChild(el("code", "", code + (res && res.status ? " · HTTP " + res.status : "")));
       wrap.appendChild(details);
     }
@@ -196,7 +202,7 @@
       (state.me.roles || []).indexOf("publisher") !== -1 || (state.me.roles || []).indexOf("admin") !== -1);
     if (code === "forbidden_publisher" && hasPubRole) {
       wrap.appendChild(el("p", "pub-hint",
-        "Your session has the publisher role, but the marketplace has not refreshed it yet. Sign out and sign in again."));
+        t("js.publisher.your-session-has-the-publisher-r", null, "Your session has the publisher role, but the marketplace has not refreshed it yet. Sign out and sign in again.")));
     }
     return wrap;
   }
@@ -204,9 +210,9 @@
   /* ---------- signed-out / application states ---------- */
 
   function renderSignedOut(host) {
-    var c = card("Sign in to apply");
+    var c = card(t("js.publisher.sign-in-to-apply", null, "Sign in to apply"));
     c.card.appendChild(el("p", "auth-note",
-      "Use your PlayOSUniverse account to apply for a publisher account or open the publisher console."));
+      t("js.publisher.use-your-playosuniverse-account", null, "Use your PlayOSUniverse account to apply for a publisher account or open the publisher console.")));
     var row = el("div", "publish-row");
     row.appendChild(authLink("Sign in", "/auth/login?next=%2Fpublisher"));
     row.appendChild(authLink("Create account", "/auth/register?next=%2Fpublisher", "btn btn-ghost"));
@@ -250,10 +256,10 @@
     name.name = "publisher_name";
     name.maxLength = 80;
     name.required = true;
-    name.placeholder = "Alice Studio";
+    name.placeholder = t("js.publisher.alice-studio", null, "Alice Studio");
     name.autocomplete = "organization";
     if (existingRejected && existingRejected.publisher_name) name.value = existingRejected.publisher_name;
-    form.appendChild(field("Publisher name (2–80 characters)", name));
+    form.appendChild(field(t("js.publisher.publisher-name-2-80-characters", null, "Publisher name (2–80 characters)"), name));
 
     var site = document.createElement("input");
     site.type = "url";
@@ -262,16 +268,16 @@
     site.placeholder = "https://example.com (optional)";
     site.autocomplete = "url";
     if (existingRejected && existingRejected.website) site.value = existingRejected.website;
-    form.appendChild(field("Website (optional, https)", site));
+    form.appendChild(field(t("js.publisher.website-optional-https", null, "Website (optional, https)"), site));
 
     var reason = document.createElement("textarea");
     reason.name = "reason";
     reason.className = "publish-textarea";
     reason.maxLength = 1000;
     reason.required = true;
-    reason.placeholder = "Tell us what you want to publish on the PlayOS Store.";
+    reason.placeholder = t("js.publisher.tell-us-what-you-want-to-publish", null, "Tell us what you want to publish on the PlayOS Store.");
     if (existingRejected && existingRejected.reason) reason.value = existingRejected.reason;
-    form.appendChild(field("What will you publish? (10–1000 characters)", reason));
+    form.appendChild(field(t("js.publisher.what-will-you-publish-10-1000-ch", null, "What will you publish? (10–1000 characters)"), reason));
 
     var status = el("p", "auth-status");
     status.hidden = true;
@@ -295,26 +301,26 @@
           load();
           return;
         }
-        status.textContent = errorText(res, "Could not submit the application.");
+        status.textContent = errorText(res, t("js.publisher.could-not-submit-the-application", null, "Could not submit the application."));
         status.className = "auth-status auth-status-error";
         status.hidden = false;
       }).catch(function () {
         submit.disabled = false;
-        status.textContent = "Network error — please try again.";
+        status.textContent = t("js.publisher.network-error-please-try-again", null, "Network error — please try again.");
         status.className = "auth-status auth-status-error";
         status.hidden = false;
       });
     });
     c.card.appendChild(form);
     c.card.appendChild(el("p", "auth-note",
-      "Applications are reviewed by a PlayOS admin. Approval grants your account the publisher role for the SDK CLI and this console."));
+      t("js.publisher.applications-are-reviewed-by-a-p", null, "Applications are reviewed by a PlayOS admin. Approval grants your account the publisher role for the SDK CLI and this console.")));
     host.appendChild(c.wrap);
   }
 
   function renderPending(host, app) {
-    var c = card("Application pending");
+    var c = card(t("js.publisher.application-pending", null, "Application pending"));
     c.card.appendChild(el("p", "publish-muted",
-      "Your publisher application has been submitted and is waiting for admin review."));
+      t("js.publisher.your-publisher-application-has-b", null, "Your publisher application has been submitted and is waiting for admin review.")));
     c.card.appendChild(renderTimeline(app));
     var dl = el("dl", "publish-kv");
     function kv(k, v) {
@@ -322,10 +328,10 @@
       dl.appendChild(el("dt", "", k));
       dl.appendChild(el("dd", "", v));
     }
-    kv("Publisher name", app.publisher_name);
-    kv("Website", app.website);
-    kv("Reason", app.reason);
-    kv("Submitted", fmtDate(app.created_at));
+    kv(t("js.publisher.publisher-name", null, "Publisher name"), app.publisher_name);
+    kv(t("page.licenses.website", null, "Website"), app.website);
+    kv(t("js.publisher.reason", null, "Reason"), app.reason);
+    kv(t("js.publisher.submitted", null, "Submitted"), fmtDate(app.created_at));
     c.card.appendChild(dl);
     host.appendChild(c.wrap);
   }
@@ -338,15 +344,15 @@
 
   function tabsFor(me) {
     var tabs = [
-      { id: "overview", label: "Overview" },
-      { id: "packages", label: "Packages" },
-      { id: "upload", label: "Upload" },
-      { id: "profile", label: "Profile" }
+      { id: "overview", label: t("js.publisher.overview", null, "Overview") },
+      { id: "packages", label: t("js.publisher.packages", null, "Packages") },
+      { id: "upload", label: t("js.publisher.upload", null, "Upload") },
+      { id: "profile", label: t("js.publisher.profile", null, "Profile") }
     ];
     if (isAdmin(me)) {
-      tabs.push({ id: "applications", label: "Applications" });
-      tabs.push({ id: "audit", label: "Audit" });
-      tabs.push({ id: "featured", label: "Featured" });
+      tabs.push({ id: "applications", label: t("js.publisher.applications", null, "Applications") });
+      tabs.push({ id: "audit", label: t("js.publisher.audit", null, "Audit") });
+      tabs.push({ id: "featured", label: t("js.publisher.featured", null, "Featured") });
     }
     return tabs;
   }
@@ -358,7 +364,7 @@
     var tablist = el("div", "pub-tabs");
     tablist.id = "pub-tabs";
     tablist.setAttribute("role", "tablist");
-    tablist.setAttribute("aria-label", "Publisher console");
+    tablist.setAttribute("aria-label", t("page.developers.publisher-console", null, "Publisher console"));
     tabs.forEach(function (tab) {
       var btn = el("button", "pub-tab", tab.label);
       btn.type = "button";
@@ -457,26 +463,26 @@
     var app = me.application || null;
 
     var identity = el("div", "pub-identity");
-    identity.appendChild(el("h2", "publish-h2", "Publisher identity"));
+    identity.appendChild(el("h2", "publish-h2", t("js.publisher.publisher-identity", null, "Publisher identity")));
     var dl = el("dl", "publish-kv");
     function kv(k, v) {
       if (!v) return;
       dl.appendChild(el("dt", "", k));
       dl.appendChild(el("dd", "", v));
     }
-    kv("Account", me.username || me.email || "");
-    kv("Email", me.email || "");
-    kv("Role", (me.roles || []).join(", ") || "player");
+    kv(t("js.publisher.account", null, "Account"), me.username || me.email || "");
+    kv(t("js.publisher.email", null, "Email"), me.email || "");
+    kv(t("js.publisher.role", null, "Role"), (me.roles || []).join(", ") || "player");
     if (app) {
-      kv("Publisher name", app.publisher_name);
-      kv("Website", app.website);
+      kv(t("js.publisher.publisher-name", null, "Publisher name"), app.publisher_name);
+      kv(t("page.licenses.website", null, "Website"), app.website);
     }
     identity.appendChild(dl);
     panel.appendChild(identity);
 
     if (app) {
       var timelineCard = el("div", "pub-block");
-      timelineCard.appendChild(el("h2", "publish-h2", "Application lifecycle"));
+      timelineCard.appendChild(el("h2", "publish-h2", t("js.publisher.application-lifecycle", null, "Application lifecycle")));
       timelineCard.appendChild(renderTimeline(app));
       if (app.reject_reason) {
         timelineCard.appendChild(el("p", "pub-hint", "Rejection reason: " + app.reject_reason));
@@ -485,7 +491,7 @@
     }
 
     var checklist = el("div", "pub-block");
-    checklist.appendChild(el("h2", "publish-h2", "Onboarding checklist"));
+    checklist.appendChild(el("h2", "publish-h2", t("js.publisher.onboarding-checklist", null, "Onboarding checklist")));
     var list = el("ul", "pub-checklist");
     function step(label, done, detail) {
       var li = el("li", done ? "done" : "");
@@ -504,7 +510,7 @@
     panel.appendChild(checklist);
 
     var cli = el("div", "pub-block");
-    cli.appendChild(el("h2", "publish-h2", "CLI quickstart"));
+    cli.appendChild(el("h2", "publish-h2", t("js.publisher.cli-quickstart", null, "CLI quickstart")));
     var steps = el("pre", "publish-steps");
     steps.id = "pub-cli-steps";
     steps.textContent =
@@ -516,19 +522,19 @@
     cli.appendChild(steps);
     var row = el("div", "publish-row");
     row.appendChild(copyButton(steps.textContent, "Copy CLI commands", "btn btn-ghost"));
-    var store = el("a", "btn btn-ghost", "Open the Store");
+    var store = el("a", "btn btn-ghost", t("page.index.open-the-store", null, "Open the Store"));
     store.href = STORE_ORIGIN + "/";
     store.target = "_blank";
     store.rel = "noopener";
     row.appendChild(store);
-    var docs = el("a", "btn btn-ghost", "Publishing docs");
+    var docs = el("a", "btn btn-ghost", t("js.publisher.publishing-docs", null, "Publishing docs"));
     docs.href = "https://playos-foundation.github.io/playos-spec/marketplace.html";
     docs.target = "_blank";
     docs.rel = "noopener";
     row.appendChild(docs);
     cli.appendChild(row);
     cli.appendChild(el("p", "publish-muted",
-      "If you were just approved, run `playos auth login` again so the fresh token carries the publisher role."));
+      t("js.publisher.if-you-were-just-approved-run-pl", null, "If you were just approved, run `playos auth login` again so the fresh token carries the publisher role.")));
     panel.appendChild(cli);
 
     loadPackages(function (pkgs) {
@@ -588,7 +594,7 @@
       return;
     }
     var original = btn.textContent;
-    var cancel = el("button", "pub-btn-small pub-btn-cancel", "Cancel");
+    var cancel = el("button", "pub-btn-small pub-btn-cancel", t("js.publisher.cancel", null, "Cancel"));
     cancel.type = "button";
     if (btn.parentNode) btn.parentNode.insertBefore(cancel, btn.nextSibling);
     var pending = { original: original, cancel: cancel, timer: null };
@@ -620,13 +626,13 @@
     setStatus((active ? "Publishing to " : "Removing from ") + channel + "…", "");
     request("POST", path, {}).then(function (res) {
       if (!res.ok) {
-        setStatus(errorText(res, "Channel update failed."), "error");
+        setStatus(errorText(res, t("js.publisher.channel-update-failed", null, "Channel update failed.")), "error");
         return;
       }
       setStatus("Updated " + pkg.app_id + " " + pkg.version + " (" + channel + ").", "ok");
       refreshPackages();
     }).catch(function () {
-      setStatus("Network error — please try again.", "error");
+      setStatus(t("js.publisher.network-error-please-try-again", null, "Network error — please try again."), "error");
     });
   }
 
@@ -636,20 +642,20 @@
     setStatus(publish ? "Publishing…" : "Unpublishing…", "");
     request("POST", path, {}).then(function (res) {
       if (!res.ok) {
-        setStatus(errorText(res, "Package action failed."), "error");
+        setStatus(errorText(res, t("js.publisher.package-action-failed", null, "Package action failed.")), "error");
         return;
       }
       setStatus(pkg.app_id + " " + pkg.version + (publish ? " published to prod." : " unpublished from prod."), "ok");
       refreshPackages();
     }).catch(function () {
-      setStatus("Network error — please try again.", "error");
+      setStatus(t("js.publisher.network-error-please-try-again", null, "Network error — please try again."), "error");
     });
   }
 
   function refreshPackages() {
     loadPackages(function (pkgs, err) {
       if (!pkgs) {
-        setStatus(errorText(err, "Could not load packages."), "error");
+        setStatus(errorText(err, t("js.publisher.could-not-load-packages", null, "Could not load packages.")), "error");
         return;
       }
       if (state.activeTab === "packages") {
@@ -675,17 +681,17 @@
     notes.className = "publish-textarea pkg-notes";
     notes.maxLength = 4000;
     notes.value = pkg.release_notes || "";
-    form.appendChild(field("Release notes (≤ 4000 characters)", notes));
+    form.appendChild(field(t("js.publisher.release-notes-4000-characters", null, "Release notes (≤ 4000 characters)"), notes));
     var cats = document.createElement("input");
     cats.type = "text";
     cats.className = "pkg-cats";
-    cats.placeholder = "arcade, puzzle";
+    cats.placeholder = t("js.publisher.arcade-puzzle", null, "arcade, puzzle");
     cats.value = (pkg.categories || []).join(", ");
-    form.appendChild(field("Categories (comma-separated, ≤ 8 slugs)", cats));
+    form.appendChild(field(t("js.publisher.categories-comma-separated-8-slu", null, "Categories (comma-separated, ≤ 8 slugs)"), cats));
     var row = el("div", "publish-actions");
-    var save = el("button", "btn btn-primary pkg-meta-save", "Save metadata");
+    var save = el("button", "btn btn-primary pkg-meta-save", t("js.publisher.save-metadata", null, "Save metadata"));
     save.type = "button";
-    var cancel = el("button", "btn btn-ghost pkg-meta-cancel", "Cancel");
+    var cancel = el("button", "btn btn-ghost pkg-meta-cancel", t("js.publisher.cancel", null, "Cancel"));
     cancel.type = "button";
     cancel.addEventListener("click", function () { rowHost.removeChild(form); });
     save.addEventListener("click", function () {
@@ -698,14 +704,14 @@
       }).then(function (res) {
         save.disabled = false;
         if (!res.ok) {
-          setStatus(errorText(res, "Could not save metadata."), "error");
+          setStatus(errorText(res, t("js.publisher.could-not-save-metadata", null, "Could not save metadata.")), "error");
           return;
         }
         setStatus("Metadata saved for " + pkg.app_id + " " + pkg.version + ".", "ok");
         if (onDone) onDone();
       }).catch(function () {
         save.disabled = false;
-        setStatus("Network error — please try again.", "error");
+        setStatus(t("js.publisher.network-error-please-try-again", null, "Network error — please try again."), "error");
       });
     });
     row.appendChild(save);
@@ -743,24 +749,24 @@
     var actions = el("div", "pkg-actions");
     var hasProd = (pkg.channels || []).indexOf("prod") !== -1;
     if (hasProd) {
-      var unpublish = el("button", "btn btn-ghost pkg-unpublish", "Unpublish");
+      var unpublish = el("button", "btn btn-ghost pkg-unpublish", t("js.publisher.unpublish", null, "Unpublish"));
       unpublish.type = "button";
       unpublish.addEventListener("click", function () {
         confirmAction(unpublish, "unpublish?", function () { publishAction(pkg, false); });
       });
       actions.appendChild(unpublish);
     } else {
-      var publish = el("button", "btn btn-primary pkg-publish", "Publish");
+      var publish = el("button", "btn btn-primary pkg-publish", t("page.developers.publish", null, "Publish"));
       publish.type = "button";
       publish.addEventListener("click", function () { publishAction(pkg, true); });
       actions.appendChild(publish);
     }
-    var metaBtn = el("button", "btn btn-ghost pkg-meta", "Metadata");
+    var metaBtn = el("button", "btn btn-ghost pkg-meta", t("page.publishers.metadata", null, "Metadata"));
     metaBtn.type = "button";
     metaBtn.addEventListener("click", function () { metadataEditor(pkg, row, refreshPackages); });
     actions.appendChild(metaBtn);
     if (pkg.download_url) {
-      var dl = el("a", "btn btn-ghost pkg-download", "Download");
+      var dl = el("a", "btn btn-ghost pkg-download", t("page.install.download", null, "Download"));
       dl.href = pkg.download_url;
       dl.target = "_blank";
       dl.rel = "noopener";
@@ -769,7 +775,7 @@
     var publicURL = STORE_ORIGIN + "/app/" + encodeURIComponent(pkg.app_id);
     var copyLink = copyButton(publicURL, "Copy link", "btn btn-ghost pkg-copy");
     actions.appendChild(copyLink);
-    var view = el("a", "btn btn-ghost pkg-view", "View in store");
+    var view = el("a", "btn btn-ghost pkg-view", t("js.publisher.view-in-store", null, "View in store"));
     view.href = publicURL;
     view.target = "_blank";
     view.rel = "noopener";
@@ -780,7 +786,7 @@
 
   function renderPackagesPanel(panel) {
     var toolbar = el("div", "pub-toolbar");
-    var label = el("label", "sr-only", "Filter by status");
+    var label = el("label", "sr-only", t("js.publisher.filter-by-status", null, "Filter by status"));
     label.setAttribute("for", "pub-pkg-filter");
     toolbar.appendChild(label);
     var select = document.createElement("select");
@@ -798,20 +804,20 @@
       refreshPackages();
     });
     toolbar.appendChild(select);
-    var refresh = el("button", "btn btn-ghost", "Refresh");
+    var refresh = el("button", "btn btn-ghost", t("js.publisher.refresh", null, "Refresh"));
     refresh.type = "button";
     refresh.addEventListener("click", function () { refreshPackages(); });
     toolbar.appendChild(refresh);
     panel.appendChild(toolbar);
 
     var host = el("div", "pkg-list");
-    host.appendChild(el("p", "publish-muted", "Loading packages…"));
+    host.appendChild(el("p", "publish-muted", t("js.publisher.loading-packages", null, "Loading packages…")));
     panel.appendChild(host);
 
     loadPackages(function (pkgs, err) {
       clear(host);
       if (!pkgs) {
-        host.appendChild(errorBlock(err, "Could not load packages."));
+        host.appendChild(errorBlock(err, t("js.publisher.could-not-load-packages", null, "Could not load packages.")));
         return;
       }
       if (!pkgs.length) {
@@ -826,29 +832,29 @@
   /* ---------- Upload ---------- */
 
   function mapUploadError(res) {
-    var box = errorBlock(res, "The upload failed.");
+    var box = errorBlock(res, t("js.publisher.the-upload-failed", null, "The upload failed."));
     return box;
   }
 
   function renderUploadPanel(panel) {
     var wrap = el("div", "pub-block");
-    wrap.appendChild(el("h2", "publish-h2", "Upload a .gpk package"));
+    wrap.appendChild(el("h2", "publish-h2", t("js.publisher.upload-a-gpk-package", null, "Upload a .gpk package")));
     wrap.appendChild(el("p", "publish-muted",
-      "Drag a signed .gpk here or pick a file. Packages are verified by the store and stored as a draft until you publish them."));
+      t("js.publisher.drag-a-signed-gpk-here-or-pick-a", null, "Drag a signed .gpk here or pick a file. Packages are verified by the store and stored as a draft until you publish them.")));
 
     var drop = el("div", "pub-dropzone");
     drop.id = "pub-dropzone";
     drop.setAttribute("tabindex", "0");
     drop.setAttribute("role", "button");
-    drop.setAttribute("aria-label", "Choose or drop a .gpk package");
-    drop.appendChild(el("strong", "", "Drop your .gpk package here"));
-    drop.appendChild(el("span", "publish-muted", "or click to choose a file (max 1 GB)"));
+    drop.setAttribute("aria-label", t("js.publisher.choose-or-drop-a-gpk-package", null, "Choose or drop a .gpk package"));
+    drop.appendChild(el("strong", "", t("js.publisher.drop-your-gpk-package-here", null, "Drop your .gpk package here")));
+    drop.appendChild(el("span", "publish-muted", t("js.publisher.or-click-to-choose-a-file-max-1", null, "or click to choose a file (max 1 GB)")));
     var fileInput = document.createElement("input");
     fileInput.type = "file";
     fileInput.accept = ".gpk";
     fileInput.id = "pub-file";
     fileInput.className = "pub-file-input";
-    fileInput.setAttribute("aria-label", "Choose a .gpk package");
+    fileInput.setAttribute("aria-label", t("js.publisher.choose-a-gpk-package", null, "Choose a .gpk package"));
     drop.appendChild(fileInput);
     wrap.appendChild(drop);
 
@@ -856,14 +862,14 @@
     notes.className = "publish-textarea";
     notes.id = "pub-upload-note";
     notes.maxLength = 4000;
-    notes.placeholder = "Optional release notes for this version";
-    wrap.appendChild(field("Release notes (optional, ≤ 4000 characters)", notes));
+    notes.placeholder = t("js.publisher.optional-release-notes-for-this", null, "Optional release notes for this version");
+    wrap.appendChild(field(t("js.publisher.release-notes-optional-4000-char", null, "Release notes (optional, ≤ 4000 characters)"), notes));
 
     var cats = document.createElement("input");
     cats.type = "text";
     cats.id = "pub-upload-cats";
-    cats.placeholder = "arcade, puzzle";
-    wrap.appendChild(field("Categories (optional, comma-separated slugs)", cats));
+    cats.placeholder = t("js.publisher.arcade-puzzle", null, "arcade, puzzle");
+    wrap.appendChild(field(t("js.publisher.categories-optional-comma-separa", null, "Categories (optional, comma-separated slugs)"), cats));
 
     var progress = document.createElement("progress");
     progress.id = "pub-upload-progress";
@@ -928,7 +934,7 @@
           var bytes = new Uint8Array(reader.result || new ArrayBuffer(0));
           var magic = String.fromCharCode(bytes[0] || 0, bytes[1] || 0, bytes[2] || 0, bytes[3] || 0);
           if (magic !== "GPK1") {
-            resultHost.appendChild(el("p", "publish-deny", "This file is not a PlayOS .gpk package (missing GPK1 header)."));
+            resultHost.appendChild(el("p", "publish-deny", t("js.publisher.this-file-is-not-a-playos-gpk-pa", null, "This file is not a PlayOS .gpk package (missing GPK1 header).")));
             return;
           }
           sendUpload(file);
@@ -968,16 +974,16 @@
           progress.value = 100;
           var cardEl = el("div", "pub-result-card");
           if (data && data.duplicate) {
-            cardEl.appendChild(el("h3", "publish-h2", "Package already stored"));
+            cardEl.appendChild(el("h3", "publish-h2", t("js.publisher.package-already-stored", null, "Package already stored")));
             cardEl.appendChild(el("p", "publish-muted",
               "The store already has " + (data.app_id || "") + " v" + (data.version || "") + " with the same bytes."));
           } else {
-            cardEl.appendChild(el("h3", "publish-h2", "Stored as a draft"));
+            cardEl.appendChild(el("h3", "publish-h2", t("js.publisher.stored-as-a-draft", null, "Stored as a draft")));
             cardEl.appendChild(el("p", "publish-muted",
               (data.app_id || "") + " v" + (data.version || "") + " was verified and stored as a draft."));
           }
           var row = el("div", "publish-row");
-          var publishBtn = el("button", "btn btn-primary pub-publish-now", "Publish to prod");
+          var publishBtn = el("button", "btn btn-primary pub-publish-now", t("js.publisher.publish-to-prod", null, "Publish to prod"));
           publishBtn.type = "button";
           publishBtn.addEventListener("click", function () {
             publishBtn.disabled = true;
@@ -985,14 +991,14 @@
               encodeURIComponent(data.version) + "/publish", {}).then(function (r2) {
               publishBtn.disabled = false;
               if (!r2.ok) {
-                cardEl.appendChild(errorBlock(r2, "Publish failed."));
+                cardEl.appendChild(errorBlock(r2, t("js.publisher.publish-failed", null, "Publish failed.")));
                 return;
               }
               setStatus((data.app_id || "") + " v" + (data.version || "") + " published to prod.", "ok");
-              cardEl.appendChild(el("p", "publish-ok", "Published to the prod channel."));
+              cardEl.appendChild(el("p", "publish-ok", t("js.publisher.published-to-the-prod-channel", null, "Published to the prod channel.")));
             }).catch(function () {
               publishBtn.disabled = false;
-              cardEl.appendChild(el("p", "publish-deny", "Network error — please try again."));
+              cardEl.appendChild(el("p", "publish-deny", t("js.publisher.network-error-please-try-again", null, "Network error — please try again.")));
             });
           });
           row.appendChild(publishBtn);
@@ -1002,14 +1008,14 @@
           refreshPackages();
         } else {
           resultHost.appendChild(mapUploadError(res));
-          setStatus(errorText(res, "The upload failed."), "error");
+          setStatus(errorText(res, t("js.publisher.the-upload-failed", null, "The upload failed.")), "error");
         }
       };
       xhr.onerror = function () {
         progress.hidden = true;
         clear(resultHost);
-        resultHost.appendChild(el("p", "publish-deny", "Network error during upload — try again."));
-        setStatus("Network error during upload.", "error");
+        resultHost.appendChild(el("p", "publish-deny", t("js.publisher.network-error-during-upload-try", null, "Network error during upload — try again.")));
+        setStatus(t("js.publisher.network-error-during-upload", null, "Network error during upload."), "error");
       };
       xhr.send(form);
     }
@@ -1036,66 +1042,66 @@
     var me = state.me;
     var app = me.application || null;
     var identity = el("div", "pub-block");
-    identity.appendChild(el("h2", "publish-h2", "Publisher profile"));
+    identity.appendChild(el("h2", "publish-h2", t("js.publisher.publisher-profile", null, "Publisher profile")));
     var dl = el("dl", "publish-kv");
     function kv(k, v) {
       if (!v) return;
       dl.appendChild(el("dt", "", k));
       dl.appendChild(el("dd", "", v));
     }
-    kv("Publisher name", app && app.publisher_name);
-    kv("Website", app && app.website);
-    kv("Account", me.username || me.email || "");
+    kv(t("js.publisher.publisher-name", null, "Publisher name"), app && app.publisher_name);
+    kv(t("page.licenses.website", null, "Website"), app && app.website);
+    kv(t("js.publisher.account", null, "Account"), me.username || me.email || "");
     identity.appendChild(dl);
     identity.appendChild(el("p", "publish-muted",
-      "Publisher name and website are set in your application and changed through a new application or an admin."));
+      t("js.publisher.publisher-name-and-website-are-s", null, "Publisher name and website are set in your application and changed through a new application or an admin.")));
     panel.appendChild(identity);
 
     var block = el("div", "pub-block");
-    block.appendChild(el("h2", "publish-h2", "App-level store metadata"));
+    block.appendChild(el("h2", "publish-h2", t("js.publisher.app-level-store-metadata", null, "App-level store metadata")));
     block.appendChild(el("p", "publish-muted",
-      "Long description, homepage, license and screenshots shown on the public store app page (display-only; the signed catalog stays authoritative)."));
+      t("js.publisher.long-description-homepage-licens", null, "Long description, homepage, license and screenshots shown on the public store app page (display-only; the signed catalog stays authoritative).")));
 
     var select = document.createElement("select");
     select.id = "pub-profile-app";
     select.className = "pub-select";
-    block.appendChild(field("App", select));
+    block.appendChild(field(t("js.publisher.app", null, "App"), select));
 
     var longDesc = document.createElement("textarea");
     longDesc.className = "publish-textarea";
     longDesc.id = "pub-app-long";
     longDesc.maxLength = 4000;
-    block.appendChild(field("Long description (≤ 4000 characters)", longDesc));
+    block.appendChild(field(t("js.publisher.long-description-4000-characters", null, "Long description (≤ 4000 characters)"), longDesc));
 
     var homepage = document.createElement("input");
     homepage.type = "url";
     homepage.id = "pub-app-homepage";
     homepage.maxLength = 200;
     homepage.placeholder = "https://example.com";
-    block.appendChild(field("Homepage (https, optional)", homepage));
+    block.appendChild(field(t("js.publisher.homepage-https-optional", null, "Homepage (https, optional)"), homepage));
 
     var license = document.createElement("input");
     license.type = "text";
     license.id = "pub-app-license";
     license.maxLength = 200;
-    license.placeholder = "MIT";
-    license.title = "SPDX license identifier (e.g. MIT, Apache-2.0, GPL-3.0-or-later); max 200 characters. Shown on the public Store app page.";
+    license.placeholder = t("js.publisher.mit", null, "MIT");
+    license.title = t("js.publisher.spdx-license-identifier-e-g-mit", null, "SPDX license identifier (e.g. MIT, Apache-2.0, GPL-3.0-or-later); max 200 characters. Shown on the public Store app page.");
     license.pattern = "[A-Za-z0-9.+\\-() ]+";
-    var licenseField = field("License (optional)", license);
+    var licenseField = field(t("js.publisher.license-optional", null, "License (optional)"), license);
     block.appendChild(licenseField);
-    var licenseHint = el("p", "publish-muted", "SPDX identifier such as MIT or Apache-2.0; displayed on the Store app page. Leave empty for \"License not specified\".");
+    var licenseHint = el("p", "publish-muted", t("js.publisher.spdx-identifier-such-as-mit-or-a", null, "SPDX identifier such as MIT or Apache-2.0; displayed on the Store app page. Leave empty for \"License not specified\"."));
     licenseField.appendChild(licenseHint);
 
     var shots = document.createElement("textarea");
     shots.className = "publish-textarea";
     shots.id = "pub-app-shots";
     shots.placeholder = "https://store.playos.dev/media/shot1.png\n(one https URL per line, up to 8)";
-    block.appendChild(field("Screenshots (https URLs, one per line, ≤ 8)", shots));
+    block.appendChild(field(t("js.publisher.screenshots-https-urls-one-per-l", null, "Screenshots (https URLs, one per line, ≤ 8)"), shots));
 
     var row = el("div", "publish-row");
-    var save = el("button", "btn btn-primary", "Save app metadata");
+    var save = el("button", "btn btn-primary", t("js.publisher.save-app-metadata", null, "Save app metadata"));
     save.type = "button";
-    var reload = el("button", "btn btn-ghost", "Reload");
+    var reload = el("button", "btn btn-ghost", t("js.publisher.reload", null, "Reload"));
     reload.type = "button";
     row.appendChild(save);
     row.appendChild(reload);
@@ -1110,7 +1116,7 @@
       if (!ids.length) {
         var o = document.createElement("option");
         o.value = "";
-        o.textContent = "No apps yet";
+        o.textContent = t("js.publisher.no-apps-yet", null, "No apps yet");
         select.appendChild(o);
         select.disabled = true;
         save.disabled = true;
@@ -1134,7 +1140,7 @@
       if (!id) return;
       request("GET", "/publisher/api/marketplace/apps/" + encodeURIComponent(id)).then(function (res) {
         if (!res.ok) {
-          msg.appendChild(errorBlock(res, "Could not load app metadata."));
+          msg.appendChild(errorBlock(res, t("js.publisher.could-not-load-app-metadata", null, "Could not load app metadata.")));
           return;
         }
         var meta = (res.data && res.data.metadata) || {};
@@ -1143,7 +1149,7 @@
         license.value = meta.license || "";
         shots.value = (meta.screenshots || []).join("\n");
       }).catch(function () {
-        msg.appendChild(el("p", "publish-deny", "Network error loading metadata."));
+        msg.appendChild(el("p", "publish-deny", t("js.publisher.network-error-loading-metadata", null, "Network error loading metadata.")));
       });
     }
 
@@ -1163,15 +1169,15 @@
       }).then(function (res) {
         save.disabled = false;
         if (!res.ok) {
-          msg.appendChild(errorBlock(res, "Could not save app metadata."));
-          setStatus(errorText(res, "Could not save app metadata."), "error");
+          msg.appendChild(errorBlock(res, t("js.publisher.could-not-save-app-metadata", null, "Could not save app metadata.")));
+          setStatus(errorText(res, t("js.publisher.could-not-save-app-metadata", null, "Could not save app metadata.")), "error");
           return;
         }
         setStatus("Saved app metadata for " + id + ".", "ok");
-        msg.appendChild(el("p", "publish-ok", "Saved."));
+        msg.appendChild(el("p", "publish-ok", t("js.publisher.saved", null, "Saved.")));
       }).catch(function () {
         save.disabled = false;
-        msg.appendChild(el("p", "publish-deny", "Network error — please try again."));
+        msg.appendChild(el("p", "publish-deny", t("js.publisher.network-error-please-try-again", null, "Network error — please try again.")));
       });
     });
 
@@ -1198,7 +1204,7 @@
     box.setAttribute("aria-label", title);
     var head = el("div", "pub-drawer-head");
     head.appendChild(el("strong", "", title));
-    var close = el("button", "pub-btn-small", "Close");
+    var close = el("button", "pub-btn-small", t("js.tour.close", null, "Close"));
     close.type = "button";
     head.appendChild(close);
     box.appendChild(head);
@@ -1228,7 +1234,7 @@
       statusSel.appendChild(o);
     });
     statusSel.value = st.status;
-    var slabel = el("label", "sr-only", "Filter applications by status");
+    var slabel = el("label", "sr-only", t("js.publisher.filter-applications-by-status", null, "Filter applications by status"));
     slabel.setAttribute("for", "admin-app-status");
     toolbar.appendChild(slabel);
     toolbar.appendChild(statusSel);
@@ -1236,13 +1242,13 @@
     queryInput.type = "search";
     queryInput.id = "admin-app-query";
     queryInput.className = "pub-input";
-    queryInput.placeholder = "Search name, username, email or website";
+    queryInput.placeholder = t("js.publisher.search-name-username-email-or-we", null, "Search name, username, email or website");
     queryInput.value = st.query;
-    var qlabel = el("label", "sr-only", "Search applications");
+    var qlabel = el("label", "sr-only", t("js.publisher.search-applications", null, "Search applications"));
     qlabel.setAttribute("for", "admin-app-query");
     toolbar.appendChild(qlabel);
     toolbar.appendChild(queryInput);
-    var search = el("button", "btn btn-ghost", "Search");
+    var search = el("button", "btn btn-ghost", t("js.publisher.search", null, "Search"));
     search.type = "button";
     toolbar.appendChild(search);
     panel.appendChild(toolbar);
@@ -1251,12 +1257,12 @@
     list.id = "admin-app-list";
     panel.appendChild(list);
     var pager = el("div", "pub-pager");
-    var prev = el("button", "btn btn-ghost", "Previous page");
+    var prev = el("button", "btn btn-ghost", t("js.publisher.previous-page", null, "Previous page"));
     prev.type = "button";
     prev.id = "admin-app-prev";
     var pageLabel = el("span", "publish-muted");
     pageLabel.id = "admin-app-page";
-    var next = el("button", "btn btn-ghost", "Next page");
+    var next = el("button", "btn btn-ghost", t("js.publisher.next-page", null, "Next page"));
     next.type = "button";
     next.id = "admin-app-next";
     pager.appendChild(prev);
@@ -1267,7 +1273,7 @@
     function fetchList() {
       st.loading = true;
       clear(list);
-      list.appendChild(el("p", "publish-muted", "Loading applications…"));
+      list.appendChild(el("p", "publish-muted", t("js.publisher.loading-applications", null, "Loading applications…")));
       var qs = "?limit=" + PAGE_LIMIT + "&offset=" + st.offset;
       if (st.status) qs += "&status=" + encodeURIComponent(st.status);
       if (st.query) qs += "&query=" + encodeURIComponent(st.query);
@@ -1275,7 +1281,7 @@
         st.loading = false;
         clear(list);
         if (!res.ok) {
-          list.appendChild(errorBlock(res, "Could not load applications."));
+          list.appendChild(errorBlock(res, t("js.publisher.could-not-load-applications", null, "Could not load applications.")));
           return;
         }
         var apps = (res.data && res.data.applications) || [];
@@ -1285,14 +1291,14 @@
         prev.disabled = st.offset <= 0;
         next.disabled = apps.length < PAGE_LIMIT;
         if (!apps.length) {
-          list.appendChild(el("p", "publish-muted", "No applications match these filters."));
+          list.appendChild(el("p", "publish-muted", t("js.publisher.no-applications-match-these-filt", null, "No applications match these filters.")));
           return;
         }
         apps.forEach(function (app) { list.appendChild(applicationRow(app)); });
       }).catch(function () {
         st.loading = false;
         clear(list);
-        list.appendChild(el("p", "publish-deny", "Network error loading applications."));
+        list.appendChild(el("p", "publish-deny", t("js.publisher.network-error-loading-applicatio", null, "Network error loading applications.")));
       });
     }
 
@@ -1309,7 +1315,7 @@
       item.appendChild(el("p", "", app.reason || ""));
       if (app.reject_reason) item.appendChild(el("p", "publish-deny", "Rejected: " + app.reject_reason));
       var actions = el("div", "publish-actions");
-      var details = el("button", "btn btn-ghost admin-app-details", "Details");
+      var details = el("button", "btn btn-ghost admin-app-details", t("js.publisher.details", null, "Details"));
       details.type = "button";
       details.setAttribute("aria-expanded", "false");
       details.addEventListener("click", function () {
@@ -1330,52 +1336,52 @@
       actions.appendChild(details);
       var msg = el("p", "publish-muted");
       if (app.status === "pending") {
-        var approve = el("button", "btn btn-primary admin-app-approve", "Approve");
+        var approve = el("button", "btn btn-primary admin-app-approve", t("js.publisher.approve", null, "Approve"));
         approve.type = "button";
         var reasonInput = document.createElement("input");
         reasonInput.type = "text";
         reasonInput.className = "admin-app-reason";
-        reasonInput.placeholder = "Reject reason (optional)";
+        reasonInput.placeholder = t("js.publisher.reject-reason-optional", null, "Reject reason (optional)");
         reasonInput.maxLength = 500;
-        var reject = el("button", "btn btn-ghost admin-app-reject", "Reject");
+        var reject = el("button", "btn btn-ghost admin-app-reject", t("js.publisher.reject", null, "Reject"));
         reject.type = "button";
         actions.appendChild(approve);
         actions.appendChild(reasonInput);
         actions.appendChild(reject);
         approve.addEventListener("click", function () {
           approve.disabled = true;
-          msg.textContent = "Approving and granting the publisher role…";
+          msg.textContent = t("js.publisher.approving-and-granting-the-publi", null, "Approving and granting the publisher role…");
           request("POST", "/publisher/api/admin/applications/" + app.id + "/approve", {}).then(function (r) {
             if (r.ok) {
-              msg.textContent = "Approved.";
+              msg.textContent = t("js.publisher.approved", null, "Approved.");
               setStatus("Approved " + app.publisher_name + ".", "ok");
               fetchList();
             } else {
               approve.disabled = false;
-              msg.textContent = errorText(r, "Approval failed.");
+              msg.textContent = errorText(r, t("js.publisher.approval-failed", null, "Approval failed."));
               msg.className = "publish-deny";
             }
           }).catch(function () {
             approve.disabled = false;
-            msg.textContent = "Network error.";
+            msg.textContent = t("js.publisher.network-error", null, "Network error.");
           });
         });
         reject.addEventListener("click", function () {
           reject.disabled = true;
-          msg.textContent = "Rejecting…";
+          msg.textContent = t("js.publisher.rejecting", null, "Rejecting…");
           request("POST", "/publisher/api/admin/applications/" + app.id + "/reject", { reason: reasonInput.value }).then(function (r) {
             if (r.ok) {
-              msg.textContent = "Rejected.";
+              msg.textContent = t("js.publisher.rejected", null, "Rejected.");
               setStatus("Rejected " + app.publisher_name + ".", "ok");
               fetchList();
             } else {
               reject.disabled = false;
-              msg.textContent = errorText(r, "Rejection failed.");
+              msg.textContent = errorText(r, t("js.publisher.rejection-failed", null, "Rejection failed."));
               msg.className = "publish-deny";
             }
           }).catch(function () {
             reject.disabled = false;
-            msg.textContent = "Network error.";
+            msg.textContent = t("js.publisher.network-error", null, "Network error.");
           });
         });
       }
@@ -1433,7 +1439,7 @@
     }
     var appInput = filterInput("audit-app", "App ID", st.app);
     var verInput = filterInput("audit-version", "Version", st.version);
-    var kindLabel = el("label", "sr-only", "Kind");
+    var kindLabel = el("label", "sr-only", t("js.publisher.kind", null, "Kind"));
     kindLabel.setAttribute("for", "audit-kind");
     toolbar.appendChild(kindLabel);
     var kindSel = document.createElement("select");
@@ -1450,7 +1456,7 @@
     kindSel.value = st.kind;
     toolbar.appendChild(kindSel);
     var actorInput = filterInput("audit-actor", "Actor subject", st.actor);
-    var search = el("button", "btn btn-ghost", "Search");
+    var search = el("button", "btn btn-ghost", t("js.publisher.search", null, "Search"));
     search.type = "button";
     toolbar.appendChild(search);
     panel.appendChild(toolbar);
@@ -1459,12 +1465,12 @@
     list.id = "audit-list";
     panel.appendChild(list);
     var pager = el("div", "pub-pager");
-    var prev = el("button", "btn btn-ghost", "Previous page");
+    var prev = el("button", "btn btn-ghost", t("js.publisher.previous-page", null, "Previous page"));
     prev.type = "button";
     prev.id = "audit-prev";
     var pageLabel = el("span", "publish-muted");
     pageLabel.id = "audit-page";
-    var next = el("button", "btn btn-ghost", "Next page");
+    var next = el("button", "btn btn-ghost", t("js.publisher.next-page", null, "Next page"));
     next.type = "button";
     next.id = "audit-next";
     pager.appendChild(prev);
@@ -1474,7 +1480,7 @@
 
     function fetchAudit() {
       clear(list);
-      list.appendChild(el("p", "publish-muted", "Loading audit log…"));
+      list.appendChild(el("p", "publish-muted", t("js.publisher.loading-audit-log", null, "Loading audit log…")));
       var parts = ["limit=" + PAGE_LIMIT, "offset=" + st.offset];
       if (st.app) parts.push("app_id=" + encodeURIComponent(st.app));
       if (st.version) parts.push("version=" + encodeURIComponent(st.version));
@@ -1483,7 +1489,7 @@
       request("GET", "/publisher/api/marketplace/admin/audit?" + parts.join("&")).then(function (res) {
         clear(list);
         if (!res.ok) {
-          list.appendChild(errorBlock(res, "Could not load the audit log."));
+          list.appendChild(errorBlock(res, t("js.publisher.could-not-load-the-audit-log", null, "Could not load the audit log.")));
           return;
         }
         var events = (res.data && res.data.events) || [];
@@ -1493,7 +1499,7 @@
         prev.disabled = st.offset <= 0;
         next.disabled = events.length < PAGE_LIMIT;
         if (!events.length) {
-          list.appendChild(el("p", "publish-muted", "No audit events match these filters."));
+          list.appendChild(el("p", "publish-muted", t("js.publisher.no-audit-events-match-these-filt", null, "No audit events match these filters.")));
           return;
         }
         var table = el("table", "pub-audit-table");
@@ -1516,7 +1522,7 @@
           tr.appendChild(el("td", "", ev.channel || "—"));
           tr.appendChild(el("td", "", ev.actor_name || ev.actor_sub || ""));
           var td = el("td");
-          var btn = el("button", "pub-btn-small audit-details", "Details");
+          var btn = el("button", "pub-btn-small audit-details", t("js.publisher.details", null, "Details"));
           btn.type = "button";
           btn.addEventListener("click", function () {
             drawer(list, "Audit event #" + ev.id, [
@@ -1538,7 +1544,7 @@
         list.appendChild(table);
       }).catch(function () {
         clear(list);
-        list.appendChild(el("p", "publish-deny", "Network error loading the audit log."));
+        list.appendChild(el("p", "publish-deny", t("js.publisher.network-error-loading-the-audit", null, "Network error loading the audit log.")));
       });
     }
 
@@ -1575,21 +1581,21 @@
   function renderAdminFeaturedPanel(panel) {
     var st = state.featured;
     var intro = el("p", "publish-muted",
-      "Curate the storefront Featured shelf: pick published apps, order them and add an optional blurb (\u2264 200 characters). The public featured.json is display-only and never changes the signed catalog.");
+      t("js.publisher.curate-the-storefront-featured-s", null, "Curate the storefront Featured shelf: pick published apps, order them and add an optional blurb (\u2264 200 characters). The public featured.json is display-only and never changes the signed catalog."));
     panel.appendChild(intro);
 
     var toolbar = el("div", "pub-toolbar");
-    var reload = el("button", "btn btn-ghost", "Reload");
+    var reload = el("button", "btn btn-ghost", t("js.publisher.reload", null, "Reload"));
     reload.type = "button";
     toolbar.appendChild(reload);
-    var addLabel = el("label", "sr-only", "Add a published app");
+    var addLabel = el("label", "sr-only", t("js.publisher.add-a-published-app", null, "Add a published app"));
     addLabel.setAttribute("for", "featured-add-app");
     toolbar.appendChild(addLabel);
     var addSelect = document.createElement("select");
     addSelect.id = "featured-add-app";
     addSelect.className = "pub-select";
     toolbar.appendChild(addSelect);
-    var addBtn = el("button", "btn btn-primary", "Add app");
+    var addBtn = el("button", "btn btn-primary", t("js.publisher.add-app", null, "Add app"));
     addBtn.type = "button";
     addBtn.id = "featured-add";
     toolbar.appendChild(addBtn);
@@ -1599,7 +1605,7 @@
     listHost.id = "admin-featured-list";
     panel.appendChild(listHost);
     var row = el("div", "publish-row");
-    var save = el("button", "btn btn-primary", "Save featured list");
+    var save = el("button", "btn btn-primary", t("js.publisher.save-featured-list", null, "Save featured list"));
     save.type = "button";
     save.id = "featured-save";
     row.appendChild(save);
@@ -1640,7 +1646,7 @@
     function renderRows() {
       clear(listHost);
       if (!st.items.length) {
-        listHost.appendChild(el("p", "publish-muted", "No featured apps yet — add a published app above."));
+        listHost.appendChild(el("p", "publish-muted", t("js.publisher.no-featured-apps-yet-add-a-publi", null, "No featured apps yet — add a published app above.")));
       }
       st.items.forEach(function (item, idx) {
         var rowEl = el("div", "publish-item admin-featured-row");
@@ -1649,7 +1655,7 @@
         head.appendChild(el("strong", "featured-app-id", item.app_id));
         rowEl.appendChild(head);
         var actions = el("div", "publish-actions");
-        var up = el("button", "btn btn-ghost featured-up", "Move up");
+        var up = el("button", "btn btn-ghost featured-up", t("js.publisher.move-up", null, "Move up"));
         up.type = "button";
         up.disabled = idx === 0;
         up.addEventListener("click", function () {
@@ -1660,7 +1666,7 @@
           renderRows();
           renderAddSelect();
         });
-        var down = el("button", "btn btn-ghost featured-down", "Move down");
+        var down = el("button", "btn btn-ghost featured-down", t("js.publisher.move-down", null, "Move down"));
         down.type = "button";
         down.disabled = idx === st.items.length - 1;
         down.addEventListener("click", function () {
@@ -1671,7 +1677,7 @@
           renderRows();
           renderAddSelect();
         });
-        var remove = el("button", "btn btn-ghost featured-remove", "Remove");
+        var remove = el("button", "btn btn-ghost featured-remove", t("js.publisher.remove", null, "Remove"));
         remove.type = "button";
         remove.addEventListener("click", function () {
           st.items.splice(idx, 1);
@@ -1686,10 +1692,10 @@
         blurb.type = "text";
         blurb.className = "featured-blurb";
         blurb.maxLength = 200;
-        blurb.placeholder = "Optional blurb (\u2264 200 characters)";
+        blurb.placeholder = t("js.publisher.optional-blurb-200-characters", null, "Optional blurb (\u2264 200 characters)");
         blurb.value = item.blurb || "";
         blurb.addEventListener("input", function () { item.blurb = blurb.value; });
-        rowEl.appendChild(field("Blurb", blurb));
+        rowEl.appendChild(field(t("js.publisher.blurb", null, "Blurb"), blurb));
         listHost.appendChild(rowEl);
       });
     }
@@ -1713,8 +1719,8 @@
       request("PUT", "/publisher/api/marketplace/admin/featured", body).then(function (res) {
         save.disabled = false;
         if (!res.ok) {
-          status.appendChild(errorBlock(res, "Could not save the featured list."));
-          setStatus(errorText(res, "Could not save the featured list."), "error");
+          status.appendChild(errorBlock(res, t("js.publisher.could-not-save-the-featured-list", null, "Could not save the featured list.")));
+          setStatus(errorText(res, t("js.publisher.could-not-save-the-featured-list", null, "Could not save the featured list.")), "error");
           return;
         }
         var saved = (res.data && res.data.items) || [];
@@ -1722,17 +1728,17 @@
         renderAddSelect();
         renderRows();
         setStatus("Featured list saved (" + st.items.length + " " + (st.items.length === 1 ? "app" : "apps") + ").", "ok");
-        status.appendChild(el("p", "publish-ok", "Saved."));
+        status.appendChild(el("p", "publish-ok", t("js.publisher.saved", null, "Saved.")));
       }).catch(function () {
         save.disabled = false;
-        status.appendChild(el("p", "publish-deny", "Network error — please try again."));
+        status.appendChild(el("p", "publish-deny", t("js.publisher.network-error-please-try-again", null, "Network error — please try again.")));
       });
     });
 
     function loadAll() {
       clear(status);
       clear(listHost);
-      listHost.appendChild(el("p", "publish-muted", "Loading featured list…"));
+      listHost.appendChild(el("p", "publish-muted", t("js.publisher.loading-featured-list", null, "Loading featured list…")));
       st.loading = true;
       Promise.all([
         request("GET", "/publisher/api/marketplace/admin/featured"),
@@ -1743,12 +1749,12 @@
         var pkgRes = results[1];
         if (!featRes.ok) {
           clear(listHost);
-          listHost.appendChild(errorBlock(featRes, "Could not load the featured list."));
+          listHost.appendChild(errorBlock(featRes, t("js.publisher.could-not-load-the-featured-list", null, "Could not load the featured list.")));
           return;
         }
         if (!pkgRes.ok) {
           clear(listHost);
-          listHost.appendChild(errorBlock(pkgRes, "Could not load the published apps."));
+          listHost.appendChild(errorBlock(pkgRes, t("js.publisher.could-not-load-the-published-app", null, "Could not load the published apps.")));
           return;
         }
         var items = (featRes.data && featRes.data.items) || [];
@@ -1768,7 +1774,7 @@
       }).catch(function () {
         st.loading = false;
         clear(listHost);
-        listHost.appendChild(el("p", "publish-deny", "Network error loading featured settings."));
+        listHost.appendChild(el("p", "publish-deny", t("js.publisher.network-error-loading-featured-s", null, "Network error loading featured settings.")));
       });
     }
 
@@ -1805,16 +1811,16 @@
       }
       if (!res.ok || !res.data) {
         clear(root);
-        var c = card("Publisher service unavailable");
-        c.card.appendChild(el("p", "publish-deny", errorText(res, "Could not load publisher status.")));
+        var c = card(t("js.publisher.publisher-service-unavailable", null, "Publisher service unavailable"));
+        c.card.appendChild(el("p", "publish-deny", errorText(res, t("js.publisher.could-not-load-publisher-status", null, "Could not load publisher status."))));
         root.appendChild(c.wrap);
         return;
       }
       render(res.data);
     }).catch(function () {
       clear(root);
-      var c = card("Publisher service unavailable");
-      c.card.appendChild(el("p", "publish-deny", "Network error loading publisher status."));
+      var c = card(t("js.publisher.publisher-service-unavailable", null, "Publisher service unavailable"));
+      c.card.appendChild(el("p", "publish-deny", t("js.publisher.network-error-loading-publisher", null, "Network error loading publisher status.")));
       root.appendChild(c.wrap);
     });
   }
@@ -1834,9 +1840,18 @@
     load();
   }
 
+  function startConsole() {
+    var api = window.PlayOSI18n;
+    if (api && api.ready && typeof api.ready.then === "function") {
+      api.ready.then(boot);
+    } else {
+      boot();
+    }
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", startConsole);
   } else {
-    boot();
+    startConsole();
   }
 })();

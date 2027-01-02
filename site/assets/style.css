@@ -1388,3 +1388,13 @@ main:focus { outline: none; }
 .tour-video figcaption a { color: var(--accent); }
 
 .demo-next-title { margin: 0 0 14px; font-size: 16px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Language switcher (Sprint 150) ---------- */
+.lang-switcher { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; color: var(--faint); font-size: 13px; }
+.lang-switcher-label { color: var(--muted); font-weight: 600; }
+.lang-switcher a { color: var(--muted); font-size: 13px; font-weight: 500; padding: 2px 8px; border-radius: 8px; border: 1px solid transparent; }
+.lang-switcher a.active { color: var(--text); border-color: var(--border-strong); background: var(--accent-dim); }
+@media (hover: hover) and (pointer: fine) {
+  .lang-switcher a:hover { color: var(--text); border-color: var(--border-strong); }
+}
+.lang-draft { color: var(--warn); font-size: 12.5px; }

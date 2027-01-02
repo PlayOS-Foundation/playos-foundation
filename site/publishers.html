@@ -16,22 +16,26 @@
   <meta name="twitter:description" content="SDK-first publishing: signed .gpk packages, self-service channels, free content first, self-hostable stores.">
   <meta name="twitter:image" content="https://playos.dev/assets/og.png">
   <link rel="canonical" href="https://playos.dev/publishers.html">
+  <link rel="alternate" hreflang="en" href="https://playos.dev/publishers.html">
+  <link rel="alternate" hreflang="de" href="https://playos.dev/publishers.html?lang=de">
+  <link rel="alternate" hreflang="x-default" href="https://playos.dev/publishers.html">
   <meta name="theme-color" content="#06142e">
   <meta name="color-scheme" content="dark">
   <link rel="preload" href="assets/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/tokens.css?v=1">
-  <link rel="stylesheet" href="assets/style.css?v=7">
+  <link rel="stylesheet" href="assets/style.css?v=8">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <script data-goatcounter="https://playos.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script src="assets/config.js?v=4"></script>
+  <script src="assets/i18n.js?v=1"></script>
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="page.index.skip-to-content">Skip to content</a>
 
-  <nav class="nav" aria-label="Main">
+  <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:page.index.main">
     <div class="wrap nav-inner">
       <a class="brand" href="index.html">
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
@@ -39,32 +43,32 @@
           <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#5cc8ff" stroke-opacity="0.4"/>
           <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
         </svg>
-        <span class="brand-name">PlayOS</span>
-        <span class="brand-sub">Foundation</span>
+        <span class="brand-name" data-i18n="page.index.playos">PlayOS</span>
+        <span class="brand-sub" data-i18n="page.index.foundation">Foundation</span>
       </a>
       <div class="nav-links" id="nav-links">
-        <a href="index.html#today">For players</a>
-        <a href="install.html" data-gc-event="get-playos">Get PlayOS</a>
-        <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Store</a>
-        <a href="developers.html">Developers</a>
-        <a href="publishers.html">Publishers</a>
-        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Docs</a>
-        <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
-        <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
+        <a href="index.html#today" data-i18n="page.index.for-players">For players</a>
+        <a href="install.html" data-gc-event="get-playos" data-i18n="page.index.get-playos">Get PlayOS</a>
+        <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F" data-i18n="page.index.store">Store</a>
+        <a href="developers.html" data-i18n="page.index.developers">Developers</a>
+        <a href="publishers.html" data-i18n="page.index.publishers">Publishers</a>
+        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.docs">Docs</a>
+        <a href="https://auth.playos.dev/auth/login?next=%2F" data-i18n="page.index.sign-in">Sign in</a>
+        <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F" data-i18n="page.index.sign-up">Sign up</a>
       </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:page.index.toggle-menu">☰</button>
     </div>
   </nav>
 
   <header class="page-hero">
     <div class="wrap">
       <span class="eyebrow"><span class="dot"></span>For publishers</span>
-      <h1>Publish to the PlayOS Store</h1>
-      <p class="lede">The PlayOS Store is live. Developers package and sign games with the PlayOS SDK, apply for a publisher account, and publish to the official store — SDK-first, self-hostable, and open. Free content first: no payments, no billing, no DRM.</p>
+      <h1 data-i18n="page.index.publish-to-the-playos-store">Publish to the PlayOS Store</h1>
+      <p class="lede" data-i18n="page.publishers.the-playos-store-is-live-develop">The PlayOS Store is live. Developers package and sign games with the PlayOS SDK, apply for a publisher account, and publish to the official store — SDK-first, self-hostable, and open. Free content first: no payments, no billing, no DRM.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://auth.playos.dev/publisher" data-gc-event="become-publisher">Become a publisher</a>
-        <a class="btn btn-ghost" href="#pipeline">See the publishing pipeline</a>
-        <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener" data-gc-event="docs-link">Read the marketplace spec</a>
+        <a class="btn btn-primary" href="https://auth.playos.dev/publisher" data-gc-event="become-publisher" data-i18n="page.index.become-a-publisher">Become a publisher</a>
+        <a class="btn btn-ghost" href="#pipeline" data-i18n="page.publishers.see-the-publishing-pipeline">See the publishing pipeline</a>
+        <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.read-the-marketplace-spec">Read the marketplace spec</a>
       </div>
     </div>
   </header>
@@ -74,34 +78,34 @@
     <section class="reveal" id="pipeline">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">How it works</div>
-          <h2 class="section-title">From application to listed app</h2>
-          <p class="section-sub">Publisher accounts are granted separately from player sign-up: apply with your PlayOSUniverse account and an admin reviews your request.</p>
+          <div class="section-kicker" data-i18n="page.publishers.how-it-works">How it works</div>
+          <h2 class="section-title" data-i18n="page.publishers.from-application-to-listed-app">From application to listed app</h2>
+          <p class="section-sub" data-i18n="page.publishers.publisher-accounts-are-granted-s">Publisher accounts are granted separately from player sign-up: apply with your PlayOSUniverse account and an admin reviews your request.</p>
         </div>
         <ol class="steps">
           <li>
-            <h3>Sign in and apply</h3>
-            <p>Create or sign in with a PlayOSUniverse account, then open the <a href="https://auth.playos.dev/publisher" data-gc-event="become-publisher">publisher page</a>. Tell us your publisher name, an optional website, and what you want to publish. You can re-apply after a rejection.</p>
+            <h3 data-i18n="page.publishers.sign-in-and-apply">Sign in and apply</h3>
+            <p>Create or sign in with a PlayOSUniverse account, then open the <a href="https://auth.playos.dev/publisher" data-gc-event="become-publisher" data-i18n="page.publishers.publisher-page">publisher page</a>. Tell us your publisher name, an optional website, and what you want to publish. You can re-apply after a rejection.</p>
           </li>
           <li>
-            <h3>Admin review</h3>
+            <h3 data-i18n="page.publishers.admin-review">Admin review</h3>
             <p>A PlayOS admin reviews the application. Approval grants your account the <code>publisher</code> role; the console shows your application status and review outcome.</p>
           </li>
           <li>
-            <h3>Sign the CLI in</h3>
+            <h3 data-i18n="page.publishers.sign-the-cli-in">Sign the CLI in</h3>
             <p>Run <code>playos auth login</code> once — the CLI stores a device-granted token (permissions 0600) and reuses it for publishing and updates. Re-run it after approval so the fresh token carries the publisher role.</p>
           </li>
           <li>
             <h3>Package and verify a <code>.gpk</code></h3>
-            <p>The SDK builds a deterministic package with a canonical manifest, Merkle file checksums and a signature. The server re-verifies structure, compatibility, signature and hashes before it stores anything.</p>
+            <p data-i18n="page.publishers.the-sdk-builds-a-deterministic-p">The SDK builds a deterministic package with a canonical manifest, Merkle file checksums and a signature. The server re-verifies structure, compatibility, signature and hashes before it stores anything.</p>
           </li>
           <li>
-            <h3>Publish</h3>
+            <h3 data-i18n="page.developers.publish">Publish</h3>
             <p>Upload the package and publish it to the official catalog — optionally to the <code>beta</code> or <code>dev</code> channel, with release notes and categories. Publishing a new version updates the Store automatically, and signed delta packages can make updates smaller.</p>
           </li>
         </ol>
         <div class="code-block">
-          <button class="copy-btn" type="button" data-copy-target="#publish-flow">Copy</button>
+          <button class="copy-btn" type="button" data-copy-target="#publish-flow" data-i18n="page.install.copy">Copy</button>
           <pre><code id="publish-flow"># once
 playos auth login
 
@@ -124,19 +128,19 @@ playos pkg delta --from my-game-1.0.0.gpk --to my-game-1.0.1.gpk \
     <section class="reveal" id="channels">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Release channels</div>
-          <h2 class="section-title">Ship to prod, beta or dev</h2>
-          <p class="section-sub">Every catalog document is signed by the store key. The official catalog is production-only; opt-in channels serve their own signed catalogs to devices and previews that ask for them.</p>
+          <div class="section-kicker" data-i18n="page.publishers.release-channels">Release channels</div>
+          <h2 class="section-title" data-i18n="page.publishers.ship-to-prod-beta-or-dev">Ship to prod, beta or dev</h2>
+          <p class="section-sub" data-i18n="page.publishers.every-catalog-document-is-signed">Every catalog document is signed by the store key. The official catalog is production-only; opt-in channels serve their own signed catalogs to devices and previews that ask for them.</p>
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th scope="col">Channel</th><th scope="col">Catalog</th><th scope="col">Who sees it</th></tr>
+              <tr><th scope="col" data-i18n="page.publishers.channel">Channel</th><th scope="col" data-i18n="page.publishers.catalog">Catalog</th><th scope="col" data-i18n="page.publishers.who-sees-it">Who sees it</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>prod</code></td><td><code>/api/v1/marketplace/catalog.json</code></td><td>Every device — the official default catalog</td></tr>
-              <tr><td><code>beta</code></td><td><code>catalog.json?channel=beta</code></td><td>Devices/previews opted in to beta</td></tr>
-              <tr><td><code>dev</code></td><td><code>catalog.json?channel=dev</code></td><td>Devices/previews opted in to the dev channel</td></tr>
+              <tr><td><code>prod</code></td><td><code>/api/v1/marketplace/catalog.json</code></td><td data-i18n="page.publishers.every-device-the-official-defaul">Every device — the official default catalog</td></tr>
+              <tr><td><code>beta</code></td><td><code>catalog.json?channel=beta</code></td><td data-i18n="page.publishers.devices-previews-opted-in-to-bet">Devices/previews opted in to beta</td></tr>
+              <tr><td><code>dev</code></td><td><code>catalog.json?channel=dev</code></td><td data-i18n="page.publishers.devices-previews-opted-in-to-the">Devices/previews opted in to the dev channel</td></tr>
             </tbody>
           </table>
         </div>
@@ -146,32 +150,32 @@ playos pkg delta --from my-game-1.0.0.gpk --to my-game-1.0.1.gpk \
     <section class="reveal" id="requirements">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Requirements</div>
-          <h2 class="section-title">What the Store checks</h2>
+          <div class="section-kicker" data-i18n="page.publishers.requirements">Requirements</div>
+          <h2 class="section-title" data-i18n="page.publishers.what-the-store-checks">What the Store checks</h2>
         </div>
         <div class="grid cols-3">
           <div class="card">
-            <h3>Signed packages</h3>
+            <h3 data-i18n="page.publishers.signed-packages">Signed packages</h3>
             <p>Every <code>.gpk</code> must verify: GPK1 structure, canonical manifest, per-file SHA-256 and Merkle root, and an Ed25519 signature from a signing key the store allows. The project uses development keys today; production publisher keys are future work.</p>
           </div>
           <div class="card">
-            <h3>Compatibility</h3>
+            <h3 data-i18n="page.install.compatibility">Compatibility</h3>
             <p>The manifest must target a supported <code>api_version</code> and architecture (<code>x86_64</code> today) and carry the required manifest fields — id, name, version, executable, description and icon.</p>
           </div>
           <div class="card">
-            <h3>Upload limits</h3>
-            <p>Uploads are bounded (1&nbsp;GiB by default) and verified before storage. A different package for an existing app/version is rejected — bump the version instead.</p>
+            <h3 data-i18n="page.publishers.upload-limits">Upload limits</h3>
+            <p data-i18n="page.publishers.uploads-are-bounded-1-gib-by-def">Uploads are bounded (1&nbsp;GiB by default) and verified before storage. A different package for an existing app/version is rejected — bump the version instead.</p>
           </div>
           <div class="card">
-            <h3>Free content first</h3>
-            <p>The PlayOS Store is free content only in v1: no payments, no billing, no DRM. Publisher accounts and app listings are reviewed; keep metadata and screenshots accurate.</p>
+            <h3 data-i18n="page.index.free-content-first">Free content first</h3>
+            <p data-i18n="page.publishers.the-playos-store-is-free-content">The PlayOS Store is free content only in v1: no payments, no billing, no DRM. Publisher accounts and app listings are reviewed; keep metadata and screenshots accurate.</p>
           </div>
           <div class="card">
-            <h3>Metadata</h3>
-            <p>Release notes (plain text up to 4000 bytes) and up to 8 category slugs per version; app-level description, homepage, licence and screenshots are editable from the store API and the publisher console. The license is your choice (an SPDX identifier such as <code>MIT</code>, <code>Apache-2.0</code> or <code>GPL-3.0-or-later</code>, up to 200 characters); it is optional, displayed on the public Store app page (or “License not specified” when absent), and can also be set in the game manifest. PlayOS does not claim ownership of your game and its code licenses do not apply to your package — see the <a href="licenses.html">Licenses page</a>.</p>
+            <h3 data-i18n="page.publishers.metadata">Metadata</h3>
+            <p>Release notes (plain text up to 4000 bytes) and up to 8 category slugs per version; app-level description, homepage, licence and screenshots are editable from the store API and the publisher console. The license is your choice (an SPDX identifier such as <code>MIT</code>, <code>Apache-2.0</code> or <code>GPL-3.0-or-later</code>, up to 200 characters); it is optional, displayed on the public Store app page (or “License not specified” when absent), and can also be set in the game manifest. PlayOS does not claim ownership of your game and its code licenses do not apply to your package — see the <a href="licenses.html" data-i18n="page.developers.licenses-page">Licenses page</a>.</p>
           </div>
           <div class="card">
-            <h3>Updates</h3>
+            <h3 data-i18n="page.publishers.updates">Updates</h3>
             <p>Publishing a new version updates the catalog. Devices install signed packages through the built-in Store; optional signed <code>.gpd</code> deltas speed up updates, with a full-package fallback.</p>
           </div>
         </div>
@@ -181,22 +185,22 @@ playos pkg delta --from my-game-1.0.0.gpk --to my-game-1.0.1.gpk \
     <section class="reveal" id="selfhost">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Community stores</div>
-          <h2 class="section-title">Your store, your rules</h2>
-          <p class="section-sub">Official, community, OEM, private and LAN stores all serve the same open catalog format. Devices add store sources in the Store settings, and a store can be run on any static host or with the SDK's local server.</p>
+          <div class="section-kicker" data-i18n="page.publishers.community-stores">Community stores</div>
+          <h2 class="section-title" data-i18n="page.index.your-store-your-rules">Your store, your rules</h2>
+          <p class="section-sub" data-i18n="page.publishers.official-community-oem-private-a">Official, community, OEM, private and LAN stores all serve the same open catalog format. Devices add store sources in the Store settings, and a store can be run on any static host or with the SDK's local server.</p>
         </div>
         <div class="grid cols-2">
           <div class="card">
-            <h3>Static catalog</h3>
+            <h3 data-i18n="page.publishers.static-catalog">Static catalog</h3>
             <p><code>playos store</code> tooling generates and signs a <code>catalog-v1</code> document and can serve it locally over HTTP for LAN or community stores. Devices verify the catalog signature against the store's public key.</p>
           </div>
           <div class="card">
-            <h3>Add a source from the device</h3>
-            <p>In the PlayOS Store on a device, open Sources → Add Store and enter the catalog URL. The official store is preinstalled; extra stores sit alongside it.</p>
+            <h3 data-i18n="page.publishers.add-a-source-from-the-device">Add a source from the device</h3>
+            <p data-i18n="page.publishers.in-the-playos-store-on-a-device">In the PlayOS Store on a device, open Sources → Add Store and enter the catalog URL. The official store is preinstalled; extra stores sit alongside it.</p>
           </div>
         </div>
         <div class="code-block">
-          <button class="copy-btn" type="button" data-copy-target="#selfhost-code">Copy</button>
+          <button class="copy-btn" type="button" data-copy-target="#selfhost-code" data-i18n="page.install.copy">Copy</button>
           <pre><code id="selfhost-code"># static store tooling shipped with the SDK
 playos store --help
 playos store keygen
@@ -212,34 +216,34 @@ playos store serve</code></pre>
     <section class="reveal" id="faq">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">FAQ</div>
-          <h2 class="section-title">Common questions</h2>
+          <div class="section-kicker" data-i18n="page.publishers.faq">FAQ</div>
+          <h2 class="section-title" data-i18n="page.publishers.common-questions">Common questions</h2>
         </div>
         <div class="grid cols-2">
           <div class="card">
-            <h3>Does publishing cost anything?</h3>
-            <p>No. The PlayOS Store is free content first — there are no fees, payments, billing or DRM in v1.</p>
+            <h3 data-i18n="page.publishers.does-publishing-cost-anything">Does publishing cost anything?</h3>
+            <p data-i18n="page.publishers.no-the-playos-store-is-free-cont">No. The PlayOS Store is free content first — there are no fees, payments, billing or DRM in v1.</p>
           </div>
           <div class="card">
-            <h3>Where do I manage my apps?</h3>
-            <p>The publisher console at <a href="https://auth.playos.dev/publisher" data-gc-event="become-publisher">auth.playos.dev/publisher</a> shows your application status and publisher identity; the CLI and the marketplace API handle packaging and publishing.</p>
+            <h3 data-i18n="page.publishers.where-do-i-manage-my-apps">Where do I manage my apps?</h3>
+            <p>The publisher console at <a href="https://auth.playos.dev/publisher" data-gc-event="become-publisher" data-i18n="page.publishers.auth-playos-dev-publisher">auth.playos.dev/publisher</a> shows your application status and publisher identity; the CLI and the marketplace API handle packaging and publishing.</p>
           </div>
           <div class="card">
-            <h3>How do updates reach players?</h3>
-            <p>Upload a new version and publish it. PlayOS devices see it through the signed catalog and install it from the built-in Store; deltas are optional.</p>
+            <h3 data-i18n="page.publishers.how-do-updates-reach-players">How do updates reach players?</h3>
+            <p data-i18n="page.publishers.upload-a-new-version-and-publish">Upload a new version and publish it. PlayOS devices see it through the signed catalog and install it from the built-in Store; deltas are optional.</p>
           </div>
           <div class="card">
-            <h3>Can I unpublish something?</h3>
-            <p>Yes — packages can be unpublished (and channels toggled) through the publisher API; an unpublished package drops out of the signed catalog and cannot be downloaded.</p>
+            <h3 data-i18n="page.publishers.can-i-unpublish-something">Can I unpublish something?</h3>
+            <p data-i18n="page.publishers.yes-packages-can-be-unpublished">Yes — packages can be unpublished (and channels toggled) through the publisher API; an unpublished package drops out of the signed catalog and cannot be downloaded.</p>
           </div>
           <div class="card">
-            <h3>What can I publish?</h3>
+            <h3 data-i18n="page.publishers.what-can-i-publish">What can I publish?</h3>
             <p>Games, demos and tools packaged as <code>.gpk</code> bundles that use only the public <code>libplayos</code> API and pass the store's verification.</p>
-<p>You keep your game's copyright and choose its license (SPDX identifier); PlayOS displays it on the Store page and does not relicense your content.</p>
+<p data-i18n="page.publishers.you-keep-your-game-s-copyright-a">You keep your game's copyright and choose its license (SPDX identifier); PlayOS displays it on the Store page and does not relicense your content.</p>
           </div>
           <div class="card">
-            <h3>Where is the specification?</h3>
-            <p>The <a href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener" data-gc-event="docs-link">marketplace specification</a>, the <a href="https://playos-foundation.github.io/playos-spec/package-format.html" target="_blank" rel="noopener" data-gc-event="docs-link">package format</a> and the <a href="https://playos-foundation.github.io/playos-spec/store-client.html" target="_blank" rel="noopener" data-gc-event="docs-link">store client contract</a> are published with the rest of the docs.</p>
+            <h3 data-i18n="page.publishers.where-is-the-specification">Where is the specification?</h3>
+            <p>The <a href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.publishers.marketplace-specification">marketplace specification</a>, the <a href="https://playos-foundation.github.io/playos-spec/package-format.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.publishers.package-format">package format</a> and the <a href="https://playos-foundation.github.io/playos-spec/store-client.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.publishers.store-client-contract">store client contract</a> are published with the rest of the docs.</p>
           </div>
         </div>
       </div>
@@ -248,13 +252,13 @@ playos store serve</code></pre>
     <section class="reveal section-compact">
       <div class="wrap">
         <div class="band">
-          <h2>Ready to publish your first app?</h2>
-          <p>Apply with your PlayOSUniverse account, then build with the SDK and publish signed packages to the Store.</p>
+          <h2 data-i18n="page.publishers.ready-to-publish-your-first-app">Ready to publish your first app?</h2>
+          <p data-i18n="page.publishers.apply-with-your-playosuniverse-a">Apply with your PlayOSUniverse account, then build with the SDK and publish signed packages to the Store.</p>
           <div class="cta-row" style="justify-content:center">
-            <a class="btn btn-primary" href="https://auth.playos.dev/publisher" data-gc-event="become-publisher">Become a publisher</a>
-            <a class="btn btn-ghost" href="developers.html">Developer hub</a>
-            <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener" data-gc-event="docs-link">Marketplace spec</a>
-            <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/package-format.html" target="_blank" rel="noopener" data-gc-event="docs-link">.gpk format</a>
+            <a class="btn btn-primary" href="https://auth.playos.dev/publisher" data-gc-event="become-publisher" data-i18n="page.index.become-a-publisher">Become a publisher</a>
+            <a class="btn btn-ghost" href="developers.html" data-i18n="page.install.developer-hub">Developer hub</a>
+            <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/marketplace.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.developers.marketplace-spec">Marketplace spec</a>
+            <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/package-format.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.publishers.gpk-format">.gpk format</a>
           </div>
         </div>
       </div>
@@ -271,35 +275,35 @@ playos store serve</code></pre>
               <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
               <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
             </svg>
-            <span class="brand-name">PlayOS</span>
+            <span class="brand-name" data-i18n="page.index.playos">PlayOS</span>
           </a>
-          <p>A console operating system for gaming PCs — the ASUS ROG Ally today, with Intel PCs with AMD and NVIDIA GPUs on the way. Open source, built in the open.</p>
+          <p data-i18n="page.index.a-console-operating-system-for-g">A console operating system for gaming PCs — the ASUS ROG Ally today, with Intel PCs with AMD and NVIDIA GPUs on the way. Open source, built in the open.</p>
         </div>
         <div class="footer-col">
-          <h4>Project</h4>
-          <a href="index.html#what">What is PlayOS</a>
-          <a href="index.html#today">For players</a>
-          <a href="index.html#screenshots">Screenshots</a>
-          <a href="index.html#coming">Coming next</a>
+          <h4 data-i18n="page.index.project">Project</h4>
+          <a href="index.html#what" data-i18n="page.index.what-is-playos">What is PlayOS</a>
+          <a href="index.html#today" data-i18n="page.index.for-players">For players</a>
+          <a href="index.html#screenshots" data-i18n="page.index.screenshots">Screenshots</a>
+          <a href="index.html#coming" data-i18n="page.index.coming-next">Coming next</a>
         </div>
         <div class="footer-col">
-          <h4>Get started</h4>
-          <a href="install.html" data-gc-event="get-playos">Get PlayOS</a>
-          <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">PlayOS Store</a>
-          <a href="developers.html">Developers</a>
-          <a href="publishers.html">For publishers</a>
+          <h4 data-i18n="page.index.get-started">Get started</h4>
+          <a href="install.html" data-gc-event="get-playos" data-i18n="page.index.get-playos">Get PlayOS</a>
+          <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F" data-i18n="page.index.playos-store">PlayOS Store</a>
+          <a href="developers.html" data-i18n="page.index.developers">Developers</a>
+          <a href="publishers.html" data-i18n="page.index.for-publishers">For publishers</a>
         </div>
         <div class="footer-col">
-          <h4>PlayOSUniverse</h4>
-          <a href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
-          <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
-          <a href="https://auth.playos.dev/activate">Link a device</a>
+          <h4 data-i18n="page.index.playosuniverse">PlayOSUniverse</h4>
+          <a href="https://auth.playos.dev/auth/register?next=%2F" data-i18n="page.index.sign-up">Sign up</a>
+          <a href="https://auth.playos.dev/auth/login?next=%2F" data-i18n="page.index.sign-in">Sign in</a>
+          <a href="https://auth.playos.dev/activate" data-i18n="page.index.link-a-device">Link a device</a>
         </div>
         <div class="footer-col">
-          <h4>Developers</h4>
-          <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Documentation</a>
-          <a href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link">Build guide</a>
-          <a href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener" data-gc-event="docs-link">Roadmap</a>
+          <h4 data-i18n="page.index.developers">Developers</h4>
+          <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.documentation">Documentation</a>
+          <a href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.build-guide">Build guide</a>
+          <a href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.roadmap">Roadmap</a>
           <a class="gh" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
             GitHub
@@ -307,21 +311,21 @@ playos store serve</code></pre>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 PlayOS Foundation</span>
-        <span>Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
+        <span data-i18n="page.index.2026-playos-foundation">© 2026 PlayOS Foundation</span>
+        <span data-i18n="page.index.linux-is-the-registered-trademar">Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
       </div>
       <div class="footer-legal">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="governance.html">Governance</a>
-        <a href="brand.html">Brand</a>
-        <a href="security.html">Security</a>
-        <a href="licenses.html">Licenses</a>
+        <a href="privacy.html" data-i18n="page.index.privacy">Privacy</a>
+        <a href="terms.html" data-i18n="page.index.terms">Terms</a>
+        <a href="governance.html" data-i18n="page.index.governance">Governance</a>
+        <a href="brand.html" data-i18n="page.index.brand">Brand</a>
+        <a href="security.html" data-i18n="page.index.security">Security</a>
+        <a href="licenses.html" data-i18n="page.index.licenses">Licenses</a>
       </div>
     </div>
   </footer>
 
-  <script src="assets/auth.js?v=5"></script>
-  <script src="assets/site.js?v=2"></script>
+  <script src="assets/auth.js?v=6"></script>
+  <script src="assets/site.js?v=3"></script>
 </body>
 </html>

@@ -16,22 +16,26 @@
   <meta name="twitter:description" content="Device support, download verification and step-by-step installation for PlayOS on the ASUS ROG Ally.">
   <meta name="twitter:image" content="https://playos.dev/assets/og.png">
   <link rel="canonical" href="https://playos.dev/install.html">
+  <link rel="alternate" hreflang="en" href="https://playos.dev/install.html">
+  <link rel="alternate" hreflang="de" href="https://playos.dev/install.html?lang=de">
+  <link rel="alternate" hreflang="x-default" href="https://playos.dev/install.html">
   <meta name="theme-color" content="#06142e">
   <meta name="color-scheme" content="dark">
   <link rel="preload" href="assets/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/tokens.css?v=1">
-  <link rel="stylesheet" href="assets/style.css?v=7">
+  <link rel="stylesheet" href="assets/style.css?v=8">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306142e'/%3E%3Cpath d='M12 10.5v11l10-5.5z' fill='%235cc8ff'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <script data-goatcounter="https://playos.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script src="assets/config.js?v=4"></script>
+  <script src="assets/i18n.js?v=1"></script>
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="page.index.skip-to-content">Skip to content</a>
 
-  <nav class="nav" aria-label="Main">
+  <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:page.index.main">
     <div class="wrap nav-inner">
       <a class="brand" href="index.html">
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
@@ -39,32 +43,32 @@
           <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#5cc8ff" stroke-opacity="0.4"/>
           <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
         </svg>
-        <span class="brand-name">PlayOS</span>
-        <span class="brand-sub">Foundation</span>
+        <span class="brand-name" data-i18n="page.index.playos">PlayOS</span>
+        <span class="brand-sub" data-i18n="page.index.foundation">Foundation</span>
       </a>
       <div class="nav-links" id="nav-links">
-        <a href="index.html#today">For players</a>
-        <a href="install.html" data-gc-event="get-playos">Get PlayOS</a>
-        <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">Store</a>
-        <a href="developers.html">Developers</a>
-        <a href="publishers.html">Publishers</a>
-        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Docs</a>
-        <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
-        <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
+        <a href="index.html#today" data-i18n="page.index.for-players">For players</a>
+        <a href="install.html" data-gc-event="get-playos" data-i18n="page.index.get-playos">Get PlayOS</a>
+        <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F" data-i18n="page.index.store">Store</a>
+        <a href="developers.html" data-i18n="page.index.developers">Developers</a>
+        <a href="publishers.html" data-i18n="page.index.publishers">Publishers</a>
+        <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.docs">Docs</a>
+        <a href="https://auth.playos.dev/auth/login?next=%2F" data-i18n="page.index.sign-in">Sign in</a>
+        <a class="nav-cta" href="https://auth.playos.dev/auth/register?next=%2F" data-i18n="page.index.sign-up">Sign up</a>
       </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:page.index.toggle-menu">☰</button>
     </div>
   </nav>
 
   <header class="page-hero">
     <div class="wrap">
       <span class="eyebrow"><span class="dot"></span>Get PlayOS</span>
-      <h1>Install PlayOS on your handheld</h1>
-      <p class="lede">PlayOS boots straight into a controller-first game library. It is in active development: the ASUS ROG Ally (2023) is the reference device, Intel bring-up is underway, and PCs with AMD and NVIDIA GPUs are planned.</p>
+      <h1 data-i18n="page.install.install-playos-on-your-handheld">Install PlayOS on your handheld</h1>
+      <p class="lede" data-i18n="page.install.playos-boots-straight-into-a-con">PlayOS boots straight into a controller-first game library. It is in active development: the ASUS ROG Ally (2023) is the reference device, Intel bring-up is underway, and PCs with AMD and NVIDIA GPUs are planned.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#downloads">Download images</a>
-        <a class="btn btn-ghost" href="developers.html">Developer hub</a>
-        <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link">Build guide</a>
+        <a class="btn btn-primary" href="#downloads" data-i18n="page.install.download-images">Download images</a>
+        <a class="btn btn-ghost" href="developers.html" data-i18n="page.install.developer-hub">Developer hub</a>
+        <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.build-guide">Build guide</a>
       </div>
     </div>
   </header>
@@ -74,40 +78,40 @@
     <section class="reveal" id="devices">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Compatibility</div>
-          <h2 class="section-title">Will it run on my device?</h2>
-          <p class="section-sub">PlayOS is honest about device status: today one handheld is validated end to end, and other targets are labelled as development bring-up or planned work.</p>
+          <div class="section-kicker" data-i18n="page.install.compatibility">Compatibility</div>
+          <h2 class="section-title" data-i18n="page.install.will-it-run-on-my-device">Will it run on my device?</h2>
+          <p class="section-sub" data-i18n="page.install.playos-is-honest-about-device-st">PlayOS is honest about device status: today one handheld is validated end to end, and other targets are labelled as development bring-up or planned work.</p>
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th scope="col">Device</th><th scope="col">Status</th><th scope="col">Notes</th></tr>
+              <tr><th scope="col" data-i18n="page.install.device">Device</th><th scope="col" data-i18n="page.install.status">Status</th><th scope="col" data-i18n="page.install.notes">Notes</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td>ASUS ROG Ally (2023)</td>
-                <td>Reference device</td>
-                <td>Primary development and validation hardware — display, audio, Wi-Fi, Bluetooth, suspend, controller and the Store are exercised on it.</td>
+                <td data-i18n="page.install.asus-rog-ally-2023">ASUS ROG Ally (2023)</td>
+                <td data-i18n="page.install.reference-device">Reference device</td>
+                <td data-i18n="page.install.primary-development-and-validati">Primary development and validation hardware — display, audio, Wi-Fi, Bluetooth, suspend, controller and the Store are exercised on it.</td>
               </tr>
               <tr>
-                <td>ASUS ZenBook UX530 (Intel graphics)</td>
-                <td>Development bring-up</td>
-                <td>Intel graphics bring-up target; not yet a validated install target.</td>
+                <td data-i18n="page.install.asus-zenbook-ux530-intel-graphic">ASUS ZenBook UX530 (Intel graphics)</td>
+                <td data-i18n="page.install.development-bring-up">Development bring-up</td>
+                <td data-i18n="page.install.intel-graphics-bring-up-target-n">Intel graphics bring-up target; not yet a validated install target.</td>
               </tr>
               <tr>
-                <td>Desktop PCs with Intel graphics</td>
-                <td>Development target</td>
-                <td>An Intel PC image target builds, but hardware validation is incomplete.</td>
+                <td data-i18n="page.install.desktop-pcs-with-intel-graphics">Desktop PCs with Intel graphics</td>
+                <td data-i18n="page.install.development-target">Development target</td>
+                <td data-i18n="page.install.an-intel-pc-image-target-builds">An Intel PC image target builds, but hardware validation is incomplete.</td>
               </tr>
               <tr>
-                <td>PCs with AMD or NVIDIA GPUs</td>
-                <td>Planned</td>
-                <td>Not supported yet — this is on the roadmap.</td>
+                <td data-i18n="page.install.pcs-with-amd-or-nvidia-gpus">PCs with AMD or NVIDIA GPUs</td>
+                <td data-i18n="page.index.planned">Planned</td>
+                <td data-i18n="page.install.not-supported-yet-this-is-on-the">Not supported yet — this is on the roadmap.</td>
               </tr>
               <tr>
-                <td>QEMU / emulator</td>
-                <td>For developers</td>
-                <td>Development and emulator images for testing games without hardware; see the <a href="developers.html">developer hub</a>.</td>
+                <td data-i18n="page.install.qemu-emulator">QEMU / emulator</td>
+                <td data-i18n="page.install.for-developers">For developers</td>
+                <td>Development and emulator images for testing games without hardware; see the <a href="developers.html" data-i18n="page.install.developer-hub-2">developer hub</a>.</td>
               </tr>
             </tbody>
           </table>
@@ -118,19 +122,19 @@
     <section class="reveal" id="requirements">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Before you start</div>
-          <h2 class="section-title">What you need</h2>
+          <div class="section-kicker" data-i18n="page.install.before-you-start">Before you start</div>
+          <h2 class="section-title" data-i18n="page.install.what-you-need">What you need</h2>
         </div>
         <div class="prose">
           <ul>
-            <li>An <strong>ASUS ROG Ally (2023)</strong> and a backup of anything on it — installation replaces the internal disk.</li>
-            <li>A <strong>USB-C flash drive</strong> (4&nbsp;GB or larger). Everything on it will be erased.</li>
-            <li>A computer with a terminal to write the image and check its checksum (the commands below are shown for Linux and macOS).</li>
-            <li>Optional: a USB-C dock or cable to connect a keyboard, and a charger for the Ally.</li>
+            <li>An <strong data-i18n="page.install.asus-rog-ally-2023">ASUS ROG Ally (2023)</strong> and a backup of anything on it — installation replaces the internal disk.</li>
+            <li>A <strong data-i18n="page.install.usb-c-flash-drive">USB-C flash drive</strong> (4&nbsp;GB or larger). Everything on it will be erased.</li>
+            <li data-i18n="page.install.a-computer-with-a-terminal-to-wr">A computer with a terminal to write the image and check its checksum (the commands below are shown for Linux and macOS).</li>
+            <li data-i18n="page.install.optional-a-usb-c-dock-or-cable-t">Optional: a USB-C dock or cable to connect a keyboard, and a charger for the Ally.</li>
           </ul>
         </div>
         <div class="callout callout-warn">
-          <strong>PlayOS is in active development.</strong> The USB image boots live and offers installation to the internal disk. Back up your data first, keep the charger connected, and expect rough edges — the <a href="index.html#coming">roadmap</a> shows what is still planned.
+          <strong data-i18n="page.install.playos-is-in-active-development">PlayOS is in active development.</strong> The USB image boots live and offers installation to the internal disk. Back up your data first, keep the charger connected, and expect rough edges — the <a href="index.html#coming" data-i18n="page.install.roadmap">roadmap</a> shows what is still planned.
         </div>
       </div>
     </section>
@@ -138,27 +142,27 @@
     <section class="reveal" id="downloads">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Download</div>
-          <h2 class="section-title">Images and update bundles</h2>
-          <p class="section-sub">First install uses the latest tagged USB image; devices already running PlayOS can update from the rolling dev channel or from a release tag.</p>
+          <div class="section-kicker" data-i18n="page.install.download">Download</div>
+          <h2 class="section-title" data-i18n="page.install.images-and-update-bundles">Images and update bundles</h2>
+          <p class="section-sub" data-i18n="page.install.first-install-uses-the-latest-ta">First install uses the latest tagged USB image; devices already running PlayOS can update from the rolling dev channel or from a release tag.</p>
         </div>
 
         <div class="data-panel" data-site-data="releases" data-render-target="install-images">
           <p class="data-note">Loading the latest tagged install images… If this text stays, open the
-            <a href="https://github.com/PlayOS-Foundation/playos-refdistro/releases" target="_blank" rel="noopener" data-gc-event="install-download">GitHub releases page</a>.</p>
+            <a href="https://github.com/PlayOS-Foundation/playos-refdistro/releases" target="_blank" rel="noopener" data-gc-event="install-download" data-i18n="page.install.github-releases-page">GitHub releases page</a>.</p>
         </div>
 
         <div class="data-panel" style="margin-top:16px" data-site-data="releases" data-render-target="dev-bundle">
           <p class="data-note">Current dev-channel update bundle (for devices already running a dev build): see the
-            <a href="https://github.com/PlayOS-Foundation/playos-refdistro/releases/tag/dev-latest" target="_blank" rel="noopener" data-gc-event="install-download">dev-latest release</a>.</p>
+            <a href="https://github.com/PlayOS-Foundation/playos-refdistro/releases/tag/dev-latest" target="_blank" rel="noopener" data-gc-event="install-download" data-i18n="page.install.dev-latest-release">dev-latest release</a>.</p>
         </div>
 
         <div class="data-panel" style="margin-top:16px" data-site-data="releases" data-render-target="production">
-          <p class="data-note">Production images will be published with release tags.</p>
+          <p class="data-note" data-i18n="page.install.production-images-will-be-publis">Production images will be published with release tags.</p>
         </div>
 
         <noscript>
-          <div class="callout">Download details are rendered from <code>data/releases.json</code>. With JavaScript disabled, use the <a href="https://github.com/PlayOS-Foundation/playos-refdistro/releases" target="_blank" rel="noopener" data-gc-event="install-download">GitHub releases page</a>.</div>
+          <div class="callout">Download details are rendered from <code>data/releases.json</code>. With JavaScript disabled, use the <a href="https://github.com/PlayOS-Foundation/playos-refdistro/releases" target="_blank" rel="noopener" data-gc-event="install-download" data-i18n="page.install.github-releases-page">GitHub releases page</a>.</div>
         </noscript>
       </div>
     </section>
@@ -166,18 +170,18 @@
     <section class="reveal" id="verify">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Verify</div>
-          <h2 class="section-title">Check the checksum first</h2>
-          <p class="section-sub">Every image and bundle has a SHA-256 checksum. Verify it before writing anything to a USB drive.</p>
+          <div class="section-kicker" data-i18n="page.install.verify">Verify</div>
+          <h2 class="section-title" data-i18n="page.install.check-the-checksum-first">Check the checksum first</h2>
+          <p class="section-sub" data-i18n="page.install.every-image-and-bundle-has-a-sha">Every image and bundle has a SHA-256 checksum. Verify it before writing anything to a USB drive.</p>
         </div>
         <p class="muted">When the release includes a <code>.sha256</code> sidecar next to the image:</p>
         <div class="code-block">
-          <button class="copy-btn" type="button" data-copy-target="#verify-sidecar">Copy</button>
+          <button class="copy-btn" type="button" data-copy-target="#verify-sidecar" data-i18n="page.install.copy">Copy</button>
           <pre><code id="verify-sidecar">sha256sum -c playos-ally-dev-usb.img.xz.sha256</code></pre>
         </div>
-        <p class="muted">Or paste the SHA-256 value shown in the download table above:</p>
+        <p class="muted" data-i18n="page.install.or-paste-the-sha-256-value-shown">Or paste the SHA-256 value shown in the download table above:</p>
         <div class="code-block">
-          <button class="copy-btn" type="button" data-copy-target="#verify-inline">Copy</button>
+          <button class="copy-btn" type="button" data-copy-target="#verify-inline" data-i18n="page.install.copy">Copy</button>
           <pre><code id="verify-inline">echo "PASTE_SHA256_FROM_THE_DOWNLOAD_TABLE  playos-ally-dev-usb.img.xz" | sha256sum -c -</code></pre>
         </div>
         <p class="muted">The command must print <code>OK</code>. On macOS use <code>shasum -a 256 -c</code> instead of <code>sha256sum -c</code>.</p>
@@ -187,34 +191,34 @@
     <section class="reveal" id="flash">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Write the drive</div>
-          <h2 class="section-title">Flash the USB drive</h2>
+          <div class="section-kicker" data-i18n="page.install.write-the-drive">Write the drive</div>
+          <h2 class="section-title" data-i18n="page.install.flash-the-usb-drive">Flash the USB drive</h2>
         </div>
         <ol class="steps">
           <li>
-            <h3>Decompress the image</h3>
+            <h3 data-i18n="page.install.decompress-the-image">Decompress the image</h3>
             <p>The download is an <code>.img.xz</code> archive.</p>
             <div class="code-block">
-              <button class="copy-btn" type="button" data-copy-target="#flash-xz">Copy</button>
+              <button class="copy-btn" type="button" data-copy-target="#flash-xz" data-i18n="page.install.copy">Copy</button>
               <pre><code id="flash-xz">xz -d playos-ally-dev-usb.img.xz</code></pre>
             </div>
           </li>
           <li>
-            <h3>Find the USB drive</h3>
+            <h3 data-i18n="page.install.find-the-usb-drive">Find the USB drive</h3>
             <p>List your block devices and identify the flash drive — for example <code>sdb</code> or <code>sdc</code>. Double-check it against the size and model.</p>
             <div class="code-block">
-              <button class="copy-btn" type="button" data-copy-target="#flash-lsblk">Copy</button>
+              <button class="copy-btn" type="button" data-copy-target="#flash-lsblk" data-i18n="page.install.copy">Copy</button>
               <pre><code id="flash-lsblk">lsblk -o NAME,SIZE,MODEL</code></pre>
             </div>
           </li>
           <li>
-            <h3>Write the image</h3>
+            <h3 data-i18n="page.install.write-the-image">Write the image</h3>
             <p>Replace <code>/dev/sdX</code> with your USB drive device.</p>
             <div class="code-block">
-              <button class="copy-btn" type="button" data-copy-target="#flash-dd">Copy</button>
+              <button class="copy-btn" type="button" data-copy-target="#flash-dd" data-i18n="page.install.copy">Copy</button>
               <pre><code id="flash-dd">sudo dd if=playos-ally-dev-usb.img of=/dev/sdX bs=4M status=progress conv=fsync</code></pre>
             </div>
-            <div class="callout callout-warn"><strong>This erases the whole target drive.</strong> Confirm the device path with <code>lsblk</code> before running <code>dd</code>; never point it at your system disk.</div>
+            <div class="callout callout-warn"><strong data-i18n="page.install.this-erases-the-whole-target-dri">This erases the whole target drive.</strong> Confirm the device path with <code>lsblk</code> before running <code>dd</code>; never point it at your system disk.</div>
           </li>
         </ol>
       </div>
@@ -223,17 +227,17 @@
     <section class="reveal" id="boot">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Boot</div>
-          <h2 class="section-title">Start the Ally from USB</h2>
+          <div class="section-kicker" data-i18n="page.install.boot">Boot</div>
+          <h2 class="section-title" data-i18n="page.install.start-the-ally-from-usb">Start the Ally from USB</h2>
         </div>
         <ol class="steps">
           <li>
-            <h3>Open the UEFI boot menu</h3>
-            <p>With the USB drive inserted, hold <strong>Volume Down</strong> while pressing <strong>Power</strong>.</p>
+            <h3 data-i18n="page.install.open-the-uefi-boot-menu">Open the UEFI boot menu</h3>
+            <p>With the USB drive inserted, hold <strong data-i18n="page.install.volume-down">Volume Down</strong> while pressing <strong data-i18n="page.install.power">Power</strong>.</p>
           </li>
           <li>
-            <h3>Pick the USB device</h3>
-            <p>Select the USB drive in the UEFI boot menu. PlayOS boots live from the drive — installing does not require a separate tool.</p>
+            <h3 data-i18n="page.install.pick-the-usb-device">Pick the USB device</h3>
+            <p data-i18n="page.install.select-the-usb-drive-in-the-uefi">Select the USB drive in the UEFI boot menu. PlayOS boots live from the drive — installing does not require a separate tool.</p>
           </li>
         </ol>
       </div>
@@ -242,25 +246,25 @@
     <section class="reveal" id="install">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Install</div>
-          <h2 class="section-title">Install to the internal disk</h2>
+          <div class="section-kicker" data-i18n="page.install.install">Install</div>
+          <h2 class="section-title" data-i18n="page.install.install-to-the-internal-disk">Install to the internal disk</h2>
         </div>
         <ol class="steps">
           <li>
-            <h3>Boot the live system</h3>
-            <p>The live USB image boots to the PlayOS shell and detects its own installer payload automatically.</p>
+            <h3 data-i18n="page.install.boot-the-live-system">Boot the live system</h3>
+            <p data-i18n="page.install.the-live-usb-image-boots-to-the">The live USB image boots to the PlayOS shell and detects its own installer payload automatically.</p>
           </li>
           <li>
-            <h3>Open the installer</h3>
-            <p>From the shell, go to <strong>System → Install PlayOS</strong>. Choose the internal disk when prompted and confirm — the shell shows progress while the installer writes the disk.</p>
+            <h3 data-i18n="page.install.open-the-installer">Open the installer</h3>
+            <p>From the shell, go to <strong data-i18n="page.install.system-install-playos">System → Install PlayOS</strong>. Choose the internal disk when prompted and confirm — the shell shows progress while the installer writes the disk.</p>
           </li>
           <li>
-            <h3>Reboot without the USB drive</h3>
-            <p>When installation finishes, remove the USB drive and reboot. The Ally boots into PlayOS from its internal disk; your data lives on a separate data partition that survives updates.</p>
+            <h3 data-i18n="page.install.reboot-without-the-usb-drive">Reboot without the USB drive</h3>
+            <p data-i18n="page.install.when-installation-finishes-remov">When installation finishes, remove the USB drive and reboot. The Ally boots into PlayOS from its internal disk; your data lives on a separate data partition that survives updates.</p>
           </li>
         </ol>
         <div class="callout">
-          <strong>Fallback:</strong> if the shell cannot start, the same image includes a standalone installer. The <a href="https://playos-foundation.github.io/playos-spec/playos-installer-spec.html" target="_blank" rel="noopener" data-gc-event="docs-link">installer specification</a> describes the disk layout.
+          <strong data-i18n="page.install.fallback">Fallback:</strong> if the shell cannot start, the same image includes a standalone installer. The <a href="https://playos-foundation.github.io/playos-spec/playos-installer-spec.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.install.installer-specification">installer specification</a> describes the disk layout.
         </div>
       </div>
     </section>
@@ -268,24 +272,24 @@
     <section class="reveal" id="updates">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Updates and recovery</div>
-          <h2 class="section-title">A/B updates that roll back</h2>
-          <p class="section-sub">The system image is read-only. Updates are written to the inactive slot and rolled back automatically if the new build fails to boot three times.</p>
+          <div class="section-kicker" data-i18n="page.install.updates-and-recovery">Updates and recovery</div>
+          <h2 class="section-title" data-i18n="page.install.a-b-updates-that-roll-back">A/B updates that roll back</h2>
+          <p class="section-sub" data-i18n="page.install.the-system-image-is-read-only-up">The system image is read-only. Updates are written to the inactive slot and rolled back automatically if the new build fails to boot three times.</p>
         </div>
         <div class="grid cols-2">
           <div class="card">
-            <h3>Update over the internet</h3>
-            <p>Dev builds check the rolling dev channel (<code>dev-latest</code>, currently PlayOS 0.3.57) from <strong>Settings → System</strong>. Each update is a signed bundle verified before it is applied.</p>
+            <h3 data-i18n="page.install.update-over-the-internet">Update over the internet</h3>
+            <p>Dev builds check the rolling dev channel (<code>dev-latest</code>, currently PlayOS 0.3.57) from <strong data-i18n="page.install.settings-system">Settings → System</strong>. Each update is a signed bundle verified before it is applied.</p>
           </div>
           <div class="card">
-            <h3>Recovery</h3>
-            <p>Recovery mode boots without accelerated graphics so the system stays repairable. A failed update or a damaged slot can be rolled back or reflashed from the same USB image.</p>
+            <h3 data-i18n="page.install.recovery">Recovery</h3>
+            <p data-i18n="page.install.recovery-mode-boots-without-acce">Recovery mode boots without accelerated graphics so the system stays repairable. A failed update or a damaged slot can be rolled back or reflashed from the same USB image.</p>
           </div>
         </div>
         <div class="section-link">
-          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/architecture.html" target="_blank" rel="noopener" data-gc-event="docs-link">System architecture</a>
-          <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation/playos-refdistro/releases" target="_blank" rel="noopener" data-gc-event="install-download">All releases</a>
-          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener" data-gc-event="docs-link">Roadmap</a>
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/architecture.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.install.system-architecture">System architecture</a>
+          <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation/playos-refdistro/releases" target="_blank" rel="noopener" data-gc-event="install-download" data-i18n="page.install.all-releases">All releases</a>
+          <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.roadmap">Roadmap</a>
         </div>
       </div>
     </section>
@@ -293,12 +297,12 @@
     <section class="reveal section-compact">
       <div class="wrap">
         <div class="band">
-          <h2>Want to build PlayOS yourself?</h2>
-          <p>Every component is open source. The build guide covers QEMU, the Ally image and the SDK; the developer hub has the game quickstart.</p>
+          <h2 data-i18n="page.install.want-to-build-playos-yourself">Want to build PlayOS yourself?</h2>
+          <p data-i18n="page.install.every-component-is-open-source-t">Every component is open source. The build guide covers QEMU, the Ally image and the SDK; the developer hub has the game quickstart.</p>
           <div class="cta-row" style="justify-content:center">
-            <a class="btn btn-primary" href="developers.html">Open the developer hub</a>
-            <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link">Read the build guide</a>
-            <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-primary" href="developers.html" data-i18n="page.index.open-the-developer-hub">Open the developer hub</a>
+            <a class="btn btn-ghost" href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.install.read-the-build-guide">Read the build guide</a>
+            <a class="btn btn-ghost" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener" data-i18n="page.install.github">GitHub</a>
           </div>
         </div>
       </div>
@@ -315,35 +319,35 @@
               <rect width="32" height="32" rx="7" fill="#5cc8ff" fill-opacity="0.14"/>
               <path d="M12.5 10.5v11l10-5.5z" fill="#5cc8ff"/>
             </svg>
-            <span class="brand-name">PlayOS</span>
+            <span class="brand-name" data-i18n="page.index.playos">PlayOS</span>
           </a>
-          <p>A console operating system for gaming PCs — the ASUS ROG Ally today, with Intel PCs with AMD and NVIDIA GPUs on the way. Open source, built in the open.</p>
+          <p data-i18n="page.index.a-console-operating-system-for-g">A console operating system for gaming PCs — the ASUS ROG Ally today, with Intel PCs with AMD and NVIDIA GPUs on the way. Open source, built in the open.</p>
         </div>
         <div class="footer-col">
-          <h4>Project</h4>
-          <a href="index.html#what">What is PlayOS</a>
-          <a href="index.html#today">For players</a>
-          <a href="index.html#screenshots">Screenshots</a>
-          <a href="index.html#coming">Coming next</a>
+          <h4 data-i18n="page.index.project">Project</h4>
+          <a href="index.html#what" data-i18n="page.index.what-is-playos">What is PlayOS</a>
+          <a href="index.html#today" data-i18n="page.index.for-players">For players</a>
+          <a href="index.html#screenshots" data-i18n="page.index.screenshots">Screenshots</a>
+          <a href="index.html#coming" data-i18n="page.index.coming-next">Coming next</a>
         </div>
         <div class="footer-col">
-          <h4>Get started</h4>
-          <a href="install.html" data-gc-event="get-playos">Get PlayOS</a>
-          <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F">PlayOS Store</a>
-          <a href="developers.html">Developers</a>
-          <a href="publishers.html">For publishers</a>
+          <h4 data-i18n="page.index.get-started">Get started</h4>
+          <a href="install.html" data-gc-event="get-playos" data-i18n="page.index.get-playos">Get PlayOS</a>
+          <a data-store-link href="signin.html?next=https%3A%2F%2Fstore.playos.dev%2F" data-i18n="page.index.playos-store">PlayOS Store</a>
+          <a href="developers.html" data-i18n="page.index.developers">Developers</a>
+          <a href="publishers.html" data-i18n="page.index.for-publishers">For publishers</a>
         </div>
         <div class="footer-col">
-          <h4>PlayOSUniverse</h4>
-          <a href="https://auth.playos.dev/auth/register?next=%2F">Sign up</a>
-          <a href="https://auth.playos.dev/auth/login?next=%2F">Sign in</a>
-          <a href="https://auth.playos.dev/activate">Link a device</a>
+          <h4 data-i18n="page.index.playosuniverse">PlayOSUniverse</h4>
+          <a href="https://auth.playos.dev/auth/register?next=%2F" data-i18n="page.index.sign-up">Sign up</a>
+          <a href="https://auth.playos.dev/auth/login?next=%2F" data-i18n="page.index.sign-in">Sign in</a>
+          <a href="https://auth.playos.dev/activate" data-i18n="page.index.link-a-device">Link a device</a>
         </div>
         <div class="footer-col">
-          <h4>Developers</h4>
-          <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link">Documentation</a>
-          <a href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link">Build guide</a>
-          <a href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener" data-gc-event="docs-link">Roadmap</a>
+          <h4 data-i18n="page.index.developers">Developers</h4>
+          <a href="https://playos-foundation.github.io/playos-spec/" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.documentation">Documentation</a>
+          <a href="https://playos-foundation.github.io/playos-spec/build-guide.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.build-guide">Build guide</a>
+          <a href="https://playos-foundation.github.io/playos-spec/sprints/roadmap.html" target="_blank" rel="noopener" data-gc-event="docs-link" data-i18n="page.index.roadmap">Roadmap</a>
           <a class="gh" href="https://github.com/PlayOS-Foundation" target="_blank" rel="noopener">
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
             GitHub
@@ -351,21 +355,21 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 PlayOS Foundation</span>
-        <span>Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
+        <span data-i18n="page.index.2026-playos-foundation">© 2026 PlayOS Foundation</span>
+        <span data-i18n="page.index.linux-is-the-registered-trademar">Linux® is the registered trademark of Linus Torvalds. ASUS and ROG are trademarks of their respective owners.</span>
       </div>
       <div class="footer-legal">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="governance.html">Governance</a>
-        <a href="brand.html">Brand</a>
-        <a href="security.html">Security</a>
-        <a href="licenses.html">Licenses</a>
+        <a href="privacy.html" data-i18n="page.index.privacy">Privacy</a>
+        <a href="terms.html" data-i18n="page.index.terms">Terms</a>
+        <a href="governance.html" data-i18n="page.index.governance">Governance</a>
+        <a href="brand.html" data-i18n="page.index.brand">Brand</a>
+        <a href="security.html" data-i18n="page.index.security">Security</a>
+        <a href="licenses.html" data-i18n="page.index.licenses">Licenses</a>
       </div>
     </div>
   </footer>
 
-  <script src="assets/auth.js?v=5"></script>
-  <script src="assets/site.js?v=2"></script>
+  <script src="assets/auth.js?v=6"></script>
+  <script src="assets/site.js?v=3"></script>
 </body>
 </html>

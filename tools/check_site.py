@@ -250,8 +250,8 @@ def check_page(path, parsed_pages):
         errors.append("no stylesheet linked")
     if "assets/tokens.css?v=1" not in parser.stylesheets:
         errors.append("missing assets/tokens.css?v=1 stylesheet")
-    if "assets/style.css?v=7" not in parser.stylesheets:
-        errors.append("missing assets/style.css?v=7 stylesheet")
+    if "assets/style.css?v=8" not in parser.stylesheets:
+        errors.append("missing assets/style.css?v=8 stylesheet")
 
     if name in FULL_PAGES:
         if parser.skip_links != 1:
@@ -263,8 +263,8 @@ def check_page(path, parsed_pages):
             errors.append("expected exactly one <h1> (found %d)" % parser.h1_count)
         if 'data-goatcounter="https://playos.goatcounter.com/count"' not in raw or "//gc.zgo.at/count.js" not in raw:
             errors.append("missing GoatCounter script on a full page")
-        if "assets/site.js?v=2" not in parser.scripts:
-            errors.append("missing assets/site.js?v=2 script")
+        if "assets/site.js?v=3" not in parser.scripts:
+            errors.append("missing assets/site.js?v=3 script")
     elif name in AUTH_PAGES:
         if not parser.main_tags:
             errors.append("missing <main>")
@@ -272,6 +272,12 @@ def check_page(path, parsed_pages):
         errors.append("unclassified page %s (add it to FULL_PAGES or AUTH_PAGES)" % name)
 
     if name in INDEXABLE_PAGES:
+        base = expected_canonical(name)
+        for tag in ('<link rel="alternate" hreflang="en" href="%s">' % base,
+                    '<link rel="alternate" hreflang="de" href="%s?lang=de">' % base,
+                    '<link rel="alternate" hreflang="x-default" href="%s">' % base):
+            if tag not in raw:
+                errors.append("%s: missing hreflang alternate %s" % (name, tag))
         want_canonical = expected_canonical(name)
         if parser.canonical != want_canonical:
             errors.append('canonical is %r, expected %r' % (parser.canonical, want_canonical))
@@ -379,6 +385,7 @@ def check_discoverability_files():
             errors.append("sitemap.xml is not valid XML: %s" % exc)
         else:
             ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            xns = "{http://www.w3.org/1999/xhtml}"
             locs = [el.text.strip() for el in root.iter(ns + "loc") if el.text]
             expected = {expected_canonical(name) for name in INDEXABLE_PAGES}
             missing = sorted(expected - set(locs))
@@ -387,7 +394,9 @@ def check_discoverability_files():
                 errors.append("sitemap.xml missing URLs: " + " ".join(missing))
             if extra:
                 errors.append("sitemap.xml has unexpected URLs: " + " ".join(extra))
-            for loc in locs:
+            for url_el in root.findall(ns + "url"):
+                loc_el = url_el.find(ns + "loc")
+                loc = (loc_el.text or "").strip() if loc_el is not None else ""
                 parts = urlsplit(loc)
                 if parts.netloc != "playos.dev":
                     errors.append("sitemap.xml URL is not on playos.dev: %s" % loc)
@@ -395,6 +404,13 @@ def check_discoverability_files():
                 rel = parts.path.lstrip("/") or "index.html"
                 if not (SITE / rel).is_file():
                     errors.append("sitemap.xml URL has no page: %s" % loc)
+                alts = {}
+                for link in url_el.findall(xns + "link"):
+                    if link.get("rel") == "alternate":
+                        alts[link.get("hreflang")] = link.get("href")
+                want_alts = {"en": loc, "de": loc + "?lang=de", "x-default": loc}
+                if alts != want_alts:
+                    errors.append("sitemap.xml hreflang alternates wrong for %s: %s" % (loc, alts))
     return errors
 
 

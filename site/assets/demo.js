@@ -6,6 +6,12 @@
 (function () {
   "use strict";
 
+  function t(key, vars, fallback) {
+    var api = typeof window !== "undefined" ? window.PlayOSI18n : null;
+    if (api && typeof api.t === "function") return api.t(key, vars, fallback);
+    return fallback !== undefined && fallback !== null ? fallback : key;
+  }
+
   var DATA = {
     rail: ["Games", "Store", "Media", "Settings"],
     shelves: {
@@ -78,12 +84,12 @@
   statusbar.setAttribute("aria-hidden", "true");
   var mode = el("span", "demo-status-mode");
   mode.appendChild(el("span", "status-dot"));
-  mode.appendChild(document.createTextNode("Game Mode"));
+  mode.appendChild(document.createTextNode(t("js.demo.game-mode", null, "Game Mode")));
   var right = el("span", "demo-status-right");
   var padIndicator = el("span", "demo-pad-status");
   padIndicator.setAttribute("data-gamepad-status", "");
   padIndicator.hidden = true;
-  padIndicator.textContent = "Controller connected";
+  padIndicator.textContent = t("js.demo.controller-connected", null, "Controller connected");
   var clock = el("span", "demo-clock", "--:--");
   clock.id = "demo-clock";
   right.appendChild(padIndicator);
@@ -96,7 +102,7 @@
   rail.id = "demo-rail";
   rail.setAttribute("role", "tablist");
   rail.setAttribute("aria-orientation", "vertical");
-  rail.setAttribute("aria-label", "Categories");
+  rail.setAttribute("aria-label", t("js.demo.categories", null, "Categories"));
   var stage = el("div", "demo-stage");
   stage.id = "demo-stage";
   stage.setAttribute("role", "tabpanel");
@@ -185,7 +191,7 @@
       var s = shelf();
       stage.appendChild(el("h3", "demo-scene-title", "Home · " + DATA.rail[state.rail]));
       if (!s) {
-        stage.appendChild(el("p", "demo-empty", "The preview covers Home, Library and Store. Use Left/Right to open the shelf, or A on Games/Store."));
+        stage.appendChild(el("p", "demo-empty", t("js.demo.the-preview-covers-home-library", null, "The preview covers Home, Library and Store. Use Left/Right to open the shelf, or A on Games/Store.")));
         return;
       }
       stage.appendChild(el("p", "demo-scene-sub", s.title));
@@ -202,7 +208,7 @@
       });
       stage.appendChild(list);
     } else if (state.scene === "library") {
-      stage.appendChild(el("h3", "demo-scene-title", "Library · Games"));
+      stage.appendChild(el("h3", "demo-scene-title", t("js.demo.library-games", null, "Library · Games")));
       var grid = el("div", "demo-grid");
       DATA.library.forEach(function (item, i) {
         var focused = state.lib === i;
@@ -215,7 +221,7 @@
       });
       stage.appendChild(grid);
     } else if (state.scene === "store") {
-      stage.appendChild(el("h3", "demo-scene-title", "Store · Featured"));
+      stage.appendChild(el("h3", "demo-scene-title", t("js.demo.store-featured", null, "Store · Featured")));
       var wrap = el("div", "demo-store");
       var listWrap = el("div", "demo-store-list");
       DATA.store.forEach(function (row, i) {

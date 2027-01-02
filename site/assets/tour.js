@@ -7,6 +7,12 @@
 (function () {
   "use strict";
 
+  function t(key, vars, fallback) {
+    var api = typeof window !== "undefined" ? window.PlayOSI18n : null;
+    if (api && typeof api.t === "function") return api.t(key, vars, fallback);
+    return fallback !== undefined && fallback !== null ? fallback : key;
+  }
+
   var SECTION_IDS = ["what", "today", "shipped", "screenshots", "spotlight", "coming", "publishers", "developers"];
   var GITHUB_URL = "https://github.com/PlayOS-Foundation";
   var AUTOPLAY_MS = 5000;
@@ -126,14 +132,14 @@
       if (reducedMotion()) {
         toggleBtn.disabled = true;
         toggleBtn.setAttribute("aria-pressed", "true");
-        toggleBtn.setAttribute("aria-label", "Autoplay disabled (reduced motion)");
-        if (label) label.textContent = "Paused";
+        toggleBtn.setAttribute("aria-label", t("js.tour.autoplay-disabled-reduced-motion", null, "Autoplay disabled (reduced motion)"));
+        if (label) label.textContent = t("js.tour.paused", null, "Paused");
         return;
       }
       toggleBtn.disabled = false;
       toggleBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
-      toggleBtn.setAttribute("aria-label", userPaused ? "Play slideshow" : "Pause slideshow");
-      if (label) label.textContent = userPaused ? "Play" : "Pause";
+      toggleBtn.setAttribute("aria-label", userPaused ? t("js.tour.play-slideshow", null, "Play slideshow") : t("page.index.pause-slideshow", null, "Pause slideshow"));
+      if (label) label.textContent = userPaused ? t("js.tour.play", null, "Play") : t("page.index.pause", null, "Pause");
     }
 
     function goTo(n, userInitiated) {
@@ -264,9 +270,9 @@
       var head = el("div", "lightbox-head");
       var counterEl = el("span", "lightbox-counter", "1 / " + count);
       counterEl.id = "lightbox-counter";
-      var closeBtn = el("button", "btn btn-ghost lightbox-close", "Close");
+      var closeBtn = el("button", "btn btn-ghost lightbox-close", t("js.tour.close", null, "Close"));
       closeBtn.type = "button";
-      closeBtn.setAttribute("aria-label", "Close full-size view");
+      closeBtn.setAttribute("aria-label", t("js.tour.close-full-size-view", null, "Close full-size view"));
       closeBtn.addEventListener("click", function () { close(); });
       head.appendChild(counterEl);
       head.appendChild(closeBtn);
@@ -274,12 +280,12 @@
       var stage = el("div", "lightbox-stage");
       var prevBtnL = el("button", "carousel-btn lightbox-prev");
       prevBtnL.type = "button";
-      prevBtnL.setAttribute("aria-label", "Previous screenshot");
+      prevBtnL.setAttribute("aria-label", t("page.index.previous-screenshot", null, "Previous screenshot"));
       prevBtnL.textContent = "‹";
       prevBtnL.addEventListener("click", function () { lbStep(-1); });
       var nextBtnL = el("button", "carousel-btn lightbox-next");
       nextBtnL.type = "button";
-      nextBtnL.setAttribute("aria-label", "Next screenshot");
+      nextBtnL.setAttribute("aria-label", t("page.index.next-screenshot", null, "Next screenshot"));
       nextBtnL.textContent = "›";
       nextBtnL.addEventListener("click", function () { lbStep(1); });
 
@@ -301,7 +307,7 @@
       captionEl.id = "lightbox-caption";
       var thumbs = el("div", "lightbox-thumbs");
       thumbs.setAttribute("role", "group");
-      thumbs.setAttribute("aria-label", "Screenshots");
+      thumbs.setAttribute("aria-label", t("page.index.screenshots", null, "Screenshots"));
 
       panel.appendChild(head);
       panel.appendChild(stage);
@@ -315,7 +321,7 @@
       function buildThumbs() {
         if (state.built) return;
         state.built = true;
-        for (var t = 0; t < count; t++) {
+        for (var ti = 0; ti < count; ti++) {
           (function (n) {
             var btn = el("button", "lightbox-thumb");
             btn.type = "button";
@@ -330,7 +336,7 @@
             btn.appendChild(thumbImg);
             btn.addEventListener("click", function () { show(n); });
             thumbs.appendChild(btn);
-          })(t);
+          })(ti);
         }
       }
 
@@ -483,9 +489,15 @@
     initLandingGamepad(tour);
   }
 
+  function whenI18n(fn) {
+    var api = typeof window !== "undefined" ? window.PlayOSI18n : null;
+    if (api && api.ready && typeof api.ready.then === "function") api.ready.then(fn);
+    else fn();
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", function () { whenI18n(boot); });
   } else {
-    boot();
+    whenI18n(boot);
   }
 })();

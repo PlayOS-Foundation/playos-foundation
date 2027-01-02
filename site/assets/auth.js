@@ -9,6 +9,12 @@
 (function () {
   "use strict";
 
+  function t(key, vars, fallback) {
+    var api = typeof window !== "undefined" ? window.PlayOSI18n : null;
+    if (api && typeof api.t === "function") return api.t(key, vars, fallback);
+    return fallback !== undefined && fallback !== null ? fallback : key;
+  }
+
   var PUBLIC_ORIGIN = (window.PLAYOS_PUBLIC_ORIGIN || "").replace(/\/+$/, "");
   var STORE_URL = "https://store.playos.dev/";
   var SITE_URL = "https://playos.dev/";
@@ -118,17 +124,17 @@
     menu.id = "nav-account-menu";
     menu.setAttribute("role", "menu");
     menu.hidden = true;
-    var store = el("a", "", "PlayOS Store");
+    var store = el("a", "", t("page.index.playos-store", null, "PlayOS Store"));
     store.href = STORE_URL;
     store.setAttribute("role", "menuitem");
     menu.appendChild(store);
     if (isPublisherRole(roles)) {
-      var publisher = el("a", "", "Publisher console");
+      var publisher = el("a", "", t("page.developers.publisher-console", null, "Publisher console"));
       publisher.href = PUBLIC_ORIGIN + "/publisher";
       publisher.setAttribute("role", "menuitem");
       menu.appendChild(publisher);
     }
-    var logout = el("a", "", "Sign out");
+    var logout = el("a", "", t("js.auth.sign-out", null, "Sign out"));
     logout.href = logoutUrl();
     logout.setAttribute("role", "menuitem");
     menu.appendChild(logout);
@@ -173,10 +179,16 @@
     });
   }
 
+  function whenI18n(fn) {
+    var api = typeof window !== "undefined" ? window.PlayOSI18n : null;
+    if (api && api.ready && typeof api.ready.then === "function") api.ready.then(fn);
+    else fn();
+  }
+
   initStoreLinks();
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAccountMenu);
+    document.addEventListener("DOMContentLoaded", function () { whenI18n(initAccountMenu); });
   } else {
-    initAccountMenu();
+    whenI18n(initAccountMenu);
   }
 })();

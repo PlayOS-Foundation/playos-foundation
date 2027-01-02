@@ -31,7 +31,7 @@ directory read-only at `https://auth.playos.dev/` (including `/publisher`).
   `security.html` — full chrome, linked from the `.footer-legal` row of every page.
   `tools/check_site.py` classifies them as `FULL_PAGES` and requires the footer row,
   canonical/OG/Twitter metadata (`INDEXABLE_PAGES`), `color-scheme`, the GoatCounter
-  script and `assets/site.js?v=2` on every full page.
+  script and `assets/site.js?v=3` on every full page.
 - **Discoverability:** `site/robots.txt` (disallows the auth shims, links the sitemap) and
   `site/sitemap.xml` (the 9 public URLs: index, install, developers, publishers + 5 trust
   pages). Every indexable page carries canonical, `og:*`, `twitter:*` (`summary_large_image`)
@@ -133,6 +133,17 @@ browser suites, `links.py` and Lighthouse budgets).
 
 ### Identity, Store and publishing wiring
 
+- **Web localization (Sprint 150):** `site/i18n/{en,de}.json` hold every localized
+  string (660 keys; `de` is a flagged community draft with per-key English
+  fallback); `site/assets/i18n.js?v=1` selects the locale (`?lang=`, `localStorage`
+  `playos.lang`, browser language), applies `data-i18n`/`data-i18n-attr` via
+  textContent/attribute writes, sets `<html lang>`, injects the footer language
+  switcher and exposes `window.PlayOSI18n`. `tools/i18n-check.py` enforces key,
+  placeholder and sorted-key parity plus HTML/JS key usage and runs in
+  `web-verify.yml`. `hreflang` alternates are in every indexable page head and in
+  `sitemap.xml` (`xmlns:xhtml`, 11 URLs, validated by `check_site.py`). See
+  `docs/web-i18n.md` for the key convention (incl. the `category.<slug>` namespace
+  reserved for S158) and runtime details.
 - **Auth links (Sprint 103, cleaned up in Sprint 141):** `site/assets/config.js` sets
   `PLAYOS_PUBLIC_ORIGIN` to `https://auth.playos.dev`; `signin.html` / `signup.html`
   share `site/assets/auth-redirect.js` (`data-mode="signin|signup"`) and forward to the

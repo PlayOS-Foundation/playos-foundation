@@ -40,6 +40,9 @@ jobs:
       - name: Check site pages, links and data snapshots (Sprint 141 / 144)
         run: bash tools/check-site.sh
 
+      - name: Check i18n locale parity and key usage (Sprint 150)
+        run: python3 tools/i18n-check.py
+
       - name: Check external links (Sprint 144)
         run: python3 tools/web/links.py
 
